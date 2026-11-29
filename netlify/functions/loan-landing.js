@@ -55,6 +55,7 @@ function head(title,desc,canonical,jsonld){
   '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'+
   '<link rel="stylesheet" href="/css/pegasus.css"><link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><meta name="theme-color" content="#08111C">'+
   (jsonld?'<script type="application/ld+json">'+JSON.stringify(jsonld)+'</script>':'')+
+  '<script src="/js/pegasus-track.js" defer></script>'+
   '<style>'+
   '.ll-wrap{max-width:860px;margin:0 auto;padding:0 20px}'+
   '.ll-top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border)}'+
@@ -85,6 +86,10 @@ function head(title,desc,canonical,jsonld){
   '.ll-q b{color:var(--text);font-size:14px}.ll-q p{color:var(--text2);font-size:13.5px;line-height:1.6;margin:6px 0 0}'+
   '.ll-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}'+
   '.ll-chip{font-size:12px;color:var(--text2);background:var(--bg1);border:1px solid var(--border);border-radius:999px;padding:6px 12px;text-decoration:none}'+
+  '.ll-facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}'+
+  '.ll-fact{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:11px 15px;min-width:120px}'+
+  '.ll-fact b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--text);line-height:1.2}'+
+  '.ll-fact span{font-size:11.5px;color:var(--text3)}'+
   '.ll-foot{border-top:1px solid var(--border);margin-top:40px;padding:22px 0 50px;font-size:11.5px;color:var(--text4);line-height:1.6}'+
   '.ll-foot a{color:var(--text3)}'+
   '</style></head><body>';
@@ -105,6 +110,23 @@ function lenderRows(lenders){
       '<div class="ll-prog">'+esc(r.program||"")+'</div>'+
       (meta.length?'<div class="ll-meta">'+meta.join("  ·  ")+'</div>':'')+'</div></div>';
   }).join("")+'</div>';
+}
+
+// Summary numbers taken only from the lenders listed on this page. A figure is
+// shown only when at least one lender publishes it; nothing is estimated.
+function factsRow(lenders){
+  if(!lenders.length) return "";
+  let ltv=0,loan=0,rate=null;
+  for(const r of lenders){
+    const l=Number(r.max_ltv); if(Number.isFinite(l)&&l>ltv&&l<=100) ltv=l;
+    const m=Number(r.max_loan); if(Number.isFinite(m)&&m>loan) loan=m;
+    const x=parseFloat(String(r.rate_from||"").replace(/[^0-9.]/g,"")); if(Number.isFinite(x)&&x>0&&x<30&&(rate===null||x<rate)) rate=x;
+  }
+  const f=[["Lenders listed",String(lenders.length)]];
+  if(ltv) f.push(["Highest published leverage","to "+ltv+"% LTV"]);
+  if(loan) f.push(["Largest published loan",money(loan)]);
+  if(rate!==null) f.push(["Lowest published starting rate",rate.toFixed(2).replace(/\.?0+$/,"")+"%"]);
+  return '<div class="ll-facts">'+f.map(function(p){return '<div class="ll-fact"><b>'+esc(p[1])+'</b><span>'+esc(p[0])+'</span></div>';}).join("")+'</div>';
 }
 
 function faqFor(loan,stateName){
@@ -137,6 +159,7 @@ function renderType(loan,state,lenders){
   h+='<h1 class="ll-h1">'+esc(h1)+'</h1>';
   h+='<p class="ll-lead">'+(n?(""+n+" lender"+(n>1?"s":"")+" on Pegasus offer "):"Pegasus matches ")+esc(loan.kw)+(sName?(" "+(n?"that fund in ":"in ")+esc(sName)):"")+". "+esc(loan.what.charAt(0).toUpperCase()+loan.what.slice(1))+" Tell us your deal once and we show you which ones actually fit, sized to your numbers, not a generic list.</p>";
   h+='<div class="ll-ctarow"><a class="ll-cta" href="/scenario-intake.html">Match my deal in 60 seconds →</a><span class="ll-ctanote">Free · no referral fees · you review before anyone is contacted</span></div>';
+  h+=factsRow(lenders);
   h+='<div class="ll-sect">Lenders'+(sName?(" lending in "+esc(sName)):"")+'</div><div class="ll-sub">Ranked by how much of their program they have published. Submit your scenario to see who fits your exact numbers.</div>';
   h+=lenderRows(lenders);
   h+='<div class="ll-sect">How matching works</div><div class="ll-steps">'+
@@ -148,6 +171,10 @@ function renderType(loan,state,lenders){
   if(state){
     h+='<div class="ll-sect">'+esc(loan.label)+' in other states</div><div class="ll-chips">'+
       ["CA","TX","FL","NY","AZ","CO","GA","NC","WA","NJ","PA","TN"].filter(function(s){return s!==state;}).map(function(s){return '<a class="ll-chip" href="/loans/'+loan.slug+'/in/'+s.toLowerCase()+'">'+esc(loan.label.replace(" Loans",""))+' in '+esc(stName(s))+'</a>';}).join("")+'</div>';
+  }
+  if(!state){
+    h+='<div class="ll-sect">'+esc(loan.label)+' by state</div><div class="ll-chips">'+
+      ST_CODES.slice().sort(function(a,b){return stName(a).localeCompare(stName(b));}).map(function(s){return '<a class="ll-chip" href="/loans/'+loan.slug+'/in/'+s.toLowerCase()+'">'+esc(stName(s))+'</a>';}).join("")+'</div>';
   }
   h+='<div class="ll-sect">Other loan types'+(sName?(" in "+esc(sName)):"")+'</div><div class="ll-chips">'+
      LOANS.filter(function(l){return l.slug!==loan.slug;}).map(function(l){return '<a class="ll-chip" href="/loans/'+l.slug+(state?("/in/"+state.toLowerCase()):"")+'">'+esc(l.label)+(sName?(" in "+esc(sName)):"")+'</a>';}).join("")+'</div>';
