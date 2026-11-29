@@ -47,6 +47,7 @@
     return `<div class="page-hero" style="padding:48px 40px 32px"><div class="page-hero-in"><div class="eyebrow">Legal</div><h1 style="font-size:34px">${esc(d.h1||key)}</h1></div></div>
       <div class="legal-doc"><div class="legal-meta">Last updated · 2026 · Pegasus Lenders Group LLC</div>
       ${paras.map((p,i)=>i>0&&p.length<80?`<h2>${esc(p)}</h2>`:`<p>${esc(p)}</p>`).join('')}
+      ${key==='privacy'?'<h2>Optional Meta advertising measurement</h2><p>Only if you select Allow on the public homepage, Meta may receive a homepage visit and browser or device information. This integration does not report member activity, deals, financing information, applications or messages. Decline or enable Global Privacy Control to prevent it from loading.</p>':''}
       <p style="margin-top:24px;color:var(--text3)">This summary is provided for convenience and does not constitute legal advice. Pegasus is a membership marketplace platform — not a lender, MLO, broker-dealer, real estate broker, or investment advisor. Consult a licensed professional.</p></div>`;
   }
   function faq(key){
