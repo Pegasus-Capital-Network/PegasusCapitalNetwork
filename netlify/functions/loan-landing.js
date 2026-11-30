@@ -211,11 +211,14 @@ function sitemap(){
 export default async (request)=>{
   const u=new URL(request.url);
   try{
-    if(u.searchParams.get("sitemap")==="1"){
+    // Read the route from the public path first and fall back to the rewrite's
+    // query string, so the page resolves the same way on every deploy context.
+    const pm=u.pathname.match(/^\/loans(?:\/([a-z0-9-]+))?(?:\/in\/([a-z]{2}))?\/?$/i);
+    if(u.searchParams.get("sitemap")==="1"||/\/sitemap-loans\.xml$/i.test(u.pathname)){
       return new Response(sitemap(),{status:200,headers:{"Content-Type":"application/xml; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"}});
     }
-    const typeSlug=cleanSlug(u.searchParams.get("type")||"");
-    const state=cleanState(u.searchParams.get("state")||"");
+    const typeSlug=cleanSlug((pm&&pm[1])||u.searchParams.get("type")||"");
+    const state=cleanState((pm&&pm[2])||u.searchParams.get("state")||"");
     if(!typeSlug){
       return new Response(renderIndex(),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=3600, stale-while-revalidate=86400","X-Robots-Tag":"index,follow,max-image-preview:large"}});
     }
