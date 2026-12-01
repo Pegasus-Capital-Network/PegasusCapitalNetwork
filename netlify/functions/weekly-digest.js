@@ -3,9 +3,9 @@
 // netlify/functions/weekly-digest.js
 //
 // "What's new in the network this week" to every active member who has not
-// opted out: new members (public fields only), the most-liked feed posts,
+// opted out: the most-liked feed posts,
 // upcoming events, and a one-line network snapshot. Skips the send entirely
-// when nothing happened (no new members, posts, or events).
+// when nothing happened (no posts or events).
 //
 // Runs weekly (see netlify.toml). Server-side only: service_role + Resend REST.
 // Opt-out: /unsubscribe?e=<email>&digest=1 → profiles.digest_opt_out = true.
@@ -43,13 +43,11 @@ async function count(path){
   return m ? parseInt(m[1],10) : null;
 }
 
-function profileHref(p){ return p.profile_slug ? ORIGIN+"/u/"+encodeURIComponent(p.profile_slug) : ORIGIN+"/public-profile.html?id="+encodeURIComponent(p.id||p.user_id||""); }
 function fmtWhen(ts){ try{ return new Date(ts).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Los_Angeles"})+" PT"; }catch(_){ return ""; } }
 
 async function gather(){
   const since = new Date(Date.now()-7*864e5).toISOString();
-  const [members, posts, events, nMembers, nPages, nPosts] = await Promise.all([
-    sb("/rest/v1/profiles?select=id,full_name,professional_title,headline,company_name,location,profile_slug,created_at&deleted_at=is.null&full_name=not.is.null&created_at=gte."+encodeURIComponent(since)+"&id=neq."+SYSTEM_ACCOUNT+"&order=created_at.desc&limit=12"),
+  const [posts, events, nMembers, nPages, nPosts] = await Promise.all([
     rpc("get_network_feed", { p_limit: 50 }),
     rpc("get_upcoming_events", { p_limit: 5 }),
     count("/rest/v1/profiles?select=id&deleted_at=is.null").catch(()=>null),
@@ -58,19 +56,13 @@ async function gather(){
   ]);
   const weekPosts = (posts||[]).filter(p => p.created_at >= since).sort((a,b)=>(b.like_count||0)-(a.like_count||0)||(b.created_at>a.created_at?1:-1)).slice(0,5);
   const totals = (nMembers!=null && nPages!=null && nPosts!=null) ? { members_total:nMembers, public_pages:nPages, feed_posts:nPosts } : null;
-  return { members: members||[], posts: weekPosts, events: (events||[]).slice(0,5), totals, since };
+  return { posts: weekPosts, events: (events||[]).slice(0,5), totals, since };
 }
 
 function html(first, d, unsub){
   const h2 = (t)=>'<p style="margin:26px 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#697386;font-family:Arial,Helvetica,sans-serif;">'+esc(t)+'</p>';
   const row = (inner)=>'<div style="padding:10px 0;border-top:1px solid #eef1f4;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#172033;">'+inner+'</div>';
   let body = '';
-  if(d.members.length){
-    body += h2("New in the network");
-    body += d.members.map(m => row('<a href="'+esc(profileHref(m))+'" style="color:#172033;font-weight:bold;text-decoration:none;">'+esc(m.full_name)+'</a>'+
-      (m.professional_title||m.headline||m.company_name ? '<span style="color:#5b6573;"> — '+esc([m.professional_title||m.headline, m.company_name].filter(Boolean).join(" · "))+'</span>' : '')+
-      (m.location ? '<span style="color:#8a97a8;"> · '+esc(m.location)+'</span>' : ''))).join("");
-  }
   if(d.posts.length){
     body += h2("Most noticed this week");
     body += d.posts.map(p => row('<a href="'+esc(ORIGIN+"/feed/post/"+p.id)+'" style="color:#172033;font-weight:bold;text-decoration:none;">'+esc(p.title||trunc(p.content,70))+'</a>'+
@@ -104,7 +96,6 @@ function html(first, d, unsub){
 }
 function text(first, d, unsub){
   const lines = ["Hi "+first+" — this week in the Pegasus Capital Network:", ""];
-  if(d.members.length){ lines.push("NEW IN THE NETWORK"); d.members.forEach(m=>lines.push("- "+m.full_name+(m.company_name?" · "+m.company_name:"")+" "+profileHref(m))); lines.push(""); }
   if(d.posts.length){ lines.push("MOST NOTICED THIS WEEK"); d.posts.forEach(p=>lines.push("- "+(p.title||trunc(p.content,70))+" — "+p.author_name+" "+ORIGIN+"/feed/post/"+p.id)); lines.push(""); }
   if(d.events.length){ lines.push("UPCOMING EVENTS"); d.events.forEach(e=>lines.push("- "+(e.title||"Event")+" · "+fmtWhen(e.event_at)+" "+ORIGIN+"/feed/post/"+e.id)); lines.push(""); }
   lines.push("Open the Network Feed: "+ORIGIN+"/feed", "Share my profile: "+ORIGIN+"/share-studio.html", "Invite someone I trust: "+ORIGIN+"/dashboard.html?invite=1", "", "— Pegasus Capital Network", ADDRESS, "Unsubscribe from the digest: "+unsub);
@@ -132,7 +123,7 @@ exports.handler = async (event) => {
   const out = { skipped:false, recipients:0, sent:0, failed:0, errors:[] };
   try{
     const d = await gather();
-    if(!d.members.length && !d.posts.length && !d.events.length){ out.skipped = true; out.reason = "nothing new this week"; console.log("[weekly-digest]", JSON.stringify(out)); return { statusCode:200, body: JSON.stringify(out) }; }
+    if(!d.posts.length && !d.events.length){ out.skipped = true; out.reason = "nothing new this week"; console.log("[weekly-digest]", JSON.stringify(out)); return { statusCode:200, body: JSON.stringify(out) }; }
     // Recipients: active members with an email who have not opted out; never the
     // system account; never anyone who opted out of invitations.
     const [members, optedOut] = await Promise.all([
