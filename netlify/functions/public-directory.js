@@ -120,7 +120,7 @@ function bentoHTML(ctx){
   const states=sc.length?'<div class="bt bt-states">'+k("By state")+'<div class="bt-chips">'+sc.map(([st,n])=>'<a href="'+esc(dirPath("businesses",activeSection,null,st))+'">'+esc(STATE_NAMES[st])+' '+n+'</a>').join("")+'</div></div>':'';
   const cap='<a class="bt bt-link" href="'+esc(m.cap.href)+'">'+k(m.cap.k)+'<strong>'+esc(m.cap.t)+'</strong><em>'+esc(m.cap.cta)+' →</em></a>';
   const jobs='<a class="bt bt-link" href="'+esc(m.jobs.href)+'">'+k("Jobs & Talent")+'<strong>'+esc(m.jobs.t)+'</strong><em>Post a role or find work →</em></a>';
-  return '<style>.biz-cats{display:none}</style><section class="bento'+(states?'':' nostates')+'" aria-label="'+esc(secObj.label)+' at a glance">'+cats+note+action+comp+states+cap+jobs+'</section>';
+  return '<style>.biz-cats,.biz-states{display:none}</style><section class="bento'+(states?'':' nostates')+'" aria-label="'+esc(secObj.label)+' at a glance">'+cats+note+action+comp+states+cap+jobs+'</section>';
 }
 // Next-step links under the heading of each expansion section.
 const SECTION_LINKS={
