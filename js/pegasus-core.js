@@ -97,7 +97,8 @@
   // --- UNIFIED PUBLIC MENU: one structure for every page (top bar + mobile) ---
   var NAV_GROUPS=[
     ['Directory',[
-      ['Business Directory','/businesses','2,700+ companies'],
+      ['Business Directory','/businesses','2,900+ companies'],
+      ['Products','/products','Try, pilot, partner, invest'],
       ['Lender Directory','/lenders','Ranked by real lending'],
       ['Lender Rankings','/rankings','HMDA 2025'],
       ['Real Estate Agents','/realtors.html','Agents & brokers'],

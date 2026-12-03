@@ -304,6 +304,24 @@
   to = "/lend.html"
   status = 200
 
+# ── Pegasus Products (migration 113): server-rendered showcase ──
+[[redirects]]
+  from = "/products"
+  to = "/.netlify/functions/public-products"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/products/:slug"
+  to = "/.netlify/functions/public-products?slug=:slug"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/list-your-product"
+  to = "/list-your-product.html"
+  status = 200
+
 [[redirects]]
   from = "/business/:slug"
   to = "/.netlify/functions/presence-seo-page?kind=business&slug=:slug"

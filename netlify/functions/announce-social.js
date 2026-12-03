@@ -50,13 +50,29 @@ function laLocal(date){
   return p.year+"-"+p.month+"-"+p.day+"T"+(p.hour==="24"?"00":p.hour)+":"+p.minute+":"+p.second;
 }
 
-async function schedule(r){
+function productText(r){
+  const needs = { customers:"customers", pilots:"pilot partners", investment:"investors", partners:"resellers and partners", acquisition:"a strategic buyer" };
+  const want = (r.intents||[]).map(i=>needs[i]).filter(Boolean).join(", ");
+  const parts = [clean(r.name, 80) + " is on Pegasus Products.", clean(r.tagline, 160)];
+  if(r.description) parts.push(clean(r.description, 420));
+  if(r.audience) parts.push("Built for: " + clean(r.audience, 160));
+  if(r.offer) parts.push("Offer: " + clean(r.offer, 60));
+  if(want) parts.push("Looking for " + want + ".");
+  parts.push("See the product, the video and how to try it: " + ORIGIN + "/products/" + r.slug);
+  parts.push((r.intents||[]).includes("investment")
+    ? "Published at the company's request. Pegasus makes introductions only. Not an offer of securities."
+    : "Published at the company's request.");
+  parts.push("#software #startups #B2B #PegasusProducts");
+  return parts.join("\n\n");
+}
+
+async function schedule(r, text){
   const token = process.env.METRICOOL_TOKEN;
   const userId = process.env.METRICOOL_USER_ID || "4952877";
   const blogId = process.env.METRICOOL_BLOG_ID || "6769820";
   const networks = (process.env.METRICOOL_NETWORKS || "linkedin,facebook").split(",").map(s=>s.trim()).filter(Boolean);
   const body = {
-    text: postText(r),
+    text: text || postText(r),
     publicationDate: { dateTime: laLocal(new Date(Date.now() + 10*60*1000)), timezone: "America/Los_Angeles" },
     providers: networks.map(n=>({ network:n })),
     autoPublish: true, draft: false, shortener: false, media: [], descendants: [], firstCommentText: "",
@@ -89,6 +105,23 @@ export default async () => {
     }catch(e){
       await sb("/rest/v1/funding_requests?id=eq."+r.id, { method:"PATCH", body:JSON.stringify({ social_status:"error", social_error:String(e.message||e).slice(0,300) }) }).catch(()=>{});
       out.push({ id:r.id, status:"error", error:String(e.message||e) });
+    }
+  }
+  // Products (migration 113): post at most one due product to the feed, then
+  // schedule any feed-posted product that has not gone to social yet.
+  try{ await sb("/rest/v1/rpc/pn_product_announce_due", { method:"POST", body:"{}" }); }
+  catch(e){ out.push({ product:"announce_due", status:"error", error:String(e.message||e) }); }
+  const prods = await sb("/rest/v1/pn_products?select=id,slug,name,tagline,description,audience,offer,intents&status=eq.active&public_consent=eq.true&announce_signal_id=not.is.null&social_status=is.null&order=announced_at.asc&limit=2").catch(()=>[]);
+  for(const r of prods||[]){
+    const claimed = await sb("/rest/v1/pn_products?id=eq."+r.id+"&social_status=is.null", { method:"PATCH", headers:{ Prefer:"return=representation" }, body:JSON.stringify({ social_status:"sending" }) });
+    if(!claimed || !claimed.length) continue;
+    try{
+      await schedule(r, productText(r));
+      await sb("/rest/v1/pn_products?id=eq."+r.id, { method:"PATCH", body:JSON.stringify({ social_status:"scheduled", social_error:null }) });
+      out.push({ product:r.slug, status:"scheduled" });
+    }catch(e){
+      await sb("/rest/v1/pn_products?id=eq."+r.id, { method:"PATCH", body:JSON.stringify({ social_status:"error", social_error:String(e.message||e).slice(0,300) }) }).catch(()=>{});
+      out.push({ product:r.slug, status:"error", error:String(e.message||e) });
     }
   }
   console.log("[announce-social]", JSON.stringify(out));
