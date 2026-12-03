@@ -51,6 +51,77 @@ function classifyPerson(p){
   if (h.trim()) { for (const r of PERSON_ROLES) { for (const kw of r.match) { if (h.includes(kw)) return r.slug; } } }
   return "other";
 }
+// Bento header for each business section root page (Dec 2026). Only real data:
+// category counts and states come from the facet views, names are real
+// listed companies, notes carry their source.
+const SECTION_META={
+  capital:{primary:["Find a lender for my deal","/find-a-lender"],secondary:["Invest in loans","/pegasus-direct-lending.html"],
+    note:{tickerRate:true,big:"",unit:"avg private lender rate",text:"Average rate across the lending programs lenders publish on Pegasus.",source:"Pegasus lending programs, updated every 15 minutes"},
+    action:{k:"Lending programs",t:"See who lends what before you call anyone.",x:"Bridge, DSCR, construction, fix & flip and home loans, as lenders describe their own appetite.",href:"/lending-programs.html",cta:"Browse lending programs"},
+    cap:{k:"Rankings",t:"2025 lender rankings by real origination volume (HMDA).",href:"/rankings",cta:"See the rankings"},
+    jobs:{t:"Loan officers, underwriters, processors, closers.",href:"/jobs?cat=mlo"}},
+  advisors:{primary:["Submit a capital need","/request-capital.html"],secondary:["Find a lender","/find-a-lender"],
+    action:{k:"Capital placement",t:"Need capital placed for a project or a business?",x:"Describe the need once. It is reviewed, then shown to capital providers that fit.",href:"/request-capital.html",cta:"Submit a capital need"},
+    cap:{k:"Capital",t:"Lenders and funds that work with advisors and brokers.",href:"/businesses/capital",cta:"Capital & lenders"},
+    jobs:{t:"Advisors, planners, analysts and investor relations.",href:"/jobs?cat=advisor"}},
+  realestate:{primary:["Find a real estate agent","/realtors.html"],secondary:["Finance a deal","/get-financing.html"],
+    action:{k:"Agents & brokers",t:"Looking for an agent?",x:"Agents and brokers have their own directory, by state and specialty.",href:"/realtors.html",cta:"Browse agents"},
+    cap:{k:"Financing",t:"Bridge, DSCR and fix & flip lenders for investors.",href:"/get-financing.html",cta:"Finance an investment deal"},
+    jobs:{t:"Agents, brokers, property and asset managers.",href:"/jobs?cat=real_estate_agent"}},
+  construction:{primary:["List your company","/signup.html"],secondary:["Construction financing","/get-financing.html"],
+    names:["Turner Construction Company","Bechtel","Kiewit","Gensler","DPR Construction","Mortenson","AECOM","Skanska USA","Clark Construction Group"],
+    action:{k:"Construction financing",t:"Building? Finance ground-up and renovation.",x:"Ground-up construction and fix & flip lenders publish their programs on Pegasus.",href:"/get-financing.html",cta:"Get financing"},
+    cap:{k:"Lenders",t:"Private and construction lenders by state.",href:"/businesses/capital/private-lenders",cta:"Private lenders"},
+    jobs:{t:"Project managers, superintendents, estimators, trades.",href:"/jobs?cat=construction"}},
+  energy:{primary:["List your company","/signup.html"],secondary:["Post a requirement","/infrastructure-submit.html"],
+    names:["Equinix","Digital Realty","NextEra Energy Resources","GE Vernova","Quanta Services","Vertiv","Invenergy","Crusoe","Schneider Electric"],
+    note:{big:"160+",unit:"weeks",text:"Lead time for large power transformers. Equipment, not land, now sets the schedule for data center and power projects.",source:"Wood Mackenzie data reported by Reuters, 2026"},
+    action:{k:"Infrastructure marketplace",t:"Have equipment, powered land or a site? Need one?",x:"List an asset or post a buyer requirement. Reviewed before it goes live.",href:"/infrastructure",cta:"Open the marketplace"},
+    cap:{k:"Project capital",t:"Infrastructure funds and investors for energy and data center projects.",href:"/businesses/energy/energy-capital",cta:"See capital providers"},
+    jobs:{t:"Electricians, engineers, data center operations.",href:"/jobs?cat=energy"}},
+  business:{primary:["List your firm","/signup.html"],secondary:["SBA & business lenders","/businesses/capital/sba-business-lenders"],
+    names:["Lincoln International","Harris Williams","Sunbelt Business Brokers","Kroll","Houlihan Lokey","Benchmark International","Teamshares","Axial"],
+    action:{k:"Acquisition financing",t:"Buying a business? Line up the capital first.",x:"SBA and business lenders, private credit and acquirers are on Pegasus.",href:"/businesses/capital/sba-business-lenders",cta:"Business lenders"},
+    cap:{k:"Private credit",t:"Private equity and credit firms that back acquisitions.",href:"/businesses/capital/private-equity-credit",cta:"Private equity & credit"},
+    jobs:{t:"M&A analysts, business brokers, deal teams.",href:"/jobs?cat=m_and_a"}},
+  franchise:{primary:["List your brand","/signup.html"],secondary:["Franchise finance","/businesses/franchise/franchise-finance"],
+    names:["Marriott International","Hilton","McDonald's","Planet Fitness","Wingstop","The UPS Store","Neighborly","Jersey Mike's Subs"],
+    action:{k:"Franchise finance",t:"Opening a unit? See who finances franchisees.",x:"Franchise lenders and SBA programs listed next to the brands.",href:"/businesses/franchise/franchise-finance",cta:"Franchise lenders"},
+    cap:{k:"SBA lenders",t:"SBA and business lenders across the US.",href:"/businesses/capital/sba-business-lenders",cta:"SBA & business lenders"},
+    jobs:{t:"General managers, multi-unit and franchise operations.",href:"/jobs?cat=franchise"}},
+  international:{primary:["List your organization","/signup.html"],secondary:["Introduce a mandate","/private-network.html#register"],
+    names:["AmCham Dubai","JETRO","Invest Saudi","U.S.-India Business Council","Amcham Brasil","AmCham Poland","American Chamber of Commerce in Ukraine","Fragomen"],
+    action:{k:"Private Network",t:"Investing in the US from abroad?",x:"Family offices and international investors introduce their mandate to US developers and lenders.",href:"/private-network.html#register",cta:"Introduce your mandate"},
+    cap:{k:"EB-5",t:"Foreign investment and EB-5 sponsors.",href:"/businesses/international/foreign-investment",cta:"Foreign investment & EB-5"},
+    jobs:{t:"International business, trade and market entry roles.",href:"/jobs?cat=international"}},
+  services:{primary:["List your firm","/signup.html"],secondary:["Find a lender","/find-a-lender"],
+    action:{k:"Closing",t:"The firms that take a deal from term sheet to closing.",x:"Title and escrow, appraisal, insurance, legal and 1031, accounting and tax.",href:"/businesses/services/title-escrow",cta:"Title & escrow"},
+    cap:{k:"Capital",t:"Lenders your clients are working with.",href:"/businesses/capital",cta:"Capital & lenders"},
+    jobs:{t:"Escrow, title, appraisal and closing roles.",href:"/jobs?cat=escrow_title"}}
+};
+function bentoHTML(ctx){
+  const {secObj,rows,stateFacets,activeSection,ticker}=ctx;
+  const m=SECTION_META[activeSection]; if(!secObj||!m) return "";
+  const subs=(secObj.subs||[]).slice().sort((a,b)=>b.n-a.n);
+  const max=Math.max(1,...subs.map(c=>c.n));
+  const k=t=>'<span class="bt-k">'+esc(t)+'</span>';
+  const cats='<div class="bt bt-cats">'+'<div class="bt-head">'+k("Who is here")+'<span class="bt-total">'+Number(secObj.total).toLocaleString("en-US")+' <small>companies</small></span></div>'+
+    subs.map(c=>'<a class="bt-row" href="'+esc(dirPath("businesses",activeSection,c.slug))+'"><span class="bt-name">'+esc(c.label)+'</span><span class="bt-bar"><i style="width:'+Math.max(4,Math.round(c.n/max*100))+'%"></i></span><span class="bt-n">'+c.n+'</span></a>').join("")+'</div>';
+  let note="";
+  if(m.note){
+    const big=m.note.tickerRate?(ticker&&ticker.rate?ticker.rate:""):m.note.big;
+    if(big) note='<div class="bt bt-dark">'+k(m.note.tickerRate?"Market":"Market note")+'<div class="bt-big">'+esc(big)+' <small>'+esc(m.note.unit)+'</small></div><p>'+esc(m.note.text)+'</p><span class="bt-src">'+esc(m.note.source)+'</span></div>';
+  }
+  if(!note) note='<div class="bt bt-dark">'+k("On Pegasus")+'<div class="bt-big">'+Number(secObj.total).toLocaleString("en-US")+' <small>companies</small></div><p>'+esc(subs.length)+' categories. Every page is public and can be claimed by the company it describes.</p></div>';
+  const action='<a class="bt bt-soft" href="'+esc(m.action.href)+'">'+k(m.action.k)+'<strong>'+esc(m.action.t)+'</strong><span>'+esc(m.action.x)+'</span><em>'+esc(m.action.cta)+' →</em></a>';
+  const names=(m.names&&m.names.length?m.names:[...new Set((rows||[]).map(r=>txt(r.name)).filter(Boolean))].slice(0,9));
+  const comp='<div class="bt bt-names">'+k("Companies on Pegasus")+'<div class="bt-chips">'+names.map(n=>'<span>'+esc(n)+'</span>').join("")+'</div><span class="bt-mut">Is your company listed? Claim the page to add your team, projects and contacts.</span></div>';
+  const sc=[...stateCounts(stateFacets||[],activeSection,null).entries()].sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const states=sc.length?'<div class="bt bt-states">'+k("By state")+'<div class="bt-chips">'+sc.map(([st,n])=>'<a href="'+esc(dirPath("businesses",activeSection,null,st))+'">'+esc(STATE_NAMES[st])+' '+n+'</a>').join("")+'</div></div>':'';
+  const cap='<a class="bt bt-link" href="'+esc(m.cap.href)+'">'+k(m.cap.k)+'<strong>'+esc(m.cap.t)+'</strong><em>'+esc(m.cap.cta)+' →</em></a>';
+  const jobs='<a class="bt bt-link" href="'+esc(m.jobs.href)+'">'+k("Jobs & Talent")+'<strong>'+esc(m.jobs.t)+'</strong><em>Post a role or find work →</em></a>';
+  return '<style>.biz-cats{display:none}</style><section class="bento'+(states?'':' nostates')+'" aria-label="'+esc(secObj.label)+' at a glance">'+cats+note+action+comp+states+cap+jobs+'</section>';
+}
 // Next-step links under the heading of each expansion section.
 const SECTION_LINKS={
   construction:[["Construction financing","/get-financing.html"],["Construction jobs","/jobs?cat=construction"],["List your company","/signup.html"]],
@@ -213,6 +284,16 @@ async function loadBusinesses(section,category,state,page){
   }
 }
 // Active Featured (house) / Sponsored (paid) placements — a handful of rows.
+// Pegasus market numbers (avg private lender rate) for the Capital bento.
+async function loadTicker(){
+  try{
+    const {url,key}=cfg();
+    const res=await fetch(url+"/rest/v1/market_ticker?select=symbol,value&symbol=in.(PEG_RATE)",{headers:{apikey:key,Authorization:"Bearer "+key}});
+    if(!res.ok) return {};
+    const rows=await res.json(); const r=(rows||[]).find(x=>x.symbol==="PEG_RATE");
+    const v=r?parseFloat(r.value):NaN; return isFinite(v)?{rate:v.toFixed(2)+"%"}:{};
+  }catch(_){return {};}
+}
 async function loadPlacements(){
   try{
     const {url,key}=cfg();
@@ -421,6 +502,7 @@ function render(ctx){
     }
   }
 
+  const bento=(kind==="businesses"&&secObj&&!subObj&&!activeState&&page===1)?bentoHTML({secObj,rows,stateFacets,activeSection,ticker:ctx.ticker}):"";
   const subnav=(sectioned?sectionNav(kind,sections,activeSection,activeSub,activeState):"")+(kind==="businesses"?stateNav(kind,stateFacets,activeSection,activeSub,activeState):"");
   const emptyMsg=activeState
     ? 'No '+scopeLabel.toLowerCase()+' are listed in '+stateName+' yet.'
@@ -439,7 +521,7 @@ function render(ctx){
     '.biz-sections{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px auto 0;max-width:960px}.biz-sections a{padding:8px 14px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text2);font-size:12.5px;font-weight:600}.biz-sections a span{color:var(--text3);font-weight:400}.biz-sections a.on{background:var(--blue);color:#fff;border-color:var(--blue)}.biz-sections a.on span{color:rgba(255,255,255,.75)}'+
     '.biz-cats{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto 0;max-width:960px}.biz-cats a{padding:6px 12px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--text2);font-size:11.5px}.biz-cats a span{color:var(--text3)}.biz-cats a.on{background:var(--text);color:var(--bg);border-color:var(--text)}.biz-cats a.on span{color:rgba(255,255,255,.7)}'+
     '.biz-states{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin:14px auto 0;max-width:960px}.biz-states-label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-right:4px}.biz-states a{padding:6px 12px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--text2);font-size:11.5px}.biz-states a span{color:var(--text3)}.biz-states a.on{background:var(--blue);color:#fff;border-color:var(--blue)}.biz-states a.on span{color:rgba(255,255,255,.75)}'+
-    '.dir-badge{display:inline-block;margin-top:6px;font-size:10.5px;font-family:var(--mono);letter-spacing:.04em;color:var(--blue);background:var(--blue-dim);border-radius:999px;padding:3px 9px}'+
+    '.dir-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 0}.dir-actions a{padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--border);color:var(--blue)}.dir-actions a.pri{background:var(--blue);border-color:var(--blue);color:#fff}.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin:26px 0 8px}.bt{border:1px solid var(--border);border-radius:18px;padding:20px 22px;background:var(--bg1);display:flex;flex-direction:column;gap:9px;text-decoration:none;color:var(--text2);min-width:0}a.bt:hover{border-color:var(--blue)}.bt-k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}.bt-cats{grid-column:span 7;grid-row:span 2;box-shadow:var(--sh-card)}.bt-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}.bt-total{font-size:28px;font-weight:800;color:var(--blue);letter-spacing:-.02em}.bt-total small,.bt-big small{font-size:13px;font-weight:500;color:var(--text3);letter-spacing:0}.bt-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--border);text-decoration:none}.bt-name{flex:1;font-size:14px;font-weight:600;color:var(--text)}.bt-bar{width:140px;height:6px;border-radius:3px;background:var(--bg2,#eef1f4)}.bt-bar i{display:block;height:6px;border-radius:3px;background:var(--blue)}.bt-n{width:34px;text-align:right;font-size:13px;color:var(--text2)}.bt-dark{grid-column:span 5;background:#0e1824;border-color:#0e1824;color:#c9d1dc}.bt-dark .bt-k{color:#9aa6b5}.bt-big{font-size:42px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1}.bt-dark .bt-big small{color:#c9d1dc}.bt-dark p{margin:0;font-size:13.5px;line-height:1.5}.bt-src{font-size:11px;color:#7d8a9b}.bt-soft{grid-column:span 5;background:var(--bg2,#f6f7f9)}.bt strong{font-size:16px;line-height:1.35;color:var(--text)}.bt-soft span:not(.bt-k){font-size:13.5px}.bt em{font-style:normal;margin-top:auto;font-size:13.5px;font-weight:700;color:var(--blue)}.bt-names{grid-column:span 8}.bt-states{grid-column:span 4}.nostates .bt-names{grid-column:span 12}.bt-chips{display:flex;flex-wrap:wrap;gap:7px}.bt-chips span,.bt-chips a{font-size:12.5px;color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:5px 11px;text-decoration:none}.bt-chips span{background:var(--bg2,#f6f7f9)}.bt-mut{font-size:12.5px;color:var(--text3)}.bt-link{grid-column:span 6}.dir-all{font-size:20px;font-weight:800;margin:28px 0 0;color:var(--text);letter-spacing:-.02em}@media(max-width:860px){.bento>.bt{grid-column:span 12!important;grid-row:auto!important}.bt-bar{width:80px}}.dir-badge{display:inline-block;margin-top:6px;font-size:10.5px;font-family:var(--mono);letter-spacing:.04em;color:var(--blue);background:var(--blue-dim);border-radius:999px;padding:3px 9px}'+
     '.dir-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}.dir-card{background:var(--bg1);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh-card)}.dir-link{display:flex;gap:16px;padding:20px;text-decoration:none}.dir-avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;flex:none}.dir-initial{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17315A,#0E1E36);color:#fff;font-family:var(--serif);font-size:28px}.dir-card h2{font-size:16px;margin:2px 0 5px;color:var(--text)}.dir-meta{font-size:12px;color:var(--text3);margin:0}.dir-desc{font-size:12.5px;line-height:1.5;color:var(--text2);margin:8px 0 0}.dir-open{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--blue)}.dir-pager{display:flex;justify-content:center;gap:10px;margin-top:30px}.dir-pager a{padding:9px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--text2)}.dir-empty{text-align:center;padding:50px;color:var(--text3)}'+SEARCH_CSS+'@media(max-width:760px){.dir-wrap{padding:32px 20px 54px}.dir-grid{grid-template-columns:1fr}}</style><script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script></head><body>'+
     '<nav class="pub-nav"><a class="brand" href="/"><img class="brand-mark" src="/assets/brand/pegasus-symbol.svg" alt="Pegasus"><span>Pegasus Network</span></a><div class="pub-links"><a href="/feed">Feed</a><a href="/businesses">Directory</a><a href="/lenders">Lenders</a><a href="/explore.html">Explore</a></div><div class="nav-cta" id="dirNavCta"><a class="btn btn-ghost" href="/signin.html">Sign In</a><a class="btn btn-pri" href="/signup.html">Create Free Profile</a></div></nav>'+
     // Page is CDN-cached for everyone, so swap the guest CTA client-side for signed-in members.
@@ -447,8 +529,9 @@ function render(ctx){
     '<main class="dir-wrap"><header class="dir-head"><div class="eyebrow" style="justify-content:center">Public Network</div><h1>'+esc(h1)+'</h1><p>'+esc(desc)+'</p>'+
     // Capital & Lenders section → HMDA 2025 lender rankings (/rankings) + Lender Matcher (/find-a-lender).
     (kind==="businesses"&&activeSection==="capital"?'<p style="margin:8px 0 0;font-size:13px"><a href="/rankings" style="color:var(--blue);text-decoration:none;font-weight:600">2025 lender rankings →</a> · <a href="/find-a-lender" style="color:var(--blue);text-decoration:none;font-weight:600">Find a lender for your deal →</a></p>':'')+
-    (kind==="businesses"&&SECTION_LINKS[activeSection]?'<p style="margin:8px 0 0;font-size:13px">'+SECTION_LINKS[activeSection].map(l=>'<a href="'+l[1]+'" style="color:var(--blue);text-decoration:none;font-weight:600">'+esc(l[0])+' →</a>').join(' · ')+'</p>':'')+
-    (kind==="businesses"?searchBox(""):"")+subnav+'</header>'+
+    (bento&&SECTION_META[activeSection]?'<div class="dir-actions"><a class="pri" href="'+esc(SECTION_META[activeSection].primary[1])+'">'+esc(SECTION_META[activeSection].primary[0])+'</a><a href="'+esc(SECTION_META[activeSection].secondary[1])+'">'+esc(SECTION_META[activeSection].secondary[0])+'</a></div>':'')+
+    (!bento&&kind==="businesses"&&SECTION_LINKS[activeSection]?'<p style="margin:8px 0 0;font-size:13px">'+SECTION_LINKS[activeSection].map(l=>'<a href="'+l[1]+'" style="color:var(--blue);text-decoration:none;font-weight:600">'+esc(l[0])+' →</a>').join(' · ')+'</p>':'')+
+    (kind==="businesses"?searchBox(""):"")+subnav+'</header>'+bento+(bento?'<h2 class="dir-all">All '+esc(secObj.label.toLowerCase())+' companies</h2>':'')+
     (featured.length?'<section class="dir-feat" aria-label="Featured companies"><div class="dir-feat-h">Featured</div><div class="dir-grid">'+featured.map(x=>card(Object.assign({},x,{placement:x.kind}),kind)).join("")+'</div></section>':'')+
     (rows.length?'<section class="dir-grid">'+rows.map(x=>card(x,kind)).join("")+'</section>':'<div class="dir-empty">'+esc(emptyMsg)+'</div>')+
     '<nav class="dir-pager" aria-label="Pagination">'+(hasPrev?'<a href="'+esc(path+(page===2?"":"?page="+(page-1)))+'">← Previous</a>':'')+(hasNext?'<a href="'+esc(path+"?page="+(page+1))+'">Next →</a>':'')+'</nav></main>'+
@@ -501,7 +584,7 @@ export default async (request)=>{
       return new Response(render({kind,page:1,rows,total:rows.length,search:q}),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=120, stale-while-revalidate=600","Netlify-Vary":"query=q","X-Robots-Tag":"noindex,follow"}});
     }
     if(kind==="businesses"){
-      const [facets,stateFacets,placements]=await Promise.all([loadBusinessFacets(),loadStateFacets(),loadPlacements()]);
+      const [facets,stateFacets,placements,ticker]=await Promise.all([loadBusinessFacets(),loadStateFacets(),loadPlacements(),loadTicker()]);
       const sections=buildBusinessSections(facets);
       let activeSection=cleanSlug(u.searchParams.get("section"))||"all";
       let activeSub=cleanSlug(u.searchParams.get("category"))||null;
@@ -516,7 +599,7 @@ export default async (request)=>{
       const rows=enriched.slice(0,listed.rows.length);
       if(page>1&&!rows.length) return errPage(404,"Directory page not found");
       const featured=enriched.slice(listed.rows.length);
-      return new Response(render({kind,page,rows,total,sections,activeSection,activeSub,activeState,stateFacets,featured}),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=300, stale-while-revalidate=600","Netlify-Vary":"query=page|section|category|state","X-Robots-Tag":"index,follow,max-image-preview:large"}});
+      return new Response(render({kind,page,rows,total,sections,activeSection,activeSub,activeState,stateFacets,featured,ticker}),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=300, stale-while-revalidate=600","Netlify-Vary":"query=page|section|category|state","X-Robots-Tag":"index,follow,max-image-preview:large"}});
     }
     if(kind==="people"){
       const all=await loadPeopleAll();
