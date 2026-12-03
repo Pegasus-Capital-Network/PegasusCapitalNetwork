@@ -2,7 +2,7 @@
 <title>Pegasus Capital Network | Find Lenders, Investors & Business Partners</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Connect lenders, investors, developers, brokers, founders and businesses. Create a free professional profile, explore companies and discover opportunities.">
+<meta name="description" content="Connect lenders, investors, developers, contractors, energy, franchise and international businesses. Explore 2,900+ companies, create a free professional profile and discover opportunities.">
 <link rel="canonical" href="https://pegasuscapitalnetwork.com/">
 <meta property="og:title" content="Pegasus Capital Network | Connect People, Capital & Opportunities">
 <meta property="og:description" content="Discover lenders, investors, founders, developers and business partners. Join Pegasus Capital Network and build meaningful professional connections.">
@@ -156,6 +156,60 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
 .youtube-links a{font-size:12.5px;font-weight:700;padding:9px 13px;border-radius:8px;background:var(--navy);color:white;white-space:nowrap}
 .youtube-links a.secondary{background:white;color:var(--navy);border:1px solid #ced9e5}
 @media(max-width:720px){.youtube-announcement{display:block;padding:18px;margin-top:10px}.youtube-links{margin-top:13px}}
+
+/* homepage v2: showcase switcher (Dec 2026) */
+.hero2{padding:40px 0 26px;text-align:left}
+.hero2-in{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:space-between}
+.hero2-text{flex:999 1 520px;min-width:0}
+.hero2 h1{font-size:clamp(32px,4.4vw,50px);margin:0}
+.hero2 .sub{margin:12px 0 0;max-width:62ch;font-size:17px}
+.hero2 .founding-pill{margin:0 0 14px}
+.hero2 .hero-actions{margin:0;justify-content:flex-start}
+.showcase{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.sc-list{flex:1 1 300px;max-width:360px;display:flex;flex-direction:column;gap:6px}
+.sc-tab{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-family:var(--sans);text-align:left;transition:background .15s,border-color .15s}
+.sc-tab:hover{background:var(--bg2)}
+.sc-tab[aria-selected="true"]{border-color:var(--navy);background:var(--bg2)}
+.sc-ico{width:32px;height:32px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--bg2);color:var(--navy);border:1px solid var(--line)}
+.sc-tab[aria-selected="true"] .sc-ico{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sc-name{flex:1;font-size:14.5px;font-weight:600;color:var(--ink)}
+.sc-n{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sc-stage{flex:999 1 560px;min-width:0;position:relative;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.sc-bar{position:absolute;left:0;right:0;top:0;height:3px}
+.sc-bar i{display:block;height:100%;width:0;background:var(--navy)}
+.sc-bar.run i{animation:scbar 7s linear forwards}
+@keyframes scbar{from{width:0}to{width:100%}}
+.sc-panel{padding:30px 32px 26px;display:flex;flex-direction:column;gap:18px;min-height:100%;box-sizing:border-box}
+.sc-panel[hidden]{display:none}
+.sc-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
+.sc-label,.sc-clabel{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sc-clabel{margin-bottom:9px}
+.sc-more{font-size:13px;font-weight:600;color:var(--navy)}
+.sc-panel h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.15;margin:-6px 0 0}
+.sc-desc{font-size:15.5px;line-height:1.55;color:var(--text);max-width:64ch;margin:-4px 0 0}
+.sc-stats{display:flex;gap:36px;flex-wrap:wrap}
+.sc-v{font-size:36px;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.sc-l{font-size:12.5px;color:var(--muted);margin-top:6px}
+.sc-chips{display:flex;flex-wrap:wrap;gap:7px}
+.sc-chips span{font-size:12.5px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.sc-note{background:var(--bg2);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink2)}
+.dot{width:7px;height:7px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.15);flex:none;display:inline-block}
+.sc-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.feedline{position:relative;z-index:2;margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:13px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff}
+.fl-k{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fl-t{flex:1 1 320px;font-size:14px;font-weight:500;color:var(--ink)}
+.fl-go{font-size:13px;font-weight:600;color:var(--navy)}
+.dir-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:26px 20px 0;font-size:13px}
+.dir-links a{color:var(--muted)}.dir-links a:hover{color:var(--navy)}
+@media(max-width:760px){
+ .hero2{padding:24px 0 16px}
+ .sc-list{max-width:none;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+ .sc-list::-webkit-scrollbar{display:none}
+ .sc-tab{width:auto;flex:none;padding:8px 12px}
+ .sc-ico{width:26px;height:26px}
+ .sc-panel{padding:22px 18px 18px}
+ .sc-v{font-size:28px}
+}
 </style><script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script>
 <script type="application/ld+json">
 {
@@ -193,100 +247,107 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
   </div>
 </header>
 
-<section class="hero"><div class="wrap">
-  <img class="hero-peg" src="/assets/brand/pegasus-mark.png" alt="Pegasus" style="height:94px;width:auto;margin:0 auto 20px;display:block">
-  <div class="eyebrow">Welcome to Pegasus</div>
-  <a id="foundingPill" class="founding-pill" href="/signup.html"></a>
-  <h1>Connect people.<br>Move business forward.</h1>
-  <p class="sub">Discover companies, lenders, investors, founders and partners across real estate finance, AI, construction, energy, franchise and international business. Build relationships and advance real opportunities.</p>
-  <form class="hero-search" role="search" onsubmit="var q=this.querySelector('input').value.trim();location.href='/search'+(q?('?q='+encodeURIComponent(q)):'');return false;">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-    <input type="search" placeholder="Search companies, lenders, people…" aria-label="Search Pegasus" autocomplete="off">
-    <button type="submit">Search</button>
-  </form>
-  <div class="hero-actions">
-    <a class="hero-cta" href="/signup.html">Join Pegasus — Free Profile →</a>
-    <a class="hero-cta secondary" href="/businesses">Explore Businesses →</a>
+<section class="hero hero2"><div class="wrap hero2-in">
+  <div class="hero2-text">
+    <a id="foundingPill" class="founding-pill" href="/signup.html"></a>
+    <h1>Connect people. Move business forward.</h1>
+    <p class="sub">2,900+ companies across capital, real estate, AI, construction, energy, franchise and international business.</p>
   </div>
-  <p class="hero-note"><a href="/request-capital.html?utm_source=pcn_home&utm_medium=owned&utm_campaign=capital_request">Have a current capital need? Submit it for review →</a></p>
+  <div class="hero-actions">
+    <a class="hero-cta" href="/signup.html">Join Pegasus, free profile</a>
+    <a class="hero-cta secondary" href="/businesses">Explore businesses</a>
+  </div>
 </div></section>
 
-<div class="wrap">
-  <section class="youtube-announcement" id="youtube-channel-announcement" aria-label="Pegasus YouTube channel announcement">
-    <div>
-      <span class="y-kicker">Now on YouTube</span>
-      <h2>Introducing the Pegasus Capital Network YouTube channel</h2>
-      <p>Explore the network through our introductory video. Subscribe for updates on capital, AI, infrastructure and business opportunities.</p>
-    </div>
-    <div class="youtube-links">
-      <a href="https://www.youtube.com/channel/UCuQn1Q0F3xlJwc9UBqyzYbw" target="_blank" rel="noopener noreferrer">Visit YouTube channel ↗</a>
-      <a class="secondary" href="https://youtu.be/JOvxuvzWVqc" target="_blank" rel="noopener noreferrer">Watch introduction ↗</a>
-    </div>
-  </section>
-</div>
-
-<div class="wrap">
-  <div class="worlds">
-    <a class="world" href="/feed?world=capital">
-      <span class="w-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l6-4 6 4v13"/><path d="M15 21V11l6 4v6"/><path d="M7 11h0M7 15h0M11 11h0M11 15h0"/></svg></span>
-      <div class="w-label">Pegasus Capital Network</div>
-      <div class="w-ttl">Capital &amp; Real Estate</div>
-      <div class="w-desc">Buy or refinance a home, finance an investment deal, or invest in loans secured by real estate. See who lends what, and lenders publish their programs to meet borrowers.</div>
-      <div class="w-live" data-live="capital"></div>
-      <div class="w-tags"><span>Private Investors</span><span>Get Financing</span><span>Lenders</span><span>Developers</span></div>
-      <span class="w-enter">Enter <span class="ar">&rarr;</span></span>
-    </a>
-    <a class="world" href="/feed?world=ai">
-      <span class="w-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="8" height="8" rx="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></span>
-      <div class="w-label">Pegasus AI</div>
-      <div class="w-ttl">AI &amp; Technology</div>
-      <div class="w-desc">Where AI companies, capital, and clients meet. Startups, investors, enterprise clients, and a needs board where demand finds the builders.</div>
-      <div class="w-live" data-live="ai"></div>
-      <div class="w-tags"><span>Startups</span><span>Investors</span><span>Clients</span><span>Intelligence</span></div>
-      <span class="w-enter">Enter <span class="ar">&rarr;</span></span>
-    </a>
-    <a class="world" href="/infrastructure">
-      <span class="w-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="12" width="18" height="5" rx="1"/><path d="M7 6.5h0M7 14.5h0M11 6.5h4M11 14.5h4"/></svg></span>
-      <div class="w-label">Pegasus Infrastructure</div>
-      <div class="w-ttl">AI Infrastructure &amp; Energy</div>
-      <div class="w-desc">The physical layer of AI: data centers, powered land, power &amp; energy, equipment and the capital behind it. A verified marketplace for assets, buyer requirements and partnerships.</div>
-      <div class="w-tags"><span>Data Centers</span><span>Powered Land</span><span>Power</span><span>Capital &amp; JV</span></div>
-      <span class="w-enter">Enter <span class="ar">&rarr;</span></span>
-    </a>
-    <a class="world" href="/rwa-network.html">
-      <span class="w-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><path d="M4 20v-4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4"/><path d="M9 8h6"/></svg></span>
-      <div class="w-label">Projects &amp; Partnerships</div>
-      <div class="w-ttl">Tokenization</div>
-      <div class="w-desc">Explore real estate projects, capital relationships, and technology and compliance partners working with real-world assets.</div>
-      <div class="w-tags"><span>Projects</span><span>Investors</span><span>RWA</span></div>
-      <span class="w-enter">Enter <span class="ar">&rarr;</span></span>
-    </a>
+<div class="wrap"><section class="showcase" id="industries" aria-label="Industries on Pegasus">
+  <div class="sc-list" role="tablist" aria-label="Industries">
+    <button type="button" class="sc-tab" role="tab" id="sct-capital" aria-controls="scp-capital" aria-selected="true" tabindex="0"><span class="sc-ico" aria-hidden="true">$</span><span class="sc-name">Capital &amp; Lenders</span><span class="sc-n" data-sec="capital">1,292</span></button><button type="button" class="sc-tab" role="tab" id="sct-ai" aria-controls="scp-ai" aria-selected="false" tabindex="-1"><span class="sc-ico" aria-hidden="true">AI</span><span class="sc-name">AI &amp; Technology</span><span class="sc-n" data-sec="ai">121</span></button><button type="button" class="sc-tab" role="tab" id="sct-construction" aria-controls="scp-construction" aria-selected="false" tabindex="-1"><span class="sc-ico" aria-hidden="true">C</span><span class="sc-name">Construction &amp; Development</span><span class="sc-n" data-sec="construction">875</span></button><button type="button" class="sc-tab" role="tab" id="sct-energy" aria-controls="scp-energy" aria-selected="false" tabindex="-1"><span class="sc-ico" aria-hidden="true">E</span><span class="sc-name">Energy &amp; Data Centers</span><span class="sc-n" data-sec="energy">92</span></button><button type="button" class="sc-tab" role="tab" id="sct-international" aria-controls="scp-international" aria-selected="false" tabindex="-1"><span class="sc-ico" aria-hidden="true">W</span><span class="sc-name">International Business</span><span class="sc-n" data-sec="international">53</span></button><button type="button" class="sc-tab" role="tab" id="sct-business" aria-controls="scp-business" aria-selected="false" tabindex="-1"><span class="sc-ico" aria-hidden="true">M</span><span class="sc-name">Succession &amp; M&amp;A</span><span class="sc-n" data-sec="business">50</span></button><button type="button" class="sc-tab" role="tab" id="sct-franchise" aria-controls="scp-franchise" aria-selected="false" tabindex="-1"><span class="sc-ico" aria-hidden="true">F</span><span class="sc-name">Franchise &amp; Multi-Unit</span><span class="sc-n" data-sec="franchise">51</span></button><button type="button" class="sc-tab" role="tab" id="sct-realestate" aria-controls="scp-realestate" aria-selected="false" tabindex="-1"><span class="sc-ico" aria-hidden="true">R</span><span class="sc-name">Real Estate &amp; Tokenization</span><span class="sc-n" data-sec="realestate">333</span></button><button type="button" class="sc-tab" role="tab" id="sct-jobs" aria-controls="scp-jobs" aria-selected="false" tabindex="-1"><span class="sc-ico" aria-hidden="true">J</span><span class="sc-name">Jobs &amp; Talent</span><span class="sc-n"></span></button>
   </div>
-</div>
-
-<div class="wrap"><section class="ind" id="industries" aria-label="Industries on Pegasus">
-  <div class="ind-head"><h2>Industries on Pegasus</h2><p>Beyond finance and real estate: the companies that build, power, franchise, buy and sell businesses, and take them across borders.</p></div>
-  <div class="ind-grid">
-    <a class="ind-card" href="/businesses/construction"><div class="ind-ttl">Construction &amp; Development</div><div class="ind-desc">Developers, general and trade contractors, architects and engineers. Find the team for the next project, and the capital to build it.</div><div class="ind-n" data-sec="construction"></div></a>
-    <a class="ind-card" href="/businesses/energy"><div class="ind-ttl">Energy &amp; Power</div><div class="ind-desc">Renewable and storage developers, utilities, EPC contractors, power equipment, data centers and the capital behind them.</div><div class="ind-n" data-sec="energy"></div></a>
-    <a class="ind-card" href="/businesses/international"><div class="ind-ttl">International Business</div><div class="ind-desc">Chambers of commerce, trade councils, market-entry advisors, EB-5 and cross-border firms. Find who already works in the market you want to enter.</div><div class="ind-n" data-sec="international"></div></a>
-    <a class="ind-card" href="/businesses/business"><div class="ind-ttl">Business Succession &amp; M&amp;A</div><div class="ind-desc">Business brokers, M&amp;A advisors, search funds, succession and valuation firms. For owners planning a sale or the next generation.</div><div class="ind-n" data-sec="business"></div></a>
-    <a class="ind-card" href="/businesses/franchise"><div class="ind-ttl">Franchise &amp; Multi-Unit</div><div class="ind-desc">Franchise brands, multi-unit operators, franchise consultants and lenders. Where operators find their next brand, territory and financing.</div><div class="ind-n" data-sec="franchise"></div></a>
-    <a class="ind-card jobs" href="/jobs"><div class="ind-ttl">Jobs &amp; Talent</div><div class="ind-desc">Hiring across every industry on Pegasus: finance, real estate, construction, energy, data centers and franchise operations. Free to post.</div><div class="ind-n">Post a role or say you are open to work →</div></a>
+  <div class="sc-stage">
+    <div class="sc-bar" aria-hidden="true"><i></i></div>
+    <article class="sc-panel" role="tabpanel" id="scp-capital" aria-labelledby="sct-capital">
+      <div class="sc-top"><div class="sc-label">Capital &amp; Lenders</div><a class="sc-more" href="/businesses/capital">Open section →</a></div>
+      <h2>Find who lends what, and at what rate.</h2>
+      <p class="sc-desc">Private lenders, banks and funds publish their lending appetite. Borrowers and brokers bring a real deal and get matched.</p>
+      <div class="sc-stats"><div class="sc-stat"><div class="sc-v" data-stat="rate">9.56%</div><div class="sc-l">avg private lender rate</div></div><div class="sc-stat"><div class="sc-v" data-stat="programs">179</div><div class="sc-l">lending programs</div></div><div class="sc-stat"><div class="sc-v" data-stat="lenders">65</div><div class="sc-l">Pegasus lenders</div></div></div>
+      <div><div class="sc-clabel">Loan types</div><div class="sc-chips"><span>Bridge</span><span>DSCR</span><span>Ground-up construction</span><span>Fix &amp; flip</span><span>Home purchase &amp; refi</span></div></div>
+      <div class="sc-note"><span class="dot"></span><span>Lenders publish their programs here, and borrowers send real deals to the ones that fit.</span></div>
+      <div class="sc-cta"><a class="hero-cta" href="/find-a-lender">Find a lender for my deal</a><a class="hero-cta secondary" href="/pegasus-direct-lending.html">Invest in loans</a></div>
+    </article><article class="sc-panel" role="tabpanel" id="scp-ai" aria-labelledby="sct-ai" hidden>
+      <div class="sc-top"><div class="sc-label">Pegasus AI</div><a class="sc-more" href="/ai-directory.html">Open section →</a></div>
+      <h2>AI companies, the capital behind them, and first clients.</h2>
+      <p class="sc-desc">A research base of real AI companies, who is raising now, and the investors who fund them.</p>
+      <div class="sc-stats"><div class="sc-stat"><div class="sc-v" data-stat="ai">121</div><div class="sc-l">AI companies</div></div><div class="sc-stat"><div class="sc-v" data-stat="inv">129</div><div class="sc-l">investors</div></div></div>
+      <div><div class="sc-clabel">Inside</div><div class="sc-chips"><span>Seeking capital</span><span>Capital providers</span><span>Investment matches</span><span>Needs board</span></div></div>
+      <div class="sc-note"><span class="dot"></span><span>Founders who are raising can apply to be shown to investors.</span></div>
+      <div class="sc-cta"><a class="hero-cta" href="/seeking-capital">See who is raising</a><a class="hero-cta secondary" href="/apply-for-funding.html">Apply for funding</a></div>
+    </article><article class="sc-panel" role="tabpanel" id="scp-construction" aria-labelledby="sct-construction" hidden>
+      <div class="sc-top"><div class="sc-label">Construction &amp; Development</div><a class="sc-more" href="/businesses/construction">Open section →</a></div>
+      <h2>The teams that build: developers, contractors, architects, engineers.</h2>
+      <p class="sc-desc">Find the right team for the next project, and the construction capital to build it.</p>
+      <div class="sc-stats"><div class="sc-stat"><div class="sc-v" data-stat="construction">875</div><div class="sc-l">companies</div></div></div>
+      <div><div class="sc-clabel">On Pegasus</div><div class="sc-chips"><span>Turner</span><span>Bechtel</span><span>Kiewit</span><span>Gensler</span><span>DPR Construction</span><span>Mortenson</span><span>AECOM</span></div></div>
+      <div class="sc-note"><span class="dot"></span><span>Ground-up construction loans are matched in the Capital section.</span></div>
+      <div class="sc-cta"><a class="hero-cta" href="/businesses/construction">Browse companies</a><a class="hero-cta secondary" href="/get-financing.html">Construction financing</a></div>
+    </article><article class="sc-panel" role="tabpanel" id="scp-energy" aria-labelledby="sct-energy" hidden>
+      <div class="sc-top"><div class="sc-label">Energy &amp; Power</div><a class="sc-more" href="/businesses/energy">Open section →</a></div>
+      <h2>Power, equipment and the sites behind the AI build-out.</h2>
+      <p class="sc-desc">Renewable and storage developers, utilities, EPC contractors, power equipment suppliers and data center operators.</p>
+      <div class="sc-stats"><div class="sc-stat"><div class="sc-v" data-stat="energy">92</div><div class="sc-l">companies</div></div><div class="sc-stat"><div class="sc-v">160+</div><div class="sc-l">weeks lead time on large transformers*</div></div></div>
+      <div><div class="sc-clabel">On Pegasus</div><div class="sc-chips"><span>Equinix</span><span>Digital Realty</span><span>NextEra Energy Resources</span><span>GE Vernova</span><span>Quanta Services</span><span>Vertiv</span></div></div>
+      <div class="sc-note"><span class="dot"></span><span>Assets, powered land and buyer requirements go to the Infrastructure marketplace. *Wood Mackenzie data reported by Reuters, 2026.</span></div>
+      <div class="sc-cta"><a class="hero-cta" href="/businesses/energy">Browse companies</a><a class="hero-cta secondary" href="/infrastructure">Infrastructure marketplace</a></div>
+    </article><article class="sc-panel" role="tabpanel" id="scp-international" aria-labelledby="sct-international" hidden>
+      <div class="sc-top"><div class="sc-label">International Business &amp; Market Entry</div><a class="sc-more" href="/businesses/international">Open section →</a></div>
+      <h2>Who already works in the market you want to enter.</h2>
+      <p class="sc-desc">Chambers of commerce, trade councils, investment-promotion agencies, EB-5 sponsors and cross-border firms.</p>
+      <div class="sc-stats"><div class="sc-stat"><div class="sc-v" data-stat="international">53</div><div class="sc-l">organizations</div></div><div class="sc-stat"><div class="sc-v">15+</div><div class="sc-l">countries</div></div></div>
+      <div><div class="sc-clabel">Markets</div><div class="sc-chips"><span>UAE</span><span>Saudi Arabia</span><span>Japan</span><span>India</span><span>Brazil</span><span>Poland</span><span>Ukraine</span><span>Mexico</span></div></div>
+      <div class="sc-note"><span class="dot"></span><span>International investors can introduce their mandate through the Private Network.</span></div>
+      <div class="sc-cta"><a class="hero-cta" href="/businesses/international">Browse organizations</a><a class="hero-cta secondary" href="/private-network.html#register">Introduce a mandate</a></div>
+    </article><article class="sc-panel" role="tabpanel" id="scp-business" aria-labelledby="sct-business" hidden>
+      <div class="sc-top"><div class="sc-label">Family Business, Succession &amp; M&amp;A</div><a class="sc-more" href="/businesses/business">Open section →</a></div>
+      <h2>Selling a business, buying one, or passing it on.</h2>
+      <p class="sc-desc">Business brokers, M&amp;A advisors, search funds, succession and valuation firms.</p>
+      <div class="sc-stats"><div class="sc-stat"><div class="sc-v" data-stat="business">50</div><div class="sc-l">firms</div></div></div>
+      <div><div class="sc-clabel">On Pegasus</div><div class="sc-chips"><span>Lincoln International</span><span>Harris Williams</span><span>Sunbelt Business Brokers</span><span>Kroll</span><span>Houlihan Lokey</span></div></div>
+      <div class="sc-note"><span class="dot"></span><span>Acquisition financing and SBA lenders are in the Capital section.</span></div>
+      <div class="sc-cta"><a class="hero-cta" href="/businesses/business">Browse firms</a><a class="hero-cta secondary" href="/businesses/capital/sba-business-lenders">SBA &amp; business lenders</a></div>
+    </article><article class="sc-panel" role="tabpanel" id="scp-franchise" aria-labelledby="sct-franchise" hidden>
+      <div class="sc-top"><div class="sc-label">Franchise &amp; Multi-Unit</div><a class="sc-more" href="/businesses/franchise">Open section →</a></div>
+      <h2>Brands, operators and franchise financing.</h2>
+      <p class="sc-desc">Where operators find their next brand, territory and the capital to open it.</p>
+      <div class="sc-stats"><div class="sc-stat"><div class="sc-v" data-stat="franchise">51</div><div class="sc-l">companies</div></div></div>
+      <div><div class="sc-clabel">On Pegasus</div><div class="sc-chips"><span>Marriott</span><span>Hilton</span><span>Planet Fitness</span><span>Wingstop</span><span>The UPS Store</span><span>Neighborly</span></div></div>
+      <div class="sc-note"><span class="dot"></span><span>Franchise lenders and SBA programs are listed alongside the brands.</span></div>
+      <div class="sc-cta"><a class="hero-cta" href="/businesses/franchise">Browse franchise brands</a><a class="hero-cta secondary" href="/businesses/franchise/franchise-finance">Franchise finance</a></div>
+    </article><article class="sc-panel" role="tabpanel" id="scp-realestate" aria-labelledby="sct-realestate" hidden>
+      <div class="sc-top"><div class="sc-label">Real Estate &amp; Tokenization</div><a class="sc-more" href="/realtors.html">Open section →</a></div>
+      <h2>Brokerages, investment firms and real-world asset projects.</h2>
+      <p class="sc-desc">Real estate firms and syndicators, plus the projects and partners working on tokenized real-world assets.</p>
+      <div class="sc-stats"><div class="sc-stat"><div class="sc-v" data-stat="realestate">333</div><div class="sc-l">real estate firms</div></div></div>
+      <div><div class="sc-clabel">Inside</div><div class="sc-chips"><span>Brokerages</span><span>Investment firms</span><span>Property management</span><span>RWA projects</span><span>Tokenization partners</span></div></div>
+      <div class="sc-note"><span class="dot"></span><span>Looking for an agent? Agents and brokers have their own directory.</span></div>
+      <div class="sc-cta"><a class="hero-cta" href="/businesses/realestate">Browse real estate</a><a class="hero-cta secondary" href="/rwa-network.html">Tokenization projects</a></div>
+    </article><article class="sc-panel" role="tabpanel" id="scp-jobs" aria-labelledby="sct-jobs" hidden>
+      <div class="sc-top"><div class="sc-label">Jobs &amp; Talent</div><a class="sc-more" href="/jobs">Open section →</a></div>
+      <h2>Hire, or get hired, across every industry here.</h2>
+      <p class="sc-desc">Finance, real estate, construction, energy, data centers and franchise operations. Free to post.</p>
+      
+      <div><div class="sc-clabel">Specialties</div><div class="sc-chips"><span>Loan officers</span><span>Underwriters</span><span>Construction</span><span>Engineering</span><span>Energy</span><span>Data center ops</span><span>Franchise ops</span></div></div>
+      <div class="sc-note"><span class="dot"></span><span>New roles are announced to the network feed.</span></div>
+      <div class="sc-cta"><a class="hero-cta" href="/jobs?kind=hiring">Post a role</a><a class="hero-cta secondary" href="/jobs?kind=seeking">I am open to work</a></div>
+    </article>
   </div>
 </section></div>
 
-<div class="wrap"><section class="join-strip" aria-label="Who can join Pegasus">
-  <h2>Meet the people who move business forward.</h2>
-  <p>Lenders · Investors · Developers · Contractors · Architects · Engineers · Energy · Franchise Owners · Business Owners · Brokers · Founders · Advisors</p>
-  <a href="/signup.html">Create your free professional profile →</a>
+<div class="wrap"><section class="feedline" aria-label="Latest on the network">
+  <span class="fl-k"><span class="dot"></span>Network feed</span>
+  <a class="fl-t" id="feedLatest" href="/feed">See what members, lenders and companies are posting</a>
+  <a class="fl-go" href="/feed">Open the feed →</a>
 </section></div>
 
-<div class="wrap"><div style="text-align:center;padding:18px 0 0">
-  <a href="/realtors.html" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:11px 22px;background:#fff;box-shadow:var(--shadow-sm)">Looking for an agent? Browse our realtors &rarr;</a>
-</div></div>
-
-<nav aria-label="Browse Pegasus directories" class="wrap" style="position:relative;z-index:2;text-align:center;padding:24px 20px 0"><p style="font-weight:700;color:#1b3a5b;margin-bottom:10px">Explore real estate finance and capital partners</p><p style="font-size:14px;line-height:2"><a href="/businesses" style="color:#1b3a5b;text-decoration:underline;margin:0 12px">Business Directory</a><a href="/find-a-lender" style="color:#1b3a5b;text-decoration:underline;margin:0 12px">Lender Directory</a><a href="/find-a-lender" style="color:#1b3a5b;text-decoration:underline;margin:0 12px">Find a Lender</a><a href="/businesses/capital" style="color:#1b3a5b;text-decoration:underline;margin:0 12px">Capital Providers</a><a href="/loans" style="color:#1b3a5b;text-decoration:underline;margin:0 12px">Loans by Type &amp; State</a><a href="/jobs" style="color:#1b3a5b;text-decoration:underline;margin:0 12px">Jobs &amp; Talent</a></p></nav>
+<nav aria-label="Browse Pegasus directories" class="wrap dir-links"><a href="/businesses">Business Directory</a><a href="/lenders">Lender Directory</a><a href="/find-a-lender">Find a Lender</a><a href="/loans">Loans by Type &amp; State</a><a href="/realtors.html">Real estate agents</a><a href="/jobs">Jobs &amp; Talent</a><a href="/request-capital.html?utm_source=pcn_home&amp;utm_medium=owned&amp;utm_campaign=capital_request">Submit a capital need</a><a href="https://www.youtube.com/channel/UCuQn1Q0F3xlJwc9UBqyzYbw" target="_blank" rel="noopener noreferrer">Pegasus on YouTube ↗</a></nav>
 <div class="foot">
   Discover the network, <a href="/how-it-works.html">see how Pegasus works</a>, or <a href="/signup.html">join free</a>.
 </div>
@@ -299,12 +360,19 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
 })();
 </script>
 <script>
-window.__pegCounts.then(function(c){
-  function f(n){return n.toLocaleString('en-US')}
-  function put(k,parts){var el=document.querySelector('[data-live="'+k+'"]');parts=parts.filter(Boolean);if(el&&parts.length)el.innerHTML='<span class="dot"></span>'+parts.join(' · ')}
-  put('capital',[c.biz?f(c.biz)+' companies':'',c.programs?f(c.programs)+' lending programs':'']);
-  put('ai',[c.ai?f(c.ai)+' AI companies':'',c.inv?f(c.inv)+' investors':'']);
-});
+(function(){
+  var C=window.PEG_CONFIG||{};var U=C.SUPABASE_URL||'https://auth.pegasuscapitalnetwork.com',K=C.SUPABASE_ANON||'sb_publishable_hrR8wI6hM921mnxk7bBE_A_YKxWsoBI';
+  var H={apikey:K,Authorization:'Bearer '+K};
+  function f(n){return Number(n).toLocaleString('en-US')}
+  function set(sel,v){document.querySelectorAll(sel).forEach(function(el){el.textContent=v;});}
+  window.__pegCounts.then(function(c){ if(c.programs)set('[data-stat="programs"]',f(c.programs)); if(c.ai){set('[data-stat="ai"]',f(c.ai));set('.sc-n[data-sec="ai"]',f(c.ai));} if(c.inv)set('[data-stat="inv"]',f(c.inv)); });
+  fetch(U+'/rest/v1/public_business_facets?select=section_slug,n',{headers:H}).then(function(r){return r.json();}).then(function(rows){
+    var t={};(rows||[]).forEach(function(x){t[x.section_slug]=(t[x.section_slug]||0)+(x.n||0);});
+    Object.keys(t).forEach(function(k){ set('.sc-n[data-sec="'+k+'"]',f(t[k])); set('[data-stat="'+k+'"]',f(t[k])); });
+  }).catch(function(){});
+  fetch(U+'/rest/v1/rpc/get_network_feed',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_limit:1,p_before:null,p_type:null,p_id:null})})
+    .then(function(r){return r.json();}).then(function(a){ var x=a&&a[0]; if(!x||!x.title)return; var el=document.getElementById('feedLatest'); el.textContent=x.title; el.href='/feed/post/'+encodeURIComponent(x.id); }).catch(function(){});
+})();
 </script>
 <script>
 (function(){
@@ -313,14 +381,34 @@ window.__pegCounts.then(function(c){
     .then(function(r){return r.json();}).then(function(n){ n=parseInt(n,10); if(n>0){ var el=document.getElementById('foundingPill'); if(el){ el.textContent='★ Founding Member access — only '+n+' spots left'; el.style.display='block'; } } }).catch(function(){});
 })();
 </script>
+
 <script>
 (function(){
+  var tabs=[].slice.call(document.querySelectorAll('.sc-tab')); if(!tabs.length) return;
+  var bar=document.querySelector('.sc-bar'); var i=0, auto=true, timer=null, T=7000;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduce) auto=false;
+  function show(k,focus){
+    i=(k+tabs.length)%tabs.length;
+    tabs.forEach(function(t,n){ var on=n===i; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; var pn=document.getElementById(t.getAttribute('aria-controls')); if(pn) pn.hidden=!on; });
+    if(focus) tabs[i].focus();
+    if(window.innerWidth<=760) tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    restart();
+  }
+  function restart(){ clearTimeout(timer); if(!bar) return; bar.classList.remove('run'); void bar.offsetWidth; if(auto){ bar.classList.add('run'); timer=setTimeout(function(){ show(i+1); },T); } }
+  function stop(){ auto=false; clearTimeout(timer); if(bar) bar.classList.remove('run'); }
+  tabs.forEach(function(t,n){
+    t.addEventListener('click',function(){ stop(); show(n); });
+    t.addEventListener('keydown',function(e){ var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key]; if(d){ e.preventDefault(); stop(); show(i+d,true); } });
+  });
+  var stage=document.querySelector('.showcase');
+  if(stage){ stage.addEventListener('mouseenter',function(){ if(auto){ clearTimeout(timer); if(bar) bar.classList.remove('run'); } }); stage.addEventListener('mouseleave',function(){ if(auto) restart(); }); stage.addEventListener('focusin',stop); }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) clearTimeout(timer); else if(auto) restart(); });
+  restart();
+  /* live lender stats from the market ticker */
   var C=window.PEG_CONFIG||{};var U=C.SUPABASE_URL||'https://auth.pegasuscapitalnetwork.com',K=C.SUPABASE_ANON||'sb_publishable_hrR8wI6hM921mnxk7bBE_A_YKxWsoBI';
-  fetch(U+'/rest/v1/public_business_facets?select=section_slug,n',{headers:{apikey:K,Authorization:'Bearer '+K}})
-    .then(function(r){return r.json();}).then(function(rows){
-      var t={};(rows||[]).forEach(function(x){t[x.section_slug]=(t[x.section_slug]||0)+(x.n||0);});
-      document.querySelectorAll('.ind-n[data-sec]').forEach(function(el){var n=t[el.getAttribute('data-sec')];if(n)el.textContent=n.toLocaleString('en-US')+' companies →';});
-    }).catch(function(){});
+  fetch(U+'/rest/v1/market_ticker?select=symbol,value&symbol=in.(PEG_RATE,PEG_LENDERS,PEG_PROGRAMS)',{headers:{apikey:K}}).then(function(r){return r.json();}).then(function(rows){
+    (rows||[]).forEach(function(x){ var sel={PEG_RATE:'rate',PEG_LENDERS:'lenders',PEG_PROGRAMS:'programs'}[x.symbol]; var v=x.symbol==='PEG_RATE'?(parseFloat(x.value).toFixed(2)+'%'):Number(x.value).toLocaleString('en-US'); if(sel&&x.value) document.querySelectorAll('[data-stat="'+sel+'"]').forEach(function(el){el.textContent=v;}); });
+  }).catch(function(){});
 })();
 </script>
 <script src="/js/meta-homepage.js" defer></script>
