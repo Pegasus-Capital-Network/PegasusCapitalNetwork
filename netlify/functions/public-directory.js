@@ -56,15 +56,18 @@ function classifyPerson(p){
 // listed companies, notes carry their source.
 const SECTION_META={
   capital:{primary:["Find a lender for my deal","/find-a-lender"],secondary:["Invest in loans","/pegasus-direct-lending.html"],
+    names:["United Wholesale Mortgage","Rocket Mortgage","Chase Home Lending","CrossCountry Mortgage","Wells Fargo Home Mortgage","Bank of America","PennyMac","U.S. Bank","Guild Mortgage"],
     note:{tickerRate:true,big:"",unit:"avg private lender rate",text:"Average rate across the lending programs lenders publish on Pegasus.",source:"Pegasus lending programs, updated every 15 minutes"},
     action:{k:"Lending programs",t:"See who lends what before you call anyone.",x:"Bridge, DSCR, construction, fix & flip and home loans, as lenders describe their own appetite.",href:"/lending-programs.html",cta:"Browse lending programs"},
     cap:{k:"Rankings",t:"2025 lender rankings by real origination volume (HMDA).",href:"/rankings",cta:"See the rankings"},
     jobs:{t:"Loan officers, underwriters, processors, closers.",href:"/jobs?cat=mlo"}},
   advisors:{primary:["Submit a capital need","/request-capital.html"],secondary:["Find a lender","/find-a-lender"],
+    names:["Charles Schwab","Ameriprise Financial","Betterment","Cetera Financial Group","Commonwealth Financial Network","CAPTRUST","Carson Group","Cambridge Investment Research"],
     action:{k:"Capital placement",t:"Need capital placed for a project or a business?",x:"Describe the need once. It is reviewed, then shown to capital providers that fit.",href:"/request-capital.html",cta:"Submit a capital need"},
     cap:{k:"Capital",t:"Lenders and funds that work with advisors and brokers.",href:"/businesses/capital",cta:"Capital & lenders"},
     jobs:{t:"Advisors, planners, analysts and investor relations.",href:"/jobs?cat=advisor"}},
   realestate:{primary:["Find a real estate agent","/realtors.html"],secondary:["Finance a deal","/get-financing.html"],
+    names:["CBRE","JLL","Cushman & Wakefield","Marcus & Millichap","Hines","Related Companies","Tishman Speyer","Greystar","Keller Williams Realty","Douglas Elliman"],
     action:{k:"Agents & brokers",t:"Looking for an agent?",x:"Agents and brokers have their own directory, by state and specialty.",href:"/realtors.html",cta:"Browse agents"},
     cap:{k:"Financing",t:"Bridge, DSCR and fix & flip lenders for investors.",href:"/get-financing.html",cta:"Finance an investment deal"},
     jobs:{t:"Agents, brokers, property and asset managers.",href:"/jobs?cat=real_estate_agent"}},
@@ -95,6 +98,7 @@ const SECTION_META={
     cap:{k:"EB-5",t:"Foreign investment and EB-5 sponsors.",href:"/businesses/international/foreign-investment",cta:"Foreign investment & EB-5"},
     jobs:{t:"International business, trade and market entry roles.",href:"/jobs?cat=international"}},
   services:{primary:["List your firm","/signup.html"],secondary:["Find a lender","/find-a-lender"],
+    names:["Aon","Acrisure","Alliant Insurance Services","Arch MI","AppFolio","Armanino LLP","Appraisal Nation","Accruit"],
     action:{k:"Closing",t:"The firms that take a deal from term sheet to closing.",x:"Title and escrow, appraisal, insurance, legal and 1031, accounting and tax.",href:"/businesses/services/title-escrow",cta:"Title & escrow"},
     cap:{k:"Capital",t:"Lenders your clients are working with.",href:"/businesses/capital",cta:"Capital & lenders"},
     jobs:{t:"Escrow, title, appraisal and closing roles.",href:"/jobs?cat=escrow_title"}}
