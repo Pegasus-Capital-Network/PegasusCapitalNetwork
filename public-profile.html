@@ -390,7 +390,8 @@ Pegasus.boot(async function () {
 
   /* ── Header headline — professional title / headline, shown only if it adds
      information beyond the role line (Current Focus keeps its own section). ── */
-  var headlineText = p.professional_title || p.headline || '';
+  /* Title is the role line; the headline adds the one-sentence pitch underneath. */
+  var headlineText = p.headline || (p.professional_title ? '' : '');
   if(headlineText && headlineText.toLowerCase().trim() === roleLabel(p.role).toLowerCase().trim()) headlineText = '';
 
   /* ── Personal profiles are identity-first: NO cover banner is rendered here.
