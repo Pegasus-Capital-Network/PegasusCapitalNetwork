@@ -126,13 +126,11 @@ h1{font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spac
 .card .uc{display:inline-block;margin:10px 0 0;font-size:11px;font-weight:600;letter-spacing:.02em;color:#6b7685;background:#f3f5f8;border:1px dashed #cfd6de;border-radius:999px;padding:3px 10px}
 .card .pnotes{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:8px}
 </style><script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script>
+<script src="/js/site-nav.js?v=20261203a" defer></script>
 </head>
 <body>
 <div class="bg"></div>
-<header class="top"><div class="top-in">
-  <a class="brand" href="/"><img src="/assets/brand/pegasus-mark.png" alt="Pegasus"> Pegasus</a>
-  <nav class="nav"><a href="/capital.html" class="hideSm">Capital</a><a href="/find-a-lender" class="hideSm">Find a lender</a><a href="/pegasus-direct-lending.html" class="hideSm">Direct Lending</a><span id="navAuth"><a class="btn sm" href="/signin.html">Sign in</a></span></nav>
-</div></header>
+<div id="pegSiteNav"></div>
 
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Pegasus Capital Network · Lending Programs</div>
@@ -424,7 +422,7 @@ h1{font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spac
 
   /* nav state + deep link */
   session().then(function(s){
-    if(s&&s.user){ $('navAuth').innerHTML='<a class="btn sm" href="/dashboard.html">My workspace</a>'; }
+    if(s&&s.user){ ($('navAuth')||{}).innerHTML='<a class="btn sm" href="/dashboard.html">My workspace</a>'; }
     if(location.hash==='#post' && s && s.user) openEditor();
   });
 

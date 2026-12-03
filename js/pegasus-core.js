@@ -95,6 +95,7 @@
   };
   window.PEG_WORLDS=PEG_WORLDS;
   // --- UNIFIED PUBLIC MENU: one structure for every page (top bar + mobile) ---
+  // KEEP IN SYNC with GROUPS in js/site-nav.js (header for standalone and server-rendered pages).
   var NAV_GROUPS=[
     ['Directory',[
       ['Business Directory','/businesses','2,900+ companies'],

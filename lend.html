@@ -116,12 +116,10 @@ header.top{position:relative;z-index:3;border-bottom:1px solid var(--line);backg
 .skel{opacity:.5}
 .empty{padding:60px 0;text-align:center;color:var(--muted)}
 </style><script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script>
+<script src="/js/site-nav.js?v=20261203a" defer></script>
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <a class="brand" href="/"><img src="/assets/brand/pegasus-mark.png" alt="Pegasus"> Pegasus</a>
-  <nav class="nav"><a href="/lending-programs.html" class="hideSm">Lending programs</a><a href="/find-a-lender" class="hideSm">Find a lender</a><span id="navAuth"><a class="btn sm" href="/signin.html">Sign in</a></span></nav>
-</div></header>
+<div id="pegSiteNav"></div>
 
 <main id="main">
   <section class="hero"><div class="wrap hero-in">
@@ -341,7 +339,7 @@ header.top{position:relative;z-index:3;border-bottom:1px solid var(--line);backg
     $('qrShare').onclick=share; $('qrCard').onclick=function(){ if(P) downloadCard(); };
     var ses=null; try{ ses=(await sb.auth.getSession()).data.session; }catch(e){}
     ME=ses&&ses.user||null;
-    if(ME) $('navAuth').innerHTML='<a class="btn sm" href="/feed">My network</a>';
+    if(ME) ($('navAuth')||{}).innerHTML='<a class="btn sm" href="/feed">My network</a>';
     var pres=null, progs=null;
     try{
       var r=await Promise.all([sb.rpc('get_presence_page_by_slug',{p_slug:slug}), sb.from('public_lender_programs').select('*').eq('company_slug',slug).order('updated_at',{ascending:false})]);
