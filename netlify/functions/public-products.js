@@ -118,13 +118,13 @@ const CSS=`
 .pd-need .pr-btn{margin-top:auto;align-self:flex-start}
 .pd-need small{font-size:11.5px;color:var(--text3);line-height:1.45}
 .pd-fine{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);font-size:12.5px;line-height:1.6;color:var(--text3)}
-dialog.pd-dlg{border:0;border-radius:18px;padding:0;width:min(520px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25);background:var(--bg1);color:var(--text)}
+dialog.pd-dlg{border:0;border-radius:18px;padding:0;margin:auto;position:fixed;inset:0;height:fit-content;max-height:92vh;overflow:auto;width:min(520px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25);background:var(--bg1);color:var(--text)}
 dialog.pd-dlg::backdrop{background:rgba(9,20,32,.55)}
 .pd-dlg form{padding:26px 26px 22px;display:flex;flex-direction:column;gap:10px}
 .pd-dlg h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
 .pd-dlg p{margin:0 0 4px;color:var(--text2);font-size:14px;line-height:1.5}
 .pd-dlg label{font-size:12px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;gap:4px}
-.pd-dlg input,.pd-dlg textarea{font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--border2);border-radius:10px;background:var(--bg1);color:var(--text)}
+.pd-dlg input,.pd-dlg textarea{box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--border2);border-radius:10px;background:var(--bg1);color:var(--text)}
 .pd-dlg textarea{min-height:84px;resize:vertical}
 .pd-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
