@@ -696,6 +696,12 @@
 [functions."referral-sender"]
   schedule = "*/15 * * * *"
 
+# Funding raises the founder agreed to announce (migration 112): schedules a
+# post on the Pegasus brand in Metricool (LinkedIn + Facebook) linking to the
+# Network Feed post. Needs METRICOOL_TOKEN; without it nothing is sent.
+[functions."announce-social"]
+  schedule = "*/15 * * * *"
+
 # ════════════════════════════════════════════════════════════════════════════
 # IA CLEANUP (2026-10) — collapse duplicate pages to one canonical each.
 # force=true so these win over the legacy .html files still on disk.

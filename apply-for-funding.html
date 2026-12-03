@@ -39,6 +39,7 @@ h1 em{font-style:normal;color:var(--navy)}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
 .fld{display:flex;flex-direction:column;margin-bottom:14px}
 .fld.full{grid-column:1/-1}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;padding:12px 14px;border:1px solid #e6e9ed;border-radius:10px;background:#f6f7f9;font-size:13px;line-height:1.5;color:#46525f;cursor:pointer}.consent input{margin-top:3px;width:16px;height:16px;flex:none}.consent b{color:#0e1824}
 label{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px}
 label .req{color:var(--gold)}
 input,select,textarea{font-family:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 13px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
@@ -86,6 +87,7 @@ textarea{min-height:70px;resize:vertical}
       <div class="fld"><label>Email <span class="req">*</span></label><input id="f-email" type="email" placeholder="you@company.com"></div>
       <div class="fld full"><label>Phone (optional)</label><input id="f-phone" placeholder="For a faster conversation"></div>
     </div>
+    <label class="consent" for="f-consent"><input type="checkbox" id="f-consent"><span><b>Announce our raise publicly.</b> Pegasus may post our company, stage, amount, one-liner and traction to the Pegasus Network Feed, its member updates, and the Pegasus pages on LinkedIn and Facebook. Contact details and the deck link are never published. Leave unchecked if your round must not be publicly advertised (for example, a Rule 506(b) offering).</span></label>
     <div id="err" class="err"></div>
     <div style="margin-top:8px"><button id="submit" class="btn" onclick="submitReq()">Submit application →</button></div>
     <div class="hint" style="margin-top:12px">We review every application. If it's a fit, we reach out to arrange introductions. Nothing is shared with investors without your go-ahead.</div>
@@ -132,9 +134,11 @@ textarea{min-height:70px;resize:vertical}
         company_name:company, website:v('f-web')||null, sector:v('f-sector')||null,
         stage:v('f-stage')||null, raising_amount:v('f-amount')||null, location:v('f-loc')||null,
         one_liner:one, traction:v('f-traction')||null, deck_url:v('f-deck')||null,
-        contact_name:name, contact_email:email, contact_phone:v('f-phone')||null, source:(window.__applySrc||'form')
+        contact_name:name, contact_email:email, contact_phone:v('f-phone')||null, source:(window.__applySrc||'form'),
+        public_consent:!!(document.getElementById('f-consent')||{}).checked
       });
       if(r.error) throw r.error;
+      if((document.getElementById('f-consent')||{}).checked){ var dm=document.getElementById('doneMsg'); if(dm) dm.textContent='Thank you. Your raise is being announced on the Pegasus Network Feed now, and on the Pegasus LinkedIn and Facebook pages shortly. We will also review it for investor introductions.'; }
       document.getElementById('formCard').style.display='none';
       document.getElementById('done').style.display='block';
       window.scrollTo({top:0,behavior:'smooth'});
