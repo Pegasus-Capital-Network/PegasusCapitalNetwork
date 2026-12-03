@@ -484,7 +484,7 @@ Pegasus.boot(async function(){
       if(!rows.length) return;
       var items=rows.map(function(r){
         var t=(r.title||r.content||'').replace(/\s+/g,' ').trim(); if(t.length>220) t=t.slice(0,217)+'…';
-        return '<div style="padding:14px 0;border-top:1px solid var(--border,#e3e8ee)"><a href="/feed/post/'+esc(r.id)+'" style="display:block;color:inherit;text-decoration:none;font-size:13.5px;line-height:1.5">'+esc(t)+'</a>'+Pegasus.postMedia(r)+'</div>';
+        return '<div style="padding:14px 0;border-top:1px solid var(--border,#e3e8ee)"><a href="/feed/post/'+esc(r.id)+'" style="display:block;color:inherit;text-decoration:none;font-size:13.5px;line-height:1.5">'+esc(t)+'</a>'+(Pegasus.postMedia?Pegasus.postMedia(r):'')+'</div>';
       }).join('');
       host.innerHTML='<div class="pp-card"><div class="pp-card-head" style="display:flex;align-items:center"><span class="pp-card-label-serif">Latest posts</span><a href="/feed?page='+encodeURIComponent(p.id)+'" style="margin-left:auto;font-size:12.5px;color:var(--blue)">See all →</a></div><div class="pp-card-body" style="padding-top:0">'+items+'</div></div>';
     }catch(e){}
