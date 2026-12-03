@@ -226,10 +226,15 @@ Pegasus.boot(async function(){
 
   // Hero owner/visitor controls (clean — no sidebar). Owner: Edit, Present,
   // Copy. Visitor: Visit Website, View Manager Profile, Copy.
+  var siteHref = p.website_url ? safeHref(p.website_url) : '';
+  if(siteHref==='#' || !/^https?:/i.test(siteHref||'')) siteHref='';
+  var siteLabel = siteHref ? siteHref.replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/.*$/,'').toLowerCase() : '';
+  var siteBtn = siteHref ? '<a class="btn btn-pri" href="'+siteHref+'" target="_blank" rel="noopener noreferrer" style="background:#fff;color:#0e1e36;border-color:#fff">Visit Website \u2197</a>' : '';
   var heroBtns;
   if (canManage) {
     heroBtns =
       ((p.presence_type==='company'&&(data.can_publish_as||data.role==='owner'))?'<a class="btn btn-pri" href="/feed?as='+encodeURIComponent(p.id)+'">Post to Feed</a>':'')+
+      siteBtn+
       '<a class="btn btn-ghost" href="/my-presences.html" style="color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.2)">Edit Page</a>'+
       '<button class="btn btn-ghost" onclick="oppCreate()" style="color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.2)">+ Present Something</button>'+
       '<button class="btn btn-ghost" onclick="presenceCopyLink()" style="color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.2)">Copy Link</button>';
@@ -239,7 +244,7 @@ Pegasus.boot(async function(){
     var isUnclaimedCompany = (p.presence_type==='company' && !(mb && mb.name));
     heroBtns =
       (isUnclaimedCompany?'<a class="btn btn-pri" href="/claim?presence='+encodeURIComponent(p.slug)+'">Is this your company? Claim it free</a>':'')+
-      (p.website_url?'<a class="btn btn-ghost" href="'+safeHref(p.website_url)+'" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.2)">Visit Website</a>':'')+
+      siteBtn+
       ((mb.name && mbSlug)?'<a class="btn btn-ghost" href="/u/'+mbSlug+'" style="color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.2)">View Manager Profile</a>':'')+
       '<button class="btn btn-ghost" onclick="presenceCopyLink()" style="color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.2)">Copy Link</button>';
   }
@@ -253,7 +258,7 @@ Pegasus.boot(async function(){
       '<div class="pp-av">'+avHtml+'</div>'+
       '<div>'+
         '<h1 class="pp-name">'+esc(p.name)+'</h1>'+
-        '<div class="pp-sub"><strong>'+esc(typeLbl)+'</strong>'+(loc?' · '+esc(loc):'')+'</div>'+
+        '<div class="pp-sub"><strong>'+esc(typeLbl)+'</strong>'+(loc?' · '+esc(loc):'')+(siteHref?' · <a href="'+siteHref+'" target="_blank" rel="noopener noreferrer" style="color:#8fc1ff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(143,193,255,.4)">'+esc(siteLabel)+' \u2197</a>':'')+'</div>'+
         '<div class="pp-tags">'+
           '<span class="pp-tag pp-tag-r">'+esc(typeLbl)+'</span>'+
           (p.category?'<span class="pp-tag pp-tag-m">'+esc(p.category)+'</span>':'')+
