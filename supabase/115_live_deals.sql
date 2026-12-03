@@ -1,3 +1,6 @@
 -- Applied 2026-12-03 via Supabase MCP as migrations 115_live_deals and 116_live_deals_autotitle.
 -- public_live_deals view (share_scope='public', status='open'), pn_deal_interest table,
 -- financing_requests.public_title/public_summary/published_at, fr_public_defaults trigger.
+-- 117_notify_matches_unclaimed_fix (2026-12-03): notify_scenario_matches treats pages marked
+-- metadata.unclaimed as unclaimed (seeded pages are owned by the admin account) and also invites
+-- matching unclaimed lenders for share_scope='public'.
