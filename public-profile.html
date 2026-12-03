@@ -932,6 +932,16 @@ Pegasus.boot(async function () {
       strip.innerHTML='<div class="pp-sec-label"><span>Businesses &amp; Projects</span>'+manageLink+'</div>'+
         '<div style="display:flex;flex-wrap:wrap;gap:20px 18px;align-items:flex-start">'+tiles+more+'</div>';
       strip.style.display='';
+      /* Link business names in the title / affiliation lines to their pages
+         (e.g. "Founder, TA-Next Academy" -> /business/ta-next-academy). */
+      document.querySelectorAll('.pp-idhead-role,.cid-company').forEach(function(node){
+        list.forEach(function(b){
+          if(!b.name || node.querySelector('a')) return;
+          var nm=esc(b.name), h=node.innerHTML, i=h.indexOf(nm);
+          if(i<0) return;
+          node.innerHTML=h.slice(0,i)+'<a href="'+Pegasus.presencePath(b.presence_type,b.slug)+'" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(35,95,166,.45);text-underline-offset:3px">'+nm+'</a>'+h.slice(i+nm.length);
+        });
+      });
     }catch(e){ /* non-fatal */ }
   })();
 
