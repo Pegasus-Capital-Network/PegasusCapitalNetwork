@@ -176,6 +176,20 @@
   status = 200
   force = true
 
+# Developers & Builders moved from Real Estate to Construction & Development
+# (migration 109). Keep old indexed URLs working.
+[[redirects]]
+  from = "/businesses/realestate/developers-builders/in/:state"
+  to = "/businesses/construction/developers-builders/in/:state"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/businesses/realestate/developers-builders"
+  to = "/businesses/construction/developers-builders"
+  status = 301
+  force = true
+
 # Business STATE landing pages (SEO): /businesses/in/:state, /businesses/:section/in/:state,
 # /businesses/:section/:category/in/:state. ORDER MATTERS — Netlify uses the first
 # matching rule, so these must sit BEFORE the generic /businesses/:section and

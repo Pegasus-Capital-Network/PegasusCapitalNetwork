@@ -93,6 +93,20 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
 .w-enter .ar{transition:transform .2s}
 .world:hover .w-enter .ar{transform:translateX(5px)}
 
+/* industries (expansion sections, Dec 2026) */
+.ind{position:relative;z-index:2;max-width:860px;margin:30px auto 0}
+.ind-head{text-align:center;margin-bottom:16px}
+.ind-head h2{font-size:22px;color:var(--ink);letter-spacing:-.02em;margin-bottom:6px}
+.ind-head p{font-size:13.5px;color:var(--text);max-width:60ch;margin:0 auto}
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.ind-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ind-grid{grid-template-columns:1fr}}
+.ind-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s,border-color .2s}
+.ind-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d7dde4}
+.ind-ttl{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px}
+.ind-desc{font-size:13px;color:var(--text);line-height:1.5;flex:1}
+.ind-n{font-size:12px;font-weight:600;color:var(--navy);margin-top:10px;min-height:16px}
+.ind-card.jobs{background:var(--bg2)}
 .join-strip{position:relative;z-index:2;text-align:center;margin:26px auto 0;border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:22px 24px}
 .join-strip h2{font-size:20px;color:var(--ink);line-height:1.3;margin-bottom:6px}
 .join-strip p{font-size:13.5px;color:var(--text)}
@@ -171,6 +185,7 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
       <a href="/businesses">Directory</a>
       <a href="/find-a-lender">Capital</a>
       <a href="/ai-directory.html">AI</a>
+      <a href="#industries">Industries</a>
       <a href="/private-network.html">Private</a>
       <a href="/how-it-works.html">Learn</a>
     </nav>
@@ -183,7 +198,7 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
   <div class="eyebrow">Welcome to Pegasus</div>
   <a id="foundingPill" class="founding-pill" href="/signup.html"></a>
   <h1>Connect people.<br>Move business forward.</h1>
-  <p class="sub">Discover companies, lenders, investors, founders and partners across real estate finance and AI. Build relationships and advance real opportunities.</p>
+  <p class="sub">Discover companies, lenders, investors, founders and partners across real estate finance, AI, construction, energy, franchise and international business. Build relationships and advance real opportunities.</p>
   <form class="hero-search" role="search" onsubmit="var q=this.querySelector('input').value.trim();location.href='/search'+(q?('?q='+encodeURIComponent(q)):'');return false;">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
     <input type="search" placeholder="Search companies, lenders, people…" aria-label="Search Pegasus" autocomplete="off">
@@ -249,9 +264,21 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
   </div>
 </div>
 
+<div class="wrap"><section class="ind" id="industries" aria-label="Industries on Pegasus">
+  <div class="ind-head"><h2>Industries on Pegasus</h2><p>Beyond finance and real estate: the companies that build, power, franchise, buy and sell businesses, and take them across borders.</p></div>
+  <div class="ind-grid">
+    <a class="ind-card" href="/businesses/construction"><div class="ind-ttl">Construction &amp; Development</div><div class="ind-desc">Developers, general and trade contractors, architects and engineers. Find the team for the next project, and the capital to build it.</div><div class="ind-n" data-sec="construction"></div></a>
+    <a class="ind-card" href="/businesses/energy"><div class="ind-ttl">Energy &amp; Power</div><div class="ind-desc">Renewable and storage developers, utilities, EPC contractors, power equipment, data centers and the capital behind them.</div><div class="ind-n" data-sec="energy"></div></a>
+    <a class="ind-card" href="/businesses/international"><div class="ind-ttl">International Business</div><div class="ind-desc">Chambers of commerce, trade councils, market-entry advisors, EB-5 and cross-border firms. Find who already works in the market you want to enter.</div><div class="ind-n" data-sec="international"></div></a>
+    <a class="ind-card" href="/businesses/business"><div class="ind-ttl">Business Succession &amp; M&amp;A</div><div class="ind-desc">Business brokers, M&amp;A advisors, search funds, succession and valuation firms. For owners planning a sale or the next generation.</div><div class="ind-n" data-sec="business"></div></a>
+    <a class="ind-card" href="/businesses/franchise"><div class="ind-ttl">Franchise &amp; Multi-Unit</div><div class="ind-desc">Franchise brands, multi-unit operators, franchise consultants and lenders. Where operators find their next brand, territory and financing.</div><div class="ind-n" data-sec="franchise"></div></a>
+    <a class="ind-card jobs" href="/jobs"><div class="ind-ttl">Jobs &amp; Talent</div><div class="ind-desc">Hiring across every industry on Pegasus: finance, real estate, construction, energy, data centers and franchise operations. Free to post.</div><div class="ind-n">Post a role or say you are open to work →</div></a>
+  </div>
+</section></div>
+
 <div class="wrap"><section class="join-strip" aria-label="Who can join Pegasus">
   <h2>Meet the people who move business forward.</h2>
-  <p>Lenders · Investors · Developers · Builders · Brokers · Founders · Business Owners · Advisors · Service Providers</p>
+  <p>Lenders · Investors · Developers · Contractors · Architects · Engineers · Energy · Franchise Owners · Business Owners · Brokers · Founders · Advisors</p>
   <a href="/signup.html">Create your free professional profile →</a>
 </section></div>
 
@@ -284,6 +311,16 @@ window.__pegCounts.then(function(c){
   var C=window.PEG_CONFIG||{};var U=C.SUPABASE_URL||'https://auth.pegasuscapitalnetwork.com',K=C.SUPABASE_ANON||'sb_publishable_hrR8wI6hM921mnxk7bBE_A_YKxWsoBI';
   fetch(U+'/rest/v1/rpc/founding_perk_spots_left',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:'{}'})
     .then(function(r){return r.json();}).then(function(n){ n=parseInt(n,10); if(n>0){ var el=document.getElementById('foundingPill'); if(el){ el.textContent='★ Founding Member access — only '+n+' spots left'; el.style.display='block'; } } }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var C=window.PEG_CONFIG||{};var U=C.SUPABASE_URL||'https://auth.pegasuscapitalnetwork.com',K=C.SUPABASE_ANON||'sb_publishable_hrR8wI6hM921mnxk7bBE_A_YKxWsoBI';
+  fetch(U+'/rest/v1/public_business_facets?select=section_slug,n',{headers:{apikey:K,Authorization:'Bearer '+K}})
+    .then(function(r){return r.json();}).then(function(rows){
+      var t={};(rows||[]).forEach(function(x){t[x.section_slug]=(t[x.section_slug]||0)+(x.n||0);});
+      document.querySelectorAll('.ind-n[data-sec]').forEach(function(el){var n=t[el.getAttribute('data-sec')];if(n)el.textContent=n.toLocaleString('en-US')+' companies →';});
+    }).catch(function(){});
 })();
 </script>
 <script src="/js/meta-homepage.js" defer></script>

@@ -51,6 +51,22 @@ function classifyPerson(p){
   if (h.trim()) { for (const r of PERSON_ROLES) { for (const kw of r.match) { if (h.includes(kw)) return r.slug; } } }
   return "other";
 }
+// Next-step links under the heading of each expansion section.
+const SECTION_LINKS={
+  construction:[["Construction financing","/get-financing.html"],["Construction jobs","/jobs?cat=construction"],["List your company","/signup.html"]],
+  energy:[["Infrastructure & energy marketplace","/infrastructure"],["Energy jobs","/jobs?cat=energy"],["List your company","/signup.html"]],
+  business:[["Business capital & SBA lenders","/businesses/capital/sba-business-lenders"],["List your company","/signup.html"]],
+  franchise:[["Franchise jobs","/jobs?cat=franchise"],["List your company","/signup.html"]],
+  international:[["International investors & partners","/private-network.html"],["List your organization","/signup.html"]]
+};
+// Section-specific intro copy for the business directory (expansion sections, migration 109).
+const SECTION_DESC={
+  construction:"developers, general contractors, trade contractors, architects and engineers. Find the team for your next project, and the capital to build it.",
+  energy:"renewable and storage developers, utilities, EPC contractors, power equipment suppliers, data centers and the capital behind them.",
+  business:"business brokers, M&A advisors, search funds, family business and succession advisors, and valuation firms. For owners planning a sale, a transition or a next generation.",
+  franchise:"franchise brands, multi-unit operators, franchise consultants and franchise lenders. Where operators find their next brand, territory and financing.",
+  international:"chambers of commerce, trade councils, market-entry and investment-promotion organizations, EB-5 sponsors and cross-border legal firms. Find who already works in the market you want to enter."
+};
 function sectionOf(roleSlug){ return (PR_BY_SLUG[roleSlug] && PR_BY_SLUG[roleSlug].section) || "other"; }
 function buildPeopleSections(rows){
   const counts = {};
@@ -373,9 +389,10 @@ function render(ctx){
     const ranked=(activeSection==="capital"||activeSection==="all")?", ranked by 2025 mortgage origination volume (HMDA)":"";
     desc=(n>0?n+" "+scopeLabel.toLowerCase():scopeLabel)+" in "+stateName+" on Pegasus Capital Network"+ranked+". Public, claimable company pages.";
   }else if(kind==="businesses"){
-    desc=subObj?"Browse "+subObj.label.toLowerCase()+" on Pegasus Capital Network — claimable company pages across private capital, lending, real estate and investment."
-      :secObj?"Browse "+secObj.label.toLowerCase()+" on Pegasus Capital Network — companies across private capital, lending, real estate and investment."
-      :"Discover companies on Pegasus Capital Network — lenders, private capital, brokers, real estate and transaction services. Public, claimable business pages.";
+    const secDesc=secObj&&SECTION_DESC[secObj.slug];
+    desc=subObj?"Browse "+subObj.label.toLowerCase()+" on Pegasus Capital Network"+(secDesc?" — "+secDesc:" — claimable company pages across private capital, lending, real estate and investment.")
+      :secObj?(secDesc?secObj.label+" on Pegasus Capital Network — "+secDesc:"Browse "+secObj.label.toLowerCase()+" on Pegasus Capital Network — companies across private capital, lending, real estate and investment.")
+      :"Discover companies on Pegasus Capital Network — lenders, private capital, real estate, construction, energy, franchise, M&A and international business. Public, claimable business pages.";
   }else if(kind==="people"){
     desc=subObj?"Find "+subObj.label.toLowerCase()+" on Pegasus Capital Network — professionals across private capital, lending, real estate and investment."
       :secObj?"Find "+secObj.label.toLowerCase()+" on Pegasus Capital Network — professionals across private capital, lending, real estate and investment."
@@ -430,6 +447,7 @@ function render(ctx){
     '<main class="dir-wrap"><header class="dir-head"><div class="eyebrow" style="justify-content:center">Public Network</div><h1>'+esc(h1)+'</h1><p>'+esc(desc)+'</p>'+
     // Capital & Lenders section → HMDA 2025 lender rankings (/rankings) + Lender Matcher (/find-a-lender).
     (kind==="businesses"&&activeSection==="capital"?'<p style="margin:8px 0 0;font-size:13px"><a href="/rankings" style="color:var(--blue);text-decoration:none;font-weight:600">2025 lender rankings →</a> · <a href="/find-a-lender" style="color:var(--blue);text-decoration:none;font-weight:600">Find a lender for your deal →</a></p>':'')+
+    (kind==="businesses"&&SECTION_LINKS[activeSection]?'<p style="margin:8px 0 0;font-size:13px">'+SECTION_LINKS[activeSection].map(l=>'<a href="'+l[1]+'" style="color:var(--blue);text-decoration:none;font-weight:600">'+esc(l[0])+' →</a>').join(' · ')+'</p>':'')+
     (kind==="businesses"?searchBox(""):"")+subnav+'</header>'+
     (featured.length?'<section class="dir-feat" aria-label="Featured companies"><div class="dir-feat-h">Featured</div><div class="dir-grid">'+featured.map(x=>card(Object.assign({},x,{placement:x.kind}),kind)).join("")+'</div></section>':'')+
     (rows.length?'<section class="dir-grid">'+rows.map(x=>card(x,kind)).join("")+'</section>':'<div class="dir-empty">'+esc(emptyMsg)+'</div>')+
