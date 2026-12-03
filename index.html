@@ -199,6 +199,24 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
 .fl-k{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .fl-t{flex:1 1 320px;font-size:14px;font-weight:500;color:var(--ink)}
 .fl-go{font-size:13px;font-weight:600;color:var(--navy)}
+.pulse{position:relative;z-index:2;margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto;gap:10px 18px;align-items:start}
+.pl-feed{grid-row:span 2;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 18px}
+.pl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pl-list{list-style:none;margin:0;padding:0}
+.pl-list li+li{border-top:1px solid var(--line2)}
+.pl-list a{display:flex;flex-direction:column;gap:2px;padding:10px 0}
+.pl-t{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4}
+.pl-list a:hover .pl-t{color:var(--navy)}
+.pl-m{font-size:12px;color:var(--muted)}
+.pl-yt{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px;transition:border-color .15s}
+.pl-yt:hover{border-color:var(--navy-l)}
+.pl-thumb{position:relative;display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#0e1824}
+.pl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pl-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:36px;border-radius:10px;background:rgba(255,0,51,.92);display:flex;align-items:center;justify-content:center}
+.pl-yk{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pl-yt-t{font-size:14px;font-weight:600;color:var(--ink);line-height:1.4}
+.pl-sub{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+@media(max-width:860px){.pulse{grid-template-columns:1fr}.pl-feed{grid-row:auto}}
 .dir-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:26px 20px 0;font-size:13px}
 .dir-links a{color:var(--muted)}.dir-links a:hover{color:var(--navy)}
 @media(max-width:760px){
@@ -236,6 +254,7 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
       <span class="wm">Pegasus</span>
     </a>
     <nav class="topnav" aria-label="Main">
+      <a href="/feed">Feed</a>
       <a href="/businesses">Directory</a>
       <a href="/find-a-lender">Capital</a>
       <a href="/ai-directory.html">AI</a>
@@ -341,13 +360,22 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
   </div>
 </section></div>
 
-<div class="wrap"><section class="feedline" aria-label="Latest on the network">
-  <span class="fl-k"><span class="dot"></span>Network feed</span>
-  <a class="fl-t" id="feedLatest" href="/feed">See what members, lenders and companies are posting</a>
-  <a class="fl-go" href="/feed">Open the feed →</a>
+<div class="wrap"><section class="pulse" aria-label="Network feed and Pegasus on YouTube">
+  <div class="pl-feed">
+    <div class="pl-head"><span class="fl-k"><span class="dot"></span>Network feed</span><a class="fl-go" href="/feed">Open the feed →</a></div>
+    <ul class="pl-list" id="feedList">
+      <li><a href="/feed"><span class="pl-t">See what members, lenders and companies are posting</span><span class="pl-m">Pegasus Network Feed</span></a></li>
+    </ul>
+  </div>
+  <a class="pl-yt" href="https://youtu.be/JOvxuvzWVqc" target="_blank" rel="noopener noreferrer" aria-label="Watch the Pegasus introduction on YouTube">
+    <span class="pl-thumb"><img src="https://i.ytimg.com/vi/JOvxuvzWVqc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></span>
+    <span class="pl-yk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#ff0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg>Pegasus on YouTube</span>
+    <span class="pl-yt-t">Watch the introduction to Pegasus Capital Network</span>
+  </a>
+  <a class="pl-sub" href="https://www.youtube.com/@PegasusCapitalNetwork?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe to the channel ↗</a>
 </section></div>
 
-<nav aria-label="Browse Pegasus directories" class="wrap dir-links"><a href="/businesses">Business Directory</a><a href="/lenders">Lender Directory</a><a href="/find-a-lender">Find a Lender</a><a href="/loans">Loans by Type &amp; State</a><a href="/realtors.html">Real estate agents</a><a href="/jobs">Jobs &amp; Talent</a><a href="/request-capital.html?utm_source=pcn_home&amp;utm_medium=owned&amp;utm_campaign=capital_request">Submit a capital need</a><a href="https://www.youtube.com/channel/UCuQn1Q0F3xlJwc9UBqyzYbw" target="_blank" rel="noopener noreferrer">Pegasus on YouTube ↗</a></nav>
+<nav aria-label="Browse Pegasus directories" class="wrap dir-links"><a href="/businesses">Business Directory</a><a href="/lenders">Lender Directory</a><a href="/find-a-lender">Find a Lender</a><a href="/loans">Loans by Type &amp; State</a><a href="/realtors.html">Real estate agents</a><a href="/jobs">Jobs &amp; Talent</a><a href="/request-capital.html?utm_source=pcn_home&amp;utm_medium=owned&amp;utm_campaign=capital_request">Submit a capital need</a></nav>
 <div class="foot">
   Discover the network, <a href="/how-it-works.html">see how Pegasus works</a>, or <a href="/signup.html">join free</a>.
 </div>
@@ -370,8 +398,15 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
     var t={};(rows||[]).forEach(function(x){t[x.section_slug]=(t[x.section_slug]||0)+(x.n||0);});
     Object.keys(t).forEach(function(k){ set('.sc-n[data-sec="'+k+'"]',f(t[k])); set('[data-stat="'+k+'"]',f(t[k])); });
   }).catch(function(){});
-  fetch(U+'/rest/v1/rpc/get_network_feed',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_limit:1,p_before:null,p_type:null,p_id:null})})
-    .then(function(r){return r.json();}).then(function(a){ var x=a&&a[0]; if(!x||!x.title)return; var el=document.getElementById('feedLatest'); el.textContent=x.title; el.href='/feed/post/'+encodeURIComponent(x.id); }).catch(function(){});
+  fetch(U+'/rest/v1/rpc/get_network_feed',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_limit:4,p_before:null,p_type:null,p_id:null})})
+    .then(function(r){return r.json();}).then(function(a){
+      if(!Array.isArray(a)||!a.length) return; var ul=document.getElementById('feedList'); if(!ul) return;
+      function ago(t){var d=(Date.now()-Date.parse(t))/1000; if(!(d>0)) return ''; if(d<3600) return Math.max(1,Math.round(d/60))+'m ago'; if(d<86400) return Math.round(d/3600)+'h ago'; return Math.round(d/86400)+'d ago';}
+      ul.innerHTML='';
+      a.forEach(function(x){ if(!x||!x.title) return; var li=document.createElement('li'); var l=document.createElement('a'); l.href='/feed/post/'+encodeURIComponent(x.id);
+        var t=document.createElement('span'); t.className='pl-t'; t.textContent=x.title; var m=document.createElement('span'); m.className='pl-m'; m.textContent=[x.author_name||x.author_company||'Pegasus',ago(x.created_at)].filter(Boolean).join(' · ');
+        l.appendChild(t); l.appendChild(m); li.appendChild(l); ul.appendChild(li); });
+    }).catch(function(){});
 })();
 </script>
 <script>
