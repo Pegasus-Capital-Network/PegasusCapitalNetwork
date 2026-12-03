@@ -1,4 +1,4 @@
-/* Pegasus site header — the same top bar on every public page (Dec 2026).
+/* Pegasus site header - the same top bar on every public page (Dec 2026).
  *
  * Pages built on pegasus-core.js get this header from Pegasus.mountPublic().
  * Standalone pages (their own CSS, no pegasus-core) and server-rendered pages
@@ -72,8 +72,8 @@
   '.psn .pub-nav{position:sticky;top:0;z-index:200;background:rgba(246,244,240,0.78);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border-bottom:1px solid var(--psn-border);display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:56px;margin:0;font-family:var(--psn-font);line-height:1.4;text-align:left}'+
   '.psn .brand{font-family:var(--psn-font);font-weight:400;font-size:15.5px;letter-spacing:-0.02em;display:flex;align-items:center;gap:10px;color:var(--psn-text);margin:0;padding:0;text-transform:none}'+
   '.psn .brand-mark{height:28px;width:auto;object-fit:contain;display:block}'+
-  '.psn .pub-links{display:flex;gap:2px;align-items:center}'+
-  '.psn .pub-links>a{color:var(--psn-text3);font-size:13px;padding:7px 14px;border-radius:6px;font-weight:400}'+
+  '.psn .pub-links{display:flex;gap:2px;align-items:center;flex-wrap:nowrap}'+
+  '.psn .pub-links>a{white-space:nowrap;color:var(--psn-text3);font-size:13px;padding:7px 14px;border-radius:6px;font-weight:400}'+
   '.psn .pub-links>a:hover,.psn .pub-links>a.on{color:var(--psn-text);background:var(--psn-bg2)}'+
   '.psn .nav-cta{display:flex;gap:8px;align-items:center}'+
   '.psn .pub-search{display:flex;align-items:center;gap:7px;flex:1 1 auto;max-width:340px;height:34px;margin:0 10px 0 20px;padding:0 11px;background:var(--psn-bg2);border:1px solid var(--psn-border);border-radius:6px}'+
@@ -85,7 +85,7 @@
   '.psn .btn-pri{background:var(--psn-blue);color:#fff;box-shadow:0 4px 16px var(--psn-glow)}.psn .btn-pri:hover{background:var(--psn-blue-lt)}'+
   '.psn .btn-ghost{background:transparent;color:var(--psn-text2);border:1px solid var(--psn-border2)}.psn .btn-ghost:hover{color:var(--psn-text);border-color:var(--psn-border3);background:var(--psn-bg2)}'+
   '.psn .nav-group{position:relative}'+
-  '.psn .nav-group>span{color:var(--psn-text3);font-size:13px;padding:6px 13px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}'+
+  '.psn .nav-group>span{white-space:nowrap;color:var(--psn-text3);font-size:13px;padding:6px 13px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}'+
   '.psn .nav-group:hover>span,.psn .nav-group:focus-within>span{color:var(--psn-text);background:var(--psn-bg2)}'+
   '.psn .nav-drop{position:absolute;top:calc(100% + 6px);left:0;background:var(--psn-bg1);border:1px solid var(--psn-border2);border-radius:14px;box-shadow:0 2px 8px rgba(20,24,28,0.07),0 16px 40px rgba(20,24,28,0.09);padding:8px;min-width:230px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .18s;z-index:300}'+
   '.psn .nav-group:hover .nav-drop,.psn .nav-group.open .nav-drop,.psn .nav-group:focus-within .nav-drop{opacity:1;visibility:visible;transform:translateY(0)}'+
@@ -114,7 +114,7 @@
 
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function group(g){
-    return '<div class="nav-group"><span tabindex="0" role="button" aria-haspopup="true">'+esc(g[0])+' ▾</span><div class="nav-drop">'+
+    return '<div class="nav-group"><span tabindex="0" role="button" aria-haspopup="true">'+esc(g[0])+' \u25be</span><div class="nav-drop">'+
       g[1].map(function(i){return '<a href="'+esc(i[1])+'"><span>'+esc(i[0])+'</span>'+(i[2]?'<small>'+esc(i[2])+'</small>':'')+'</a>';}).join('')+'</div></div>';
   }
   function signedIn(){
@@ -125,22 +125,22 @@
     var authed=signedIn(), slug='';
     try{slug=localStorage.getItem('peg_slug')||'';}catch(_){}
     var cta=authed
-      ?'<a class="btn btn-ghost" href="'+(slug?'/u/'+encodeURIComponent(slug):'/profile-edit.html')+'">My Profile</a><a class="btn btn-pri" href="/dashboard.html">My Workspace →</a>'
+      ?'<a class="btn btn-ghost" href="'+(slug?'/u/'+encodeURIComponent(slug):'/profile-edit.html')+'">My Profile</a><a class="btn btn-pri" href="/dashboard.html">My Workspace \u2192</a>'
       :'<a class="btn btn-ghost" href="/signin.html">Sign In</a><a class="btn btn-pri" href="/signup.html">Create Free Profile</a>';
     var foot=authed
       ?'<a class="btn btn-ghost" href="'+(slug?'/u/'+encodeURIComponent(slug):'/profile-edit.html')+'">My Profile</a><a class="btn btn-pri" href="/dashboard.html">Workspace</a>'
       :'<a class="btn btn-ghost" href="/signin.html">Sign In</a><a class="btn btn-pri" href="/signup.html">Create Profile</a>';
     return '<nav class="pub-nav" aria-label="Main">'+
       '<a class="brand" href="/"><img class="brand-mark" src="/assets/brand/pegasus-mark.png" alt="Pegasus"><span>Pegasus</span></a>'+
-      '<form class="pub-search" role="search" action="/search" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" name="q" placeholder="Search companies, lenders, people…" autocomplete="off" aria-label="Search Pegasus"></form>'+
+      '<form class="pub-search" role="search" action="/search" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" name="q" placeholder="Search companies, lenders, people\u2026" autocomplete="off" aria-label="Search Pegasus"></form>'+
       '<div class="pub-links"><a href="/feed"'+feedOn+'>Feed</a>'+GROUPS.map(group).join('')+'</div>'+
       '<div class="nav-cta">'+cta+'</div>'+
       '<button class="mob-menu-btn" type="button" aria-label="Menu" data-psn-open><span></span><span></span><span></span></button>'+
       '</nav>'+
       '<div class="mob-overlay" data-psn-close></div>'+
       '<div class="mob-drawer" role="dialog" aria-label="Menu">'+
-        '<div class="mob-drawer-head"><img src="/assets/brand/pegasus-wordmark.png" alt="Pegasus" style="height:24px"><button class="mob-drawer-close" type="button" aria-label="Close menu" data-psn-close>✕</button></div>'+
-        '<div class="mob-drawer-nav"><form class="mob-search" role="search" action="/search" method="get"><input type="search" name="q" placeholder="Search companies, lenders, people…" autocomplete="off" aria-label="Search Pegasus"></form>'+
+        '<div class="mob-drawer-head"><img src="/assets/brand/pegasus-wordmark.png" alt="Pegasus" style="height:24px"><button class="mob-drawer-close" type="button" aria-label="Close menu" data-psn-close>\u2715</button></div>'+
+        '<div class="mob-drawer-nav"><form class="mob-search" role="search" action="/search" method="get"><input type="search" name="q" placeholder="Search companies, lenders, people\u2026" autocomplete="off" aria-label="Search Pegasus"></form>'+
         '<a href="/feed"><b>Network Feed</b></a>'+GROUPS.map(function(g){return '<div class="mob-sec">'+esc(g[0])+'</div>'+g[1].map(function(i){return '<a href="'+esc(i[1])+'">'+esc(i[0])+'</a>';}).join('');}).join('')+'</div>'+
         '<div class="mob-drawer-foot">'+foot+'</div>'+
       '</div>';

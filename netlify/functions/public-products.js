@@ -147,7 +147,7 @@ function head(title,desc,canonical,img,extra){
     '<link rel="canonical" href="'+esc(canonical)+'">'+
     '<meta property="og:type" content="website"><meta property="og:site_name" content="Pegasus Capital Network"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+esc(canonical)+'">'+
     (img?'<meta property="og:image" content="'+esc(abs(img))+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc(abs(img))+'">':'')+
-    '<script src="/js/site-nav.js?v=20261203a" defer></script><link rel="stylesheet" href="/css/pegasus.css"><link rel="icon" href="/assets/brand/favicon.ico"><style>'+CSS+'</style>'+(extra||"")+'</head><body>';
+    '<script src="/js/site-nav.js?v=20261203b" defer></script><link rel="stylesheet" href="/css/pegasus.css"><link rel="icon" href="/assets/brand/favicon.ico"><style>'+CSS+'</style>'+(extra||"")+'</head><body>';
 }
 function trackJS(slug){
   const {url,key}=cfg();
