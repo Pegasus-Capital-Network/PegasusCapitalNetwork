@@ -281,8 +281,8 @@ Pegasus.boot(async function(st){
           '<datalist id="role-suggest">'+ROLE_SUGGEST.map(function(l){return '<option>'+l+'</option>';}).join('')+'</datalist>'+
           '<div class="ep-hint" style="font-size:11px;color:var(--text3);margin-top:4px">Comma-separated. Add other professional identities you want people to understand.</div></div>'+
         '<div class="ep-grid2">'+
-          '<div class="field"><label class="label">Professional Title</label><input class="input" id="f_title" maxlength="80" placeholder="e.g. Mortgage Broker" value="'+esc(p.professional_title||'')+'"></div>'+
-          '<div class="field"><label class="label">Company / Firm</label><input class="input" id="f_company" maxlength="80" placeholder="Your company or firm" value="'+esc(p.company_name||'')+'"><div class="ep-hint" style="font-size:11px;color:var(--text3);margin-top:4px">Affiliation only. Full business details live on Business Pages.</div></div>'+
+          '<div class="field"><label class="label">Professional Title</label><input class="input" id="f_title" maxlength="120" placeholder="e.g. Mortgage Broker" value="'+esc(p.professional_title||'')+'"></div>'+
+          '<div class="field"><label class="label">Company / Firm</label><input class="input" id="f_company" maxlength="120" placeholder="Your company or firm" value="'+esc(p.company_name||'')+'"><div class="ep-hint" style="font-size:11px;color:var(--text3);margin-top:4px">Affiliation only. Full business details live on Business Pages.</div></div>'+
         '</div>'+
         '<div class="field"><label class="label">Current Focus</label><input class="input" id="f_focus" maxlength="140" data-count placeholder="What you\'re actively working on right now" value="'+esc(p.current_focus||'')+'"></div>'+
         '<div class="field"><label class="label">Your Pegasus Network URL</label>'+
