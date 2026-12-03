@@ -269,7 +269,7 @@
 <script src="/js/pegasus-api.js"></script>
 <script src="/js/pegasus-forms.js"></script>
 <script src="/js/pegasus-auth.js?v=20261020b"></script>
-<script src="/js/pegasus-core.js?v=20261203d"></script>
+<script src="/js/pegasus-core.js?v=20261203e"></script>
 <script src="/js/pegasus-billing.js"></script>
 <script src="/js/pegasus-pages.js"></script>
 <script src="/js/pegasus-invite.js"></script>
@@ -716,11 +716,11 @@ Pegasus.boot(async function(){
     try{ var r=sb?await sb.rpc('get_upcoming_events',{p_limit:6}):null; rows=(r&&Array.isArray(r.data))?r.data:[]; }catch(e){}
     var items=rows.map(function(e){
       var d=evParts(e.event_at);
-      return '<a class="fd-ev-item" href="/feed?post='+esc(e.id)+'"><div class="fd-evdate"><div class="m">'+esc(d.m)+'</div><div class="d">'+d.d+'</div></div>'+
+      return '<a class="fd-ev-item" href="/feed/post/'+esc(e.id)+'"><div class="fd-evdate"><div class="m">'+esc(d.m)+'</div><div class="d">'+d.d+'</div></div>'+
         '<div><div class="t">'+esc(e.title||'Event')+'</div><div class="h">'+esc(d.when)+(e.event_location?' · '+esc(e.event_location):'')+'<br>'+esc(e.author_name)+(e.author_company?' · '+esc(e.author_company):'')+'</div></div></a>';
     }).join('');
     host.innerHTML='<div class="fd-rail-t">Upcoming events</div>'+(items||'<div class="fd-empty" style="padding:6px 0 10px;text-align:left">No events scheduled yet.</div>')+
-      '<div style="margin-top:12px">'+(MY_UID?'<button class="btn btn-ghost btn-sm" type="button" id="fdPostEv">+ Post an event</button>':'<a class="btn btn-ghost btn-sm" href="/signup.html">Post your event</a>')+'<a href="/events" style="display:inline-block;margin-left:10px;font-size:12px;color:var(--text3);text-decoration:none">Event pages →</a></div>';
+      '<div style="margin-top:12px">'+(MY_UID?'<button class="btn btn-ghost btn-sm" type="button" id="fdPostEv">+ Post an event</button>':'<a class="btn btn-ghost btn-sm" href="/signup.html">Post your event</a>')+'<a href="/feed?type=event" style="display:inline-block;margin-left:10px;font-size:12px;color:var(--text3);text-decoration:none">All events →</a></div>';
     var pe=document.getElementById('fdPostEv'); if(pe) pe.onclick=function(){ postType='event'; renderComposer(); window.scrollTo({top:0,behavior:'smooth'}); var t=document.getElementById('fdTitle'); if(t) t.focus(); };
   }
 

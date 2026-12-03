@@ -227,10 +227,10 @@
   force = true
 
 # Events surface retired — not relevant to a lender/borrower/institution
-# network. /events 301s to the directory.
+# network. Events live in the Network Feed: /events 301s to the feed's event filter.
 [[redirects]]
   from = "/events"
-  to = "/businesses"
+  to = "/feed?type=event"
   status = 301
   force = true
 
@@ -303,6 +303,19 @@
   from = "/lend/:slug"
   to = "/lend.html"
   status = 200
+
+# ── Live Deals (migration 115): anonymized open financing requests ──
+[[redirects]]
+  from = "/deals"
+  to = "/.netlify/functions/public-deals"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/deals/:ref"
+  to = "/.netlify/functions/public-deals?ref=:ref"
+  status = 200
+  force = true
 
 # ── Pegasus Products (migration 113): server-rendered showcase ──
 [[redirects]]

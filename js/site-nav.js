@@ -33,6 +33,7 @@
     ]],
     ['Capital',[
       ['Find a Lender','/find-a-lender','Match by state & amount'],
+      ['Live Deals','/deals','Open deals looking for a lender'],
       ['Get Financing','/get-financing.html','Bridge, DSCR, construction'],
       ['Invest in Loans','/pegasus-direct-lending.html','Real estate-backed'],
       ['Financing Requests','/deal-requests','Live borrower requests']
