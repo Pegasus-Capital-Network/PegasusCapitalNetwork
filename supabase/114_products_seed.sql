@@ -3,7 +3,7 @@
 -- OurMTG, Measured Decision AI, EMIADA. Facts come from each company's own
 -- site (ourmtg.com, measureddecision.ai, emiada.ai) and, for the Measured
 -- Decision raise, from its consented funding application. Owners/founders are
--- not named anywhere public. Announcements are spaced: OurMTG today,
+-- not named anywhere public. Announcements are spaced: OurMTG Dec 4,
 -- EMIADA Dec 5, Measured Decision AI Dec 8 (one product per day at most).
 -- IDEMPOTENT (on conflict do nothing / update).
 -- ============================================================================
@@ -45,7 +45,7 @@ values
    "pilots":"Brokerages that want to run the workflow on real files with the OurMTG team, around the lenders and programs they already use.",
    "partners":"Companies that serve mortgage brokers: processing firms, trainers, LOS consultants and brokerage networks."}'::jsonb,
  'OurMTG is not a lender, an automated underwriting system or a credit decision engine, and it does not replace your LOS. Material credit decisions remain with licensed professionals.',
- 'westccmortgage@gmail.com', 'active', true, 1, true, now() + interval '90 minutes'),
+ 'westccmortgage@gmail.com', 'active', true, 1, true, '2026-12-04 10:00:00-08'),
 
 -- ── Measured Decision AI ────────────────────────────────────────────────────
 ('measured-decision-ai', (select id from public.presences where slug='measured-decision-ai'), 'Measured Decision AI', 'Measured Decision AI',
