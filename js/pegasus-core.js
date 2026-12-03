@@ -1038,13 +1038,50 @@
     } catch(e) { /* silent */ }
   }
 
+
+  /* ── Post media: ONE standard for photos/videos on every page ────────────
+     Whole photo is always visible (contain, natural aspect, capped height);
+     several photos become a swipeable carousel; YouTube/Vimeo/mp4 links embed.
+     Used by the profile, members, business pages (feed keeps its own twin). */
+  var PM_CSS='.pm{margin-top:10px}.pm-img{display:flex;align-items:center;justify-content:center;border-radius:12px;overflow:hidden;border:1px solid var(--border,#e3e8ee);background:var(--bg2,#f3f5f8)}'+
+    '.pm-img img{width:100%;height:auto;max-height:min(640px,75vh);object-fit:contain;display:block}'+
+    '.pm-car{position:relative;border-radius:12px;overflow:hidden;background:#0e1824;border:1px solid var(--border,#e3e8ee)}'+
+    '.pm-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pm-track::-webkit-scrollbar{display:none}'+
+    '.pm-track a{flex:0 0 100%;scroll-snap-align:center;display:block}.pm-track img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}'+
+    '.pm-n{position:absolute;top:10px;right:10px;background:rgba(9,18,30,.7);color:#fff;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px}'+
+    '.pm-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0e1824;font-size:18px;cursor:pointer}.pm-btn.p{left:10px}.pm-btn.n{right:10px}'+
+    '@media(hover:none){.pm-btn{display:none}}'+
+    '.pm-embed{position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}.pm-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}'+
+    '.pm-video{display:block;width:100%;max-height:540px;border-radius:12px;background:#000}';
+  function pmStyle(){ if(document.getElementById('pm-css')) return; var st=document.createElement('style'); st.id='pm-css'; st.textContent=PM_CSS; document.head.appendChild(st);
+    document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.pm-btn'); if(!b) return; e.preventDefault(); var t=b.parentNode.querySelector('.pm-track'); if(t) t.scrollBy({left:(b.classList.contains('n')?1:-1)*t.clientWidth,behavior:'smooth'}); });
+    document.addEventListener('scroll',function(e){ var t=e.target; if(!t||!t.classList||!t.classList.contains('pm-track')) return; var n=t.parentNode.querySelector('.pm-n'); if(n){ var i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth))+1; n.textContent=i+'/'+t.children.length; } },true);
+  }
+  function pmVideo(u){
+    u=String(u||'').trim(); if(!u) return '';
+    var m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if(m) return '<div class="pm-embed"><iframe src="https://www.youtube.com/embed/'+m[1]+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+    m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if(m) return '<div class="pm-embed"><iframe src="https://player.vimeo.com/video/'+m[1]+'" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+    if(/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(u)) return '<video class="pm-video" src="'+safeUrl(u)+'" controls preload="metadata" playsinline></video>';
+    return '';
+  }
+  function postMedia(p){
+    pmStyle(); p=p||{};
+    var pics=(Array.isArray(p.image_urls)&&p.image_urls.length>1)?p.image_urls.slice(0,5):(p.image_url?[p.image_url]:[]);
+    var out='';
+    if(pics.length===1) out='<a class="pm-img" href="'+safeUrl(pics[0])+'" target="_blank" rel="noopener noreferrer"><img src="'+safeUrl(pics[0])+'" alt="" loading="lazy"></a>';
+    else if(pics.length>1) out='<div class="pm-car"><div class="pm-track">'+pics.map(function(u){ return '<a href="'+safeUrl(u)+'" target="_blank" rel="noopener noreferrer"><img src="'+safeUrl(u)+'" alt="" loading="lazy"></a>'; }).join('')+'</div><span class="pm-n">1/'+pics.length+'</span><button type="button" class="pm-btn p" aria-label="Previous photo">‹</button><button type="button" class="pm-btn n" aria-label="Next photo">›</button></div>';
+    var vid=(p.signal_type!=='event')?pmVideo(p.link_url):'';
+    return (out||vid)?'<div class="pm">'+out+(vid?(out?'<div style="height:8px"></div>':'')+vid:'')+'</div>':'';
+  }
     window.Pegasus = {
     boot,
     get session(){ return sessionProxy(); },
     tier:()=>Store.get().tier, meta:T, limit:lim, store:Store,
     fmt, toast, esc, safeUrl, mountApp, mountPublic, publicNav, footer, goSearch, modal, closeModal, dismissModal, clearDraft, clearModalFields, modalDirty, guardUnsaved,
     toggleNotif, markNotifs, toggleAccount, copyProfileLink, profileUrl, ownProfilePath, slugify, presencePath, opportunityPath, engageOpen, shareSheet, opportunityShare, buildShareCard, inviteOpen,
-    refreshNav: pegApplyAuthedNav,
+    refreshNav: pegApplyAuthedNav, postMedia, videoEmbed: pmVideo,
     setTier(t){ Store.set({tier:t}); },
   };
 })();

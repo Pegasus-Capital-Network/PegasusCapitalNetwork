@@ -59,7 +59,7 @@
 <script src="/js/pegasus-api.js?v=dealroom-entitlements-20260524-1529"></script>
 <script src="/js/pegasus-forms.js?v=dealroom-entitlements-20260524-1529"></script>
 <script src="/js/pegasus-auth.js?v=20261020b"></script>
-<script src="/js/pegasus-core.js?v=20261203e"></script>
+<script src="/js/pegasus-core.js?v=20261203f"></script>
 <script src="/js/pegasus-pages.js?v=dealroom-entitlements-20260524-1529"></script>
 <script>
 Pegasus.boot(async function(){
@@ -225,7 +225,7 @@ Pegasus.boot(async function(){
     if(vm) return '<div class="opp-embed"><iframe src="https://player.vimeo.com/video/'+esc(vm[1])+'" frameborder="0" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe></div>';
     return '<a class="btn btn-ghost btn-sm" href="'+safeHref(u)+'" target="_blank" rel="noopener noreferrer">▶ Watch video</a>';
   }
-  var coverBig = media.cover_url ? '<img src="'+safeImg(media.cover_url)+'" alt="" style="width:100%;max-height:440px;object-fit:cover;border-radius:12px;border:1px solid var(--border);display:block">' : '';
+  var coverBig = media.cover_url ? '<img src="'+safeImg(media.cover_url)+'" alt="" style="width:100%;height:auto;max-height:560px;object-fit:contain;background:var(--bg2);border-radius:12px;border:1px solid var(--border);display:block">' : '';
   var vid = media.video_url ? vembed(media.video_url) : '';
   var galleryImgs = (media.images||[]).filter(function(im){return im&&im.url;});
   var gallery = galleryImgs.length ? '<div class="opp-gallery">'+galleryImgs.map(function(im){return '<a href="'+safeHref(im.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+safeImg(im.url)+'" alt="'+esc(im.caption||'')+'"></a>';}).join('')+'</div>' : '';

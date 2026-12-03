@@ -237,7 +237,7 @@
 <script src="/js/pegasus-api.js"></script>
 <script src="/js/pegasus-forms.js"></script>
 <script src="/js/pegasus-auth.js?v=20261020b"></script>
-<script src="/js/pegasus-core.js?v=20261203e"></script>
+<script src="/js/pegasus-core.js?v=20261203f"></script>
 <script src="/js/pegasus-billing.js"></script>
 <script src="/js/pegasus-pages.js"></script>
 <script src="/js/pegasus-invite.js"></script>
@@ -755,7 +755,7 @@ Pegasus.boot(async function(){
   function sigAgo(ts){ try{ var d=Math.max(0,(Date.now()-new Date(ts).getTime())/1000); if(d<60)return 'just now'; if(d<3600)return Math.floor(d/60)+'m ago'; if(d<86400)return Math.floor(d/3600)+'h ago'; return Math.floor(d/86400)+'d ago'; }catch(e){ return ''; } }
   function sigSafeUrl(u){ u=(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u.replace(/^\/+/,''); return Pegasus.safeUrl?Pegasus.safeUrl(u):u; }
   function sigItem(s){
-    var img = s.image_url ? '<a href="'+esc(sigSafeUrl(s.image_url))+'" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:8px"><img src="'+esc(sigSafeUrl(s.image_url))+'" alt="" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;border:1px solid var(--border)"></a>' : '';
+    var img = Pegasus.postMedia({image_url:s.image_url?sigSafeUrl(s.image_url).replace(/&amp;/g,'&'):'', image_urls:s.image_urls, link_url:s.link_url, signal_type:s.signal_type});
     var link = s.link_url ? '<a class="cb-sig-link" href="'+esc(sigSafeUrl(s.link_url))+'" target="_blank" rel="noopener noreferrer">↗ '+esc((s.link_url||'').replace(/^https?:\/\//,'').slice(0,46))+'</a>' : '';
     return '<div class="cb-sig-item"><span class="cb-sig-dot"></span><div class="cb-sig-body"><div class="cb-sig-txt">'+esc(s.content)+'</div>'+img+link+'<div class="cb-sig-meta">'+esc(SIG_LBL[s.signal_type]||'Update')+' · '+esc(sigAgo(s.created_at))+'</div></div><button class="cb-sig-x" data-sid="'+esc(s.id)+'" title="Delete update" aria-label="Delete update">✕</button></div>';
   }

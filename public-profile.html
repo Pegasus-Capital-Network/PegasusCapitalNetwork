@@ -272,7 +272,7 @@
 <script src="/js/pegasus-api.js?v=dealroom-entitlements-20260524-1529"></script>
 <script src="/js/pegasus-forms.js?v=dealroom-entitlements-20260524-1529"></script>
 <script src="/js/pegasus-auth.js?v=20261020b"></script>
-<script src="/js/pegasus-core.js?v=20261203e"></script>
+<script src="/js/pegasus-core.js?v=20261203f"></script>
 <script src="/js/pegasus-billing.js?v=dealroom-entitlements-20260524-1529"></script>
 <script src="/js/pegasus-pages.js?v=dealroom-entitlements-20260524-1529"></script>
 <script src="/js/profile/profile-system.js?v=20261020-memberdir"></script>
@@ -800,10 +800,12 @@ Pegasus.boot(async function () {
         function su(u){ return Pegasus.safeUrl?Pegasus.safeUrl(u):esc(u); }
         /* Same light markdown as the feed: **bold** and *italic* on already-escaped text. */
         function md(t){ return t.replace(/\*\*([^*\n]+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=$|[\s.,!?)])/g,'$1<em>$2</em>'); }
+        /* Multi-photo posts: pull image_urls so the profile shows the same carousel as the feed. */
+        try{ var mx=await sb.from('member_signals').select('id,image_urls').in('id',r.data.map(function(x){return x.id;})); (mx&&mx.data||[]).forEach(function(m){ r.data.forEach(function(x){ if(x.id===m.id) x.image_urls=m.image_urls; }); }); }catch(_m){}
         var rows=r.data.map(function(s){
           var ev=(s.signal_type==='event'&&s.event_at)?'<div style="font-size:12px;color:var(--blue);font-weight:600;margin-top:4px">📅 '+esc(new Date(s.event_at).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+(s.event_location?' · '+esc(s.event_location):'')+'</div>':'';
-          var img=s.image_url?'<a href="'+su(s.image_url)+'" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:8px"><img src="'+su(s.image_url)+'" alt="" loading="lazy" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;border:1px solid var(--border)"></a>':'';
-          var lnk=s.link_url?'<a href="'+su(s.link_url)+'" target="_blank" rel="noopener noreferrer nofollow" style="display:inline-block;margin-top:6px;font-size:11.5px;font-family:var(--mono);color:var(--blue);text-decoration:none">↗ '+esc((s.link_url||'').replace(/^https?:\/\//,'').slice(0,52))+'</a>':'';
+          var img=Pegasus.postMedia(s);
+          var lnk=(s.link_url&&!(s.signal_type!=='event'&&Pegasus.videoEmbed(s.link_url)))?'<a href="'+su(s.link_url)+'" target="_blank" rel="noopener noreferrer nofollow" style="display:inline-block;margin-top:6px;font-size:11.5px;font-family:var(--mono);color:var(--blue);text-decoration:none">↗ '+esc((s.link_url||'').replace(/^https?:\/\//,'').slice(0,52))+'</a>':'';
           return '<div style="display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)">'+
             '<span style="width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:6px;flex:none"></span>'+
             '<div style="flex:1;min-width:0">'+(s.title?'<div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px">'+esc(s.title)+'</div>':'')+
