@@ -35,7 +35,7 @@ async function loadAll(){
 
 const NEED={
   customers:{label:"Customers",chip:"Free to try",verb:"Try it"},
-  pilots:{label:"Pilot partners",chip:"Pilots",verb:"Become a pilot"},
+  pilots:{label:"Pilot partners",chip:"Pilots",verb:"Request a pilot"},
   investment:{label:"Investors",chip:"Investment",verb:"Request an introduction"},
   partners:{label:"Partners & resellers",chip:"Partners",verb:"Become a partner"},
   acquisition:{label:"Strategic buyers",chip:"Acquisition",verb:"Start a private conversation"},
@@ -255,7 +255,7 @@ function renderProduct(p,others){
 
 function leadDialog(p){
   const L={call:["Book a call","Tell "+p.name+" when and how to reach you."],customers:["Get started","Leave your details and "+p.name+" will set you up."],
-    pilots:["Become a pilot partner","A few lines about your team and what you would test."],investment:["Request an introduction","Who you are and what you invest in. The company decides whether to meet."],
+    pilots:["Request a pilot","A few lines about your team and what you would test."],investment:["Request an introduction","Who you are and what you invest in. The company decides whether to meet."],
     partners:["Become a partner","Who your customers are and how you would work together."],acquisition:["Start a private conversation","Your company and what you have in mind. Kept private."]};
   return '<dialog class="pd-dlg" id="leadDlg"><form id="leadForm" novalidate><h3 id="ldT"></h3><p id="ldX"></p>'+
     '<input type="hidden" name="intent" id="ldI"><div class="pd-hp" aria-hidden="true"><label>Website<input name="website2" tabindex="-1" autocomplete="off"></label></div>'+
