@@ -242,6 +242,11 @@ Pegasus.boot(async function(st){
       try{ Pegasus.toast('✦','var(--blue-dim)','Filled in by your AI','Check the fields, then press Save.'); }catch(_){}
     }});
   };
+  /* Sign-in email: shown for a real signed-in member editing their own account. */
+  var EM_USER=(st&&st.user)||{};
+  var EM_CUR=String(EM_USER.email||'').trim();
+  var EM_SHOW=!ADMIN_EDIT && !!EM_CUR && !(st&&st.mode==='demo') && EM_USER.id!=='demo';
+
   view.innerHTML=
     '<div class="ep-wrap">'+
     /* Completion */
@@ -359,6 +364,26 @@ Pegasus.boot(async function(st){
       '<span class="ep-save-status" id="ep-ok">✓ Saved</span>'+
       '<span class="ep-save-error" id="ep-err"></span>'+
     '</div>'+
+
+    /* Sign-in email (own account only; never while an admin edits someone else) */
+    (EM_SHOW?
+    '<div class="ep-section" id="ep-email" style="margin-top:16px;margin-bottom:0">'+
+      '<div class="ep-section-head"><span class="ep-section-title">Sign-in Email</span><span style="font-size:11px;color:var(--text3)">Separate from Save Profile</span></div>'+
+      '<div class="ep-section-body">'+
+        '<div id="ep-em-done" style="display:none;margin-bottom:14px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r2);font-size:12.5px;color:var(--green);font-weight:500"></div>'+
+        '<div class="ep-grid2">'+
+          '<div class="field"><label class="label">Current email</label><input class="input" id="ep-em-cur" value="'+esc(EM_CUR)+'" readonly aria-readonly="true" style="opacity:.75"></div>'+
+          '<div class="field"><label class="label" for="ep-em-new">New email</label><input class="input" id="ep-em-new" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@company.com"></div>'+
+        '</div>'+
+        '<div class="ep-hint" style="font-size:11.5px;color:var(--text3);margin:2px 0 14px;line-height:1.5">We send a confirmation link to the new address. Your sign-in email, notifications and digests switch to it only after you open that link. Until then nothing changes. If a message also arrives at your current address, confirm that one too.</div>'+
+        '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+
+          '<button type="button" class="btn btn-pri" id="ep-em-btn" onclick="doChangeEmail()" style="font-size:13px;padding:10px 18px">Change email</button>'+
+          '<span id="ep-em-ok" style="display:none;font-size:12px;color:var(--green);font-weight:500"></span>'+
+          '<span id="ep-em-err" role="alert" style="display:none;font-size:12px;color:var(--red);font-weight:500"></span>'+
+        '</div>'+
+      '</div>'+
+    '</div>'
+    :'')+
     '</div>';
 
   renderUpdates();
@@ -374,6 +399,56 @@ Pegasus.boot(async function(st){
   }
   if(window.Pegasus && Pegasus.guardUnsaved){ Pegasus.guardUnsaved(function(){ return __epDirty; }); }
   window.__epMarkSaved=function(){ __epDirty=false; };
+
+  /* ── Sign-in email change ──────────────────────────────────────────────────
+     Supabase Auth owns the address: updateUser() emails a confirmation link and
+     the change applies only once it is opened. profiles.email follows through
+     the database trigger in supabase/116_sync_profile_email.sql. */
+  (function initEmailChange(){
+    var box=el('ep-email'); if(!box) return;
+    /* This block has its own button, so typing here must not arm the
+       "unsaved profile changes" prompt. */
+    ['input','change'].forEach(function(t){ box.addEventListener(t,function(e){ e.stopPropagation(); }); });
+    function show(id,msg){ var n=el(id); if(!n) return; n.textContent=msg||''; n.style.display=msg?'':'none'; }
+    var inp=el('ep-em-new');
+    if(inp) inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); window.doChangeEmail(); } });
+
+    /* Returning from the confirmation link. */
+    try{
+      var qs=new URLSearchParams(location.search);
+      if(qs.get('email')==='confirmed'){
+        var h=String(location.hash||'');
+        if(/error/i.test(h)) show('ep-em-err','That confirmation link is no longer valid. Request the change again.');
+        else if(/message=/i.test(h)) show('ep-em-done','One step left: open the confirmation link sent to your other address.');
+        else show('ep-em-done','\u2713 Your sign-in email is now '+EM_CUR+'.');
+        qs.delete('email');
+        var q=qs.toString();
+        history.replaceState(null,'',location.pathname+(q?'?'+q:''));
+      }
+    }catch(_){}
+
+    window.doChangeEmail=async function(){
+      show('ep-em-ok',''); show('ep-em-err','');
+      var next=val('ep-em-new').toLowerCase();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(next)){ show('ep-em-err','Enter a valid email address.'); return; }
+      if(next===EM_CUR.toLowerCase()){ show('ep-em-err','That is already your sign-in email.'); return; }
+      var btn=el('ep-em-btn'); if(btn){ btn.disabled=true; btn.textContent='Sending\u2026'; }
+      try{
+        var c=await window.PegSB.ready;
+        if(!c) throw new Error('Not connected. Reload the page and try again.');
+        var r=await c.auth.updateUser({email:next},{emailRedirectTo:location.origin+'/profile-edit.html?email=confirmed'});
+        if(r.error) throw r.error;
+        if(inp) inp.value='';
+        show('ep-em-ok','Confirmation link sent to '+next+'. Open it to finish.');
+      }catch(e){
+        var m=String((e&&e.message)||'');
+        if(/already|registered|exists/i.test(m)) m='That email is already used by another account.';
+        else if(/rate|seconds|too many/i.test(m)) m='Please wait a minute before requesting another link.';
+        show('ep-em-err',m||'Could not start the email change. Please try again.');
+      }
+      if(btn){ btn.disabled=false; btn.textContent='Change email'; }
+    };
+  })();
 
   /* ── Global handlers ── */
   window.el=el;
