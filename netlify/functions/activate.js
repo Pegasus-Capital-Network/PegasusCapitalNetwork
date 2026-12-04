@@ -33,7 +33,7 @@ function page(title,heading,body,status){
     '.mark{width:46px;height:46px;margin:0 auto 18px;display:block}</style></head><body><div class="wrap"><div class="card">'+
     '<img class="mark" src="/assets/brand/pegasus-symbol.svg" alt="Pegasus">'+
     '<h1>'+esc(heading)+'</h1>'+body+
-    '</div><p style="color:#5b6573;font-size:12px;margin-top:22px">Pegasus Capital Network</p></div></body></html>';
+    '</div><p style="color:#5b6573;font-size:12px;margin-top:22px">Pegasus Capital Network</p></div><script src="/js/pegasus-watermark.js" defer></script></body></html>';
   return new Response(html,{status:status||200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer"}});
 }
 async function findInvite(token){

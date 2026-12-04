@@ -149,6 +149,8 @@
   function mount(){
     if (window.PegasusSiteNav.mounted) return;
     if (!document.getElementById('psnCss')){var st=document.createElement('style');st.id='psnCss';st.textContent=CSS;document.head.appendChild(st);}
+    /* The corner Pegasus mark, same as on pegasus-core pages (js/pegasus-watermark.js). */
+    if (!document.getElementById('pegWmJs') && !document.querySelector('.peg-wm-global')){var wj=document.createElement('script');wj.id='pegWmJs';wj.src='/js/pegasus-watermark.js';wj.defer=true;document.head.appendChild(wj);}
     var host=document.getElementById('pegSiteNav');
     if(!host){host=document.createElement('div');host.id='pegSiteNav';document.body.insertBefore(host,document.body.firstChild);}
     host.className='psn';host.innerHTML=html();

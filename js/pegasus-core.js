@@ -12,6 +12,7 @@
      ══════════════════════════════════════════════════════════════════════════ */
   (function injectWatermark(){
     try{
+      if(document.querySelector('.peg-wm-global')) return; // already added by pegasus-watermark.js
       var wm=document.createElement('div');
       wm.className='peg-wm-global';
       wm.setAttribute('aria-hidden','true');
