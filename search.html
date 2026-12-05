@@ -121,6 +121,9 @@ Pegasus.boot(async function(){
     if(/\b(?:open\s*ai|chat\s*gpt)\b/i.test(q)){
       rows.unshift({kind:'resource',name:'ChatGPT by OpenAI',url:'/chatgpt-for-business.html?source=pegasuscapitalnetwork.com',subtitle:'Explore ChatGPT for your team or send Pegasus a business inquiry.'});
     }
+    if(/\b(?:anthropic|claude)\b/i.test(q)){
+      rows.unshift({kind:'resource',name:'Anthropic — Claude',url:'/ai-directory.html',subtitle:'The AI that powers Pegasus AI. See Anthropic in the AI Directory.'});
+    }
     if(!rows.length){ renderEmpty(q); return; }
     body.innerHTML='<div class="sr-count">'+rows.length+(hasMore?'+':'')+' result'+(rows.length===1?'':'s')+'</div><div class="sr-list">'+rows.map(rowHTML).join('')+'</div>';
   }

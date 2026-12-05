@@ -126,9 +126,11 @@ h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spac
   var grid=document.getElementById('grid'),loading=document.getElementById('loading'),count=document.getElementById('count');
   var data={startups:null,investors:null}, cur='startups';
   var openAIResource={name:'OpenAI',sector:'AI tools',one_liner:'Develops ChatGPT for individuals and teams.'};
+  var anthropicResource={name:'Anthropic',sector:'AI model lab',one_liner:'Maker of Claude, the AI model family that powers Pegasus AI.'};
 
   function startupCard(r){
     if(r===openAIResource) return '<div class="c"><div class="nm">OpenAI</div><div class="ds">'+esc(r.one_liner)+'</div><div class="tags"><span>AI tools</span></div><a class="req" href="/chatgpt-for-business.html?source=pegasuscapitalnetwork.com">Explore ChatGPT with Pegasus</a></div>';
+    if(r===anthropicResource) return '<div class="c"><div class="nm">Anthropic</div><div class="ds">'+esc(r.one_liner)+'</div><div class="tags"><span>AI model lab</span><span>Powers Pegasus AI</span></div><a class="req" href="https://www.anthropic.com/claude" target="_blank" rel="noopener">About Claude &rarr;</a></div>';
     var tags=[r.sector,r.location,r.stage].filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>';}).join('');
     return '<div class="c"><div class="nm">'+esc(r.name)+'</div>'+
       (r.one_liner?'<div class="ds">'+esc(r.one_liner)+'</div>':'<div class="ds"></div>')+
@@ -168,7 +170,7 @@ h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spac
     else { render(); }
   };
   async function loadTab(t){
-    if(t==='startups'){ data[t]=[openAIResource]; render(); }
+    if(t==='startups'){ data[t]=[anthropicResource,openAIResource]; render(); }
     if(!sb){ loading.textContent='Connection unavailable, refresh shortly.'; return; }
     try{
       var q = t==='startups'
@@ -177,8 +179,8 @@ h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spac
       var r=await q; if(r.error) throw r.error;
       data[t]=r.data||[];
       if(t==='startups'){
-        data[t]=data[t].filter(function(company){ return (company.name||'').trim().toLowerCase()!=='openai'; });
-        data[t].push(openAIResource);
+        data[t]=data[t].filter(function(company){ var n=(company.name||'').trim().toLowerCase(); return n!=='openai'&&n!=='anthropic'; });
+        data[t].push(openAIResource); data[t].push(anthropicResource);
         data[t].sort(function(a,b){ return a.name.localeCompare(b.name); });
       }
       loading.style.display='none'; render();
