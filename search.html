@@ -71,7 +71,7 @@ Pegasus.boot(async function(){
 
   function qget(){ try{ return new URLSearchParams(location.search).get('q')||''; }catch(e){ return ''; } }
   function initials(n){ return (String(n||'').trim().split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2)||'·').toUpperCase(); }
-  function badge(kind){ return kind==='member'?'Member':'Company'; }
+  function badge(kind){ return kind==='resource'?'Pegasus resource':kind==='member'?'Member':'Company'; }
 
   function rowHTML(r){
     var isPerson=r.kind==='member';
@@ -117,8 +117,12 @@ Pegasus.boot(async function(){
     try{ var r=await c.rpc('search_network',{p_q:q,p_limit:40}); rows=(r&&!r.error&&r.data)||[]; }catch(e){ rows=[]; }
     try{rows=await enrichCompanies(rows);}catch(e){console.error('Public company details unavailable',e);}
     if(q!==lastQ) return; // a newer query superseded this one
+    var hasMore=rows.length===40;
+    if(/\b(?:open\s*ai|chat\s*gpt)\b/i.test(q)){
+      rows.unshift({kind:'resource',name:'ChatGPT by OpenAI',url:'/chatgpt-for-business.html?source=pegasuscapitalnetwork.com',subtitle:'Explore ChatGPT for your team or send Pegasus a business inquiry.'});
+    }
     if(!rows.length){ renderEmpty(q); return; }
-    body.innerHTML='<div class="sr-count">'+rows.length+(rows.length===40?'+':'')+' result'+(rows.length===1?'':'s')+'</div><div class="sr-list">'+rows.map(rowHTML).join('')+'</div>';
+    body.innerHTML='<div class="sr-count">'+rows.length+(hasMore?'+':'')+' result'+(rows.length===1?'':'s')+'</div><div class="sr-list">'+rows.map(rowHTML).join('')+'</div>';
   }
 
   var q0=qget(); input.value=q0;
