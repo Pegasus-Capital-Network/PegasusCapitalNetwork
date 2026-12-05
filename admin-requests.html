@@ -20,9 +20,6 @@
 <script src="/js/pegasus-billing.js"></script>
 <script src="/js/pegasus-pages.js"></script>
 <script>
-/* Same app shell as the other admin pages (sidebar with the Admin section). */
-Pegasus.mountApp({active:'Admin Requests', title:'Requests', sub:'Pegasus request engine triage'});
-var _ft=document.getElementById('footer'); if(_ft) _ft.remove();
 var TYPE={property:'Property',business:'Business',rwa:'Real-world asset',other:'General'};
 var ROLE={agent:'Real estate',lender:'Financing',insurance:'Insurance',business_funding_provider:'Business funding',rwa_partner:'Real-world assets'};
 var STATUS={new:'Forming',routed:'Forming',active:'Forming',connected:'Connected',closed:'Closed',dismissed:'Closed'};
@@ -140,6 +137,11 @@ async function load(){
   inquiries.addEventListener('toggle', () => loadChatGPTInquiries(inquiries, sb));
   if(location.hash === '#chatgpt-inquiries') inquiries.open = true;
 }
-(async function(){ var sb=await getSB(); if(!sb){document.getElementById('arView').innerHTML='<div class="ar-card">Could not connect.</div>';return;} await load(); })();
+Pegasus.boot(function(){
+  const requestsPanel=document.getElementById('arView').parentElement;
+  const view=Pegasus.mountApp({active:'Admin Requests', title:'Requests', sub:'Pegasus request engine triage'});
+  view.append(requestsPanel);
+  load();
+});
 </script>
 </body></html>

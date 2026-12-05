@@ -147,7 +147,7 @@ h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spac
     if(!all.length){ grid.innerHTML='<div class="empty" style="grid-column:1/-1">Nothing listed yet.</div>'; count.textContent=''; return; }
     var q=(QV||'').trim().toLowerCase();
     var rows=q?all.filter(function(r){return matches(r,q);}):all;
-    var label=(cur==='startups'?' AI companies':' investors');
+    var label=cur==='startups'?(rows.length===1?' AI company':' AI companies'):(rows.length===1?' investor':' investors');
     if(!rows.length){ grid.innerHTML='<div class="empty" style="grid-column:1/-1">No '+(cur==='startups'?'companies':'investors')+' match your search.</div>'; count.textContent='0 matches'; return; }
     count.textContent=rows.length+label+(q?' found':'');
     grid.innerHTML=rows.map(cur==='startups'?startupCard:investorCard).join('');
