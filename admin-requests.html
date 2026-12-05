@@ -35,6 +35,36 @@ function meta(r){return [r.location?esc(r.location):null,money(r.amount_min,r.am
 function when(iso){try{return new Date(iso).toLocaleString();}catch(e){return '';}}
 async function getSB(){ try{ return await window.PegSB.ready; }catch(e){ return null; } }
 
+async function loadChatGPTInquiries(panel, sb) {
+  if (!panel.open) return;
+  const list = panel.querySelector('[role="status"]');
+  list.textContent = 'Loading inquiries…';
+  try {
+    const {data, error} = await sb.from('contact_submissions')
+      .select('name,email,message,created_at,status')
+      .eq('subject','ChatGPT for business')
+      .order('created_at',{ascending:false}).limit(100);
+    if (error) throw error;
+    list.replaceChildren();
+    for (const row of data) {
+      const entry = document.createElement('article');
+      const contact = document.createElement('strong');
+      const note = document.createElement('p');
+      const date = document.createElement('small');
+      contact.textContent = row.name + ' · ' + row.email;
+      note.textContent = row.message;
+      note.style.whiteSpace = 'pre-wrap';
+      date.textContent = [when(row.created_at), row.status].filter(Boolean).join(' · ');
+      entry.className = 'ar-card';
+      entry.append(contact, note, date);
+      list.append(entry);
+    }
+    if (!data.length) list.textContent = 'No ChatGPT inquiries yet.';
+  } catch {
+    list.textContent = 'Could not load inquiries. Close and reopen this section to retry.';
+  }
+}
+
 async function setFilter(f){ FILTER=f; await load(); }
 async function runSweep(btn){
   if(!confirm('Run the escalation sweep now? Requests idle 24h+ with open roles will be escalated.'))return;
@@ -102,9 +132,13 @@ async function load(){
     '<div class="ar-head"><div><h1 style="font-family:var(--serif);font-weight:300;font-size:24px;margin:0">Requests</h1>'+
       '<div style="color:var(--text3);font-size:12px;margin-top:4px">Triage the living request engine</div></div>'+
       '<button class="btn btn-pri btn-sm" onclick="runSweep(this)">Run escalation sweep</button></div>'+
+    '<details class="ar-card" id="chatgpt-inquiries"><summary>ChatGPT business inquiries</summary><p>Latest 100 inquiries received by Pegasus, newest first.</p><div role="status" aria-live="polite"></div></details>'+
     '<div class="ar-tabs">'+tab('all','All')+tab('forming','Forming')+tab('stuck','Stuck')+tab('connected','Connected')+tab('closed','Closed')+'</div>'+
     '<div id="arList">'+(list.length?list.map(card).join(''):'<div class="nr-empty">No requests in this view.</div>')+'</div>'+
     '<p class="nr-legal">Pegasus facilitates introductions between members. Closing a request changes its status; it does not delete records.</p>';
+  const inquiries = document.getElementById('chatgpt-inquiries');
+  inquiries.addEventListener('toggle', () => loadChatGPTInquiries(inquiries, sb));
+  if(location.hash === '#chatgpt-inquiries') inquiries.open = true;
 }
 (async function(){ var sb=await getSB(); if(!sb){document.getElementById('arView').innerHTML='<div class="ar-card">Could not connect.</div>';return;} await load(); })();
 </script>
