@@ -32,7 +32,16 @@
 --     or sign `deal-docs` storage URLs until `nda_accepted_at IS NOT NULL`.
 -- ============================================================================
 
--- ── 1. Helper: safe UUID parser (never throws inside RLS predicates) ─────────
+-- ── 1. Helpers: touch_updated_at & safe UUID parser ──────────────────────────
+create or replace function public.touch_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at := now();
+  return new;
+end $$;
+
 create or replace function public.try_parse_uuid(p_text text)
 returns uuid
 language plpgsql
@@ -334,12 +343,12 @@ begin
   if length(q) < 2 then return; end if;
 
   return query
-  select p.id, p.full_name, p.company, p.role, p.profile_slug, p.avatar_url
+  select p.id, p.full_name, p.company_name as company, p.role, p.profile_slug, p.avatar_url
   from public.profiles p
   where p.id <> uid
     and (
       p.full_name ilike ('%' || q || '%')
-      or coalesce(p.company, '') ilike ('%' || q || '%')
+      or coalesce(p.company_name, '') ilike ('%' || q || '%')
       or coalesce(p.role, '') ilike ('%' || q || '%')
     )
     and not exists (
@@ -463,19 +472,21 @@ begin
   insert into public.deal_room_activity(deal_room_id, actor_id, message, kind)
   values (p_room, uid, 'Invited ' || v_name || ' (' || v_role || ') to the workspace', 'invite');
 
-  -- In-app notification for registered Pegasus members
+  -- In-app notification for registered Pegasus members (best-effort)
   if v_uid is not null then
-    select coalesce(full_name, 'A workspace owner') into v_inviter
-      from public.profiles where id = uid;
-    insert into public.notifications(user_id, kind, title, body, link, deal_room_id)
-    values (
-      v_uid,
-      'deal_room_invite',
-      'Deal Room invitation: ' || coalesce(v_room.name, 'Capital Workspace'),
-      v_inviter || ' invited you as ' || v_role || '.',
-      '/deal-room.html?id=' || p_room || '&invite=' || v_tok,
-      p_room
-    );
+    begin
+      select coalesce(full_name, 'A workspace owner') into v_inviter
+        from public.profiles where id = uid;
+      insert into public.notifications(user_id, kind, title, body, link)
+      values (
+        v_uid,
+        'deal_room_invite',
+        'Deal Room invitation: ' || coalesce(v_room.name, 'Capital Workspace'),
+        v_inviter || ' invited you as ' || v_role || '.',
+        '/deal-room.html?id=' || p_room || '&invite=' || v_tok
+      );
+    exception when others then null;
+    end;
   end if;
 
   return jsonb_build_object(
@@ -557,15 +568,17 @@ begin
   values (p_room, uid, v_part.display_name || ' accepted the workspace invitation', 'invite');
 
   if v_room.owner_id is not null and v_room.owner_id <> uid then
-    insert into public.notifications(user_id, kind, title, body, link, deal_room_id)
-    values (
-      v_room.owner_id,
-      'deal_room_update',
-      'Invitation accepted',
-      v_part.display_name || ' joined ' || coalesce(v_room.name, 'your workspace') || '.',
-      '/deal-room.html?id=' || p_room,
-      p_room
-    );
+    begin
+      insert into public.notifications(user_id, kind, title, body, link)
+      values (
+        v_room.owner_id,
+        'deal_room_update',
+        'Invitation accepted',
+        v_part.display_name || ' joined ' || coalesce(v_room.name, 'your workspace') || '.',
+        '/deal-room.html?id=' || p_room
+      );
+    exception when others then null;
+    end;
   end if;
 
   return v_part;
@@ -672,15 +685,17 @@ begin
   values (p_room, uid, v_signer || ' executed the workspace Confidentiality & NDA (' || v_ver || ')', 'nda');
 
   if v_room.owner_id is not null and v_room.owner_id <> uid then
-    insert into public.notifications(user_id, kind, title, body, link, deal_room_id)
-    values (
-      v_room.owner_id,
-      'deal_room_update',
-      'NDA signed in ' || coalesce(v_room.name, 'workspace'),
-      v_signer || ' accepted confidentiality terms and unlocked the Document Vault.',
-      '/deal-room.html?id=' || p_room,
-      p_room
-    );
+    begin
+      insert into public.notifications(user_id, kind, title, body, link)
+      values (
+        v_room.owner_id,
+        'deal_room_update',
+        'NDA signed in ' || coalesce(v_room.name, 'workspace'),
+        v_signer || ' accepted confidentiality terms and unlocked the Document Vault.',
+        '/deal-room.html?id=' || p_room
+      );
+    exception when others then null;
+    end;
   end if;
 
   return jsonb_build_object(
@@ -741,15 +756,17 @@ begin
   values (p_room, uid, 'Uploaded "' || left(v_name, 120) || '" to the Document Vault', 'document');
 
   if v_room.owner_id is not null and v_room.owner_id <> uid then
-    insert into public.notifications(user_id, kind, title, body, link, deal_room_id)
-    values (
-      v_room.owner_id,
-      'deal_room_update',
-      'New document uploaded',
-      left(v_name, 120) || ' was added to ' || coalesce(v_room.name, 'your workspace') || '.',
-      '/deal-room.html?id=' || p_room,
-      p_room
-    );
+    begin
+      insert into public.notifications(user_id, kind, title, body, link)
+      values (
+        v_room.owner_id,
+        'deal_room_update',
+        'New document uploaded',
+        left(v_name, 120) || ' was added to ' || coalesce(v_room.name, 'your workspace') || '.',
+        '/deal-room.html?id=' || p_room
+      );
+    exception when others then null;
+    end;
   end if;
 
   return v_doc;
