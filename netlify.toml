@@ -757,11 +757,7 @@
   to = "/realtors.html"
   status = 301
   force = true
-[[redirects]]
-  from = "/lender-directory.html"
-  to = "/find-a-lender.html"
-  status = 301
-  force = true
+# Note: /lender-directory.html -> /lenders is defined earlier (canonical lenders section).
 [[redirects]]
   from = "/mortgage-brokers.html"
   to = "/find-a-lender.html"

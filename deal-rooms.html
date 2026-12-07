@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><title>Deal Rooms — Pegasus Network</title>
-<link rel="canonical" href="https://pegasuscapitalnetwork.com/deal-rooms.html"><meta name="robots" content="noindex,nofollow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/pegasus.css"><link rel="stylesheet" href="/css/dealroom.css"><link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="canonical" href="https://pegasuscapitalnetwork.com/deal-rooms.html"><meta name="robots" content="noindex,nofollow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/pegasus.css"><link rel="stylesheet" href="/css/dealroom.css?v=20261206a"><link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/icon-16.png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
@@ -20,7 +20,7 @@
 <script src="/js/pegasus-core.js?v=20261203g"></script>
 <script src="/js/pegasus-billing.js"></script>
 <script src="/js/pegasus-pages.js"></script>
-<script src="/js/pegasus-dealroom.js"></script>
+<script src="/js/pegasus-dealroom.js?v=20261206a"></script>
 <script>
 Pegasus.boot(async (st)=>{
   const v=Pegasus.mountApp({active:'Deal Rooms',title:'Pegasus Capital Workspaces',sub:'Where opportunities become real'});
@@ -67,12 +67,7 @@ Pegasus.boot(async (st)=>{
     }
     return;
   }
-  let g='<div class="grid g2">';
-  g+=rooms.map(d=>{const idx=WF.indexOf(d.workflow_state); const sc=idx>=7?'var(--green)':idx>=5?'var(--amber)':idx>=3?'var(--teal)':'var(--blue)';
-    const bars=WF.map((w,i)=>'<div style="flex:1;height:3px;border-radius:2px;background:'+(i<idx?'var(--blue)':i===idx?'var(--teal)':'var(--bg4)')+'"></div>').join('');
-    const vmeta=VIS[d.visibility||'invite_only']||VIS.invite_only;
-    return '<div class="card hc" style="cursor:pointer;border-top:2px solid '+sc+'" onclick="location.href=\'deal-room.html?id='+d.id+'\'"><div class="card-body"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px"><div><div style="font-size:15px;font-weight:600;letter-spacing:-0.01em">'+Pegasus.esc(d.name)+'</div><div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-top:2px">'+Pegasus.esc(d.structure_type||d.deal_type||'Opportunity')+' \u00B7 '+Pegasus.esc(d.location||'')+'</div></div><div style="text-align:right"><div style="font-size:20px;font-family:var(--mono);font-weight:500">'+Pegasus.fmt(d.amount)+'</div><div style="font-size:9px;color:var(--text3);font-family:var(--mono)">'+(vmeta.ic+' '+vmeta.name)+'</div></div></div><div style="display:flex;gap:2px;margin-bottom:8px">'+bars+'</div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><span class="tag tag-t">\u25CF '+lbl(d.workflow_state)+'</span><span style="font-size:9px;color:var(--text3);font-family:var(--mono)">Alignment '+(d.alignment_score||0)+'/100</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--border);padding-top:14px"><div><div style="font-size:14px;font-family:var(--mono);font-weight:500;color:var(--teal)">'+(d.alignment_score||0)+'</div><div style="font-size:8px;color:var(--text3);text-transform:uppercase">Alignment</div></div><div><div style="font-size:14px;font-family:var(--mono);font-weight:500;color:var(--green)">'+((d.participants&&d.participants.length)||0)+'</div><div style="font-size:8px;color:var(--text3);text-transform:uppercase">Participants</div></div><div><div style="font-size:14px;font-family:var(--mono);font-weight:500">Stage '+(idx+1)+'</div><div style="font-size:8px;color:var(--text3);text-transform:uppercase">Workflow</div></div></div></div></div>';}).join('');
-  g+='</div>'; v.insertAdjacentHTML('beforeend',g);
+  window._drRenderRooms(rooms);
 });
   window.drFilter=function(f){
     var all=window._drAllRooms||[]; var render=window._drRenderRooms; if(!render) return;
