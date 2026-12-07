@@ -265,9 +265,8 @@
   async function scUpload(inputId, targetId){
     var fi=document.getElementById(inputId); var f=fi&&fi.files&&fi.files[0];
     var btn=document.getElementById('sc_upbtn'), err=document.getElementById('sc_err');
-    function status(msg, isErr){ if(err){ err.textContent=msg; err.style.color=isErr?'#c0392b':'var(--green,#2e7d32)'; } console.log('[showcase-upload] '+msg); }
+    function status(msg, isErr){ if(err){ err.textContent=msg; err.style.color=isErr?'#c0392b':'var(--green,#2e7d32)'; } }
     if(!f){ status('No file selected.', true); return; }
-    console.log('[showcase-upload] file:', f.name, f.type, (f.size/1048576).toFixed(2)+'MB');
 
     if(!window.PegProfileMedia){ status('Upload module not loaded (PegProfileMedia missing). Hard-refresh the page.', true); return; }
     if(window.PegProfileMedia.validate){ var v; try{ window.PegProfileMedia.validate(f); }catch(ve){ status((ve&&ve.message)||'Invalid file', true); return; } if(v&&v.error){ status(v.error,true); return; } }
@@ -276,7 +275,6 @@
     status('Uploading\u2026', false);
     try{
       var url = await window.PegProfileMedia.upload('showcase', f);
-      console.log('[showcase-upload] got URL:', url);
       var t=document.getElementById(targetId); if(t) t.value=url;
       scPreview();
       status('\u2713 Uploaded. Image set.', false);

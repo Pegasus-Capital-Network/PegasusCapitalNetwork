@@ -29,7 +29,6 @@
       }
       var out = res.data || { ok: false, reason: "unknown" };
       if (out.ok) {
-        console.log("[Access] redeemed:", out.membership_tier, "via", out.source, out.already ? "(already)" : "");
         // Refresh the local store so the new tier is visible same-page,
         // without requiring a navigation. Without this, a tier-gated surface
         // (Deal Rooms, Showcase, Network Requests) re-checks tier from a
