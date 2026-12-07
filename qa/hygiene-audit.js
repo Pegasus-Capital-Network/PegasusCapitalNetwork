@@ -108,6 +108,17 @@ const scenarioHtml = fs.readFileSync(path.join(ROOT, 'scenario-intake.html'), 'u
 check('scenario-intake.html no longer links to deprecated /lender-directory.html',
   !scenarioHtml.includes('/lender-directory.html'));
 
+const profileEditHtml = fs.readFileSync(path.join(ROOT, 'profile-edit.html'), 'utf8');
+const authCallbackHtml = fs.readFileSync(path.join(ROOT, 'auth-callback.html'), 'utf8');
+check('Email change routes through whitelisted /auth-callback.html?flow=email_change',
+  profileEditHtml.includes('/auth-callback.html?flow=email_change') &&
+  profileEditHtml.includes('c.auth.getUser()') &&
+  profileEditHtml.includes('/signin.html?next='));
+check('auth-callback.html handles email_change (1-step, 2-step & expired links)',
+  authCallbackHtml.includes("flow') === 'email_change'") &&
+  authCallbackHtml.includes('Step 1 of 2 confirmed') &&
+  authCallbackHtml.includes('Sign-in email updated'));
+
 console.log('\n── 4. SQL Migration Numbering Hygiene ──');
 const LEGACY_DUPS = new Set(['039', '115']);
 const sqlDir = path.join(ROOT, 'supabase');

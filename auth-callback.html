@@ -93,6 +93,67 @@ Pegasus.mountPublic('');
       location.replace('/reset-password.html' + (location.hash || ''));
       return;
     }
+
+    // ── Email-change confirmation flow (1-step or 2-step Secure Email Change) ─
+    var _qs = new URLSearchParams(location.search || '');
+    var _hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+    var _hashMsg = _hashParams.get('message') || '';
+    var _hashErr = _hashParams.get('error_description') || _hashParams.get('error') || _qs.get('error_description') || _qs.get('error') || '';
+    var _isEmailChange = (_qs.get('flow') === 'email_change')
+      || (_h.indexOf('type=email_change') !== -1)
+      || /confirm.*other email|confirmation link accepted/i.test(_hashMsg);
+
+    if (_isEmailChange) {
+      if (_hashErr) {
+        show('<div class="auth-card"><div class="auth-body" style="text-align:center;padding:44px 32px">'
+          + '<div style="font-size:28px;margin-bottom:14px">\u26a0\ufe0f</div>'
+          + '<div class="auth-title">Email change link expired</div>'
+          + '<p class="sub" style="margin:8px auto 22px;text-align:center">That confirmation link is no longer valid or was already used. Request a fresh one from Edit Profile.</p>'
+          + '<a class="btn btn-pri" style="width:100%;justify-content:center" href="/profile-edit.html#ep-email">Back to Edit Profile \u2192</a>'
+          + '</div></div>');
+        return;
+      }
+      if (_hashMsg && /other email|confirmation link accepted/i.test(_hashMsg)) {
+        show('<div class="auth-card"><div class="auth-body" style="text-align:center;padding:44px 32px">'
+          + '<div style="width:56px;height:56px;border-radius:14px;background:rgba(35,95,166,0.08);border:1px solid rgba(35,95,166,0.2);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 18px">\u2709\ufe0f</div>'
+          + '<div class="auth-title">Step 1 of 2 confirmed</div>'
+          + '<p class="sub" style="margin:8px auto 18px;text-align:center">Now open the second confirmation link sent to your <b>other</b> email address to finish changing your sign-in email.</p>'
+          + '<div style="font-size:12px;color:var(--text2);margin-bottom:22px;line-height:1.6">Supabase sends a security link to both your old and new inbox. Your address switches as soon as both links are opened.</div>'
+          + '<a class="btn btn-pri" style="width:100%;justify-content:center" href="/profile-edit.html?email=step1#ep-email">Return to Edit Profile \u2192</a>'
+          + '</div></div>');
+        return;
+      }
+
+      // Final confirmation: wait for Supabase to exchange URL token/code, then
+      // refresh the JWT and mirror the confirmed email into profiles.email.
+      await new Promise(function(r){ setTimeout(r, 800); });
+      var sbEm = await window.PegSB.ready;
+      if (sbEm) {
+        try { await sbEm.auth.refreshSession(); } catch(_) {}
+        var uRes = await sbEm.auth.getUser().catch(function(){ return { data: {} }; });
+        var freshUser = uRes && uRes.data && uRes.data.user;
+        if (freshUser && freshUser.id && freshUser.email) {
+          try { await sbEm.from('profiles').update({ email: freshUser.email }).eq('id', freshUser.id); } catch(_) {}
+          show('<div class="auth-card"><div class="auth-body" style="text-align:center;padding:44px 32px">'
+            + '<div style="width:56px;height:56px;border-radius:14px;background:var(--green-dim);border:1px solid rgba(13,184,122,0.25);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 18px">\u2713</div>'
+            + '<div class="auth-title">Sign-in email updated</div>'
+            + '<p class="sub" style="margin:8px auto 18px;text-align:center">Your sign-in email is now <b>' + String(freshUser.email).replace(/[<>&"]/g,'') + '</b>.</p>'
+            + '<a class="btn btn-pri" style="width:100%;justify-content:center" href="/profile-edit.html?email=confirmed#ep-email">Return to Edit Profile \u2192</a>'
+            + '</div></div>');
+          setTimeout(function(){ location.replace('/profile-edit.html?email=confirmed#ep-email'); }, 1200);
+          return;
+        }
+      }
+      // Confirmed in a different browser/webview without an active session:
+      show('<div class="auth-card"><div class="auth-body" style="text-align:center;padding:44px 32px">'
+        + '<div style="width:56px;height:56px;border-radius:14px;background:var(--green-dim);border:1px solid rgba(13,184,122,0.25);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 18px">\u2713</div>'
+        + '<div class="auth-title">Email confirmed</div>'
+        + '<p class="sub" style="margin:8px auto 18px;text-align:center">Your sign-in email change has been confirmed. Sign in with your updated email to continue.</p>'
+        + '<a class="btn btn-pri" style="width:100%;justify-content:center" href="/signin.html?next=%2Fprofile-edit.html%3Femail%3Dconfirmed%23ep-email">Sign in \u2192</a>'
+        + '</div></div>');
+      return;
+    }
+
     await new Promise(function(r){ setTimeout(r, 800); });
     var session = await PegAuth.getSession();
 
