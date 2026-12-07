@@ -52,6 +52,11 @@
 .si-fit.likely{color:var(--blue);background:var(--blue-dim)}
 .si-fit.stretch{color:var(--text3);background:var(--bg2)}
 .si-flag{display:inline-block;font-size:10px;color:var(--text4);background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:2px 7px;margin:4px 4px 0 0}
+.si-dr-bar{margin-top:18px;padding:16px 18px;border:1px solid rgba(58,143,232,0.32);border-radius:var(--r2);background:linear-gradient(135deg,rgba(58,143,232,0.08),var(--bg2));display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.si-dr-title{font-family:var(--serif);font-size:17px;color:var(--text);margin-bottom:3px}
+.si-dr-sub{font-size:12px;color:var(--text2);line-height:1.5;max-width:54ch}
+.si-dr-opts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.si-match-chk{margin-top:4px;accent-color:var(--blue);flex-shrink:0}
 </style>
 </head><body>
 <div id="nav"></div>
@@ -204,15 +209,120 @@ Pegasus.boot(async function(){
 
   function fitClass(f){return f==='strong'?'strong':(f==='likely'?'likely':'stretch');}
   function money(n){if(!n)return '';n=Number(n);if(!n)return '';return n>=1e6?('$'+(n/1e6).toFixed(n%1e6?1:0)+'M'):('$'+Math.round(n/1000)+'K');}
-  function renderResults(reqId, rows){
+  function loanLabel(code){var f=LOAN.find(function(o){return o[0]===code;}); return f?f[1]:(code||'Capital');}
+  var LAST_SCENARIO=null, LAST_MATCHES=[], LAST_REQ_ID=null;
+
+  function renderDealRoomLaunchBox(rows){
+    var cap=window.Pegasus && Pegasus.limit ? Pegasus.limit('dealRooms') : 0;
+    var isAdm=window.PegStore && typeof PegStore.isAdmin==='function' && PegStore.isAdmin();
+    var canLaunch=isAdm || cap===Infinity || cap>0;
+    var selCount=Math.min(rows.length, 5);
+    return '<div class="si-dr-bar" id="si-dr-bar">'+
+      '<div style="flex:1;min-width:240px">'+
+        '<div class="si-dr-title">Move straight into a protected Deal Room</div>'+
+        '<div class="si-dr-sub">Create a pre-filled Capital Workspace from this scenario with an encrypted Document Vault, NDA confidentiality gate, and your shortlisted lenders logged for term-sheet tracking.</div>'+
+        (canLaunch
+          ? '<div class="si-dr-opts"><label class="si-check" style="font-size:12px"><input type="checkbox" id="si_dr_nda" checked> Require NDA before opening Document Vault</label></div>'
+          : '<div class="si-dr-opts" style="font-size:11.5px;color:var(--text3)">Included on <b>Pro</b> ($50/mo) and <b>Gold</b> ($100/mo). Your scenario matches above are already saved free.</div>')+
+        '<div id="si_dr_err" style="font-size:11.5px;color:var(--red);margin-top:6px"></div>'+
+      '</div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+        (canLaunch
+          ? '<button type="button" class="btn btn-pri" id="si_dr_go" onclick="window.__siLaunchDealRoom()">Open Deal Room'+(selCount?' ('+selCount+' shortlisted)':'')+' \u2192</button>'
+          : '<a class="btn btn-pri" href="/membership.html?from=scenario">Unlock Deal Rooms \u2192</a>')+
+      '</div>'+
+    '</div>';
+  }
+
+  window.__siLaunchDealRoom=async function(){
+    var err=document.getElementById('si_dr_err');
+    var btn=document.getElementById('si_dr_go');
+    if(err) err.textContent='';
+    if(!LAST_SCENARIO){ if(err) err.textContent='Scenario data missing — reload and try again.'; return; }
+    if(btn){ btn.disabled=true; btn.textContent='Launching Deal Room\u2026'; }
+    try{
+      var c=await window.PegSB.ready;
+      var uRes=await c.auth.getUser();
+      var uid=uRes && uRes.data && uRes.data.user && uRes.data.user.id;
+      if(!uid){ location.href='/signin.html?next='+encodeURIComponent('/scenario-intake.html'); return; }
+      var p=LAST_SCENARIO;
+      var chosen=[];
+      document.querySelectorAll('.si-match-chk:checked').forEach(function(cb){
+        var idx=Number(cb.value);
+        if(LAST_MATCHES[idx]) chosen.push(LAST_MATCHES[idx]);
+      });
+      var amt=Number(p.amount)||0;
+      var loc=[p.metro, p.state].filter(Boolean).join(', ');
+      var roomName=[loanLabel(p.loan_type), amt?money(amt):'', loc||p.state||''].filter(Boolean).join(' \u00B7 ') || 'Capital Scenario Workspace';
+      var objLines=[];
+      if(p.notes) objLines.push(p.notes);
+      var specBits=[
+        p.asset_type?('Property: '+p.asset_type):'',
+        p.ltv?('Target LTV: '+p.ltv+'%'):'',
+        p.fico_band?('FICO: '+p.fico_band):'',
+        p.exit_strategy?('Exit: '+p.exit_strategy):'',
+        p.arv?('ARV: '+money(p.arv)):''
+      ].filter(Boolean);
+      if(specBits.length) objLines.push(specBits.join(' \u00B7 '));
+      var requireNda=!!(document.getElementById('si_dr_nda') && document.getElementById('si_dr_nda').checked);
+      var roomPayload={
+        owner_id: uid,
+        name: roomName,
+        objective: objLines.join('\n\n') || 'Structured financing opportunity created from AI scenario match.',
+        deal_type: loanLabel(p.loan_type),
+        structure_type: loanLabel(p.loan_type),
+        amount: amt,
+        ltv: p.ltv ? (p.ltv + '%') : '\u2014',
+        location: loc || p.state || null,
+        timeline: p.timeline || null,
+        target_outcome: chosen.length ? ('Term sheets from ' + chosen.length + ' matched lender' + (chosen.length>1?'s':'')) : 'Term sheet from aligned capital partner',
+        visibility: 'invite_only',
+        require_nda: requireNda,
+        workflow_state: chosen.length ? 'matched' : 'submitted'
+      };
+      var ins=await c.from('deal_rooms').insert(roomPayload).select().single();
+      if(ins.error) throw ins.error;
+      var room=ins.data;
+      if(LAST_REQ_ID){
+        try{ await c.from('financing_requests').update({deal_room_id:room.id}).eq('id',LAST_REQ_ID); }catch(_){}
+      }
+      if(chosen.length){
+        try{
+          var liRows=chosen.slice(0,10).map(function(m){
+            var terms=[m.program, m.max_ltv?('to '+m.max_ltv+'% LTV'):'', m.rate_from?('from '+m.rate_from):''].filter(Boolean).join(' \u00B7 ');
+            return { deal_room_id: room.id, lender_name: m.lender || 'Matched Lender', terms: terms || 'Matched scenario appetite', status: 'interested' };
+          });
+          await c.from('lender_interest').insert(liRows);
+          await c.from('deal_room_activity').insert({
+            deal_room_id: room.id,
+            actor_id: uid,
+            kind: 'match',
+            message: 'Created workspace from AI scenario match with ' + chosen.length + ' shortlisted lender' + (chosen.length>1?'s':'')
+          });
+        }catch(_){}
+      }
+      if(window.Pegasus && Pegasus.toast){
+        Pegasus.toast('\u25C8','var(--green-dim)','Deal Room launched', roomName);
+      }
+      setTimeout(function(){ location.href='/deal-room.html?id='+room.id; }, 450);
+    }catch(e){
+      if(btn){ btn.disabled=false; btn.textContent='Open Deal Room \u2192'; }
+      var msg=(e&&e.message)||'Could not launch Deal Room.';
+      if(/row-level security|policy|violates/i.test(msg)) msg='Your current plan has reached its Deal Room limit. Upgrade to Pro or Gold to launch another workspace.';
+      if(err) err.textContent=msg;
+    }
+  };
+
+  function renderResults(reqId, rows, payload){
+    LAST_REQ_ID=reqId||null; LAST_MATCHES=rows||[]; LAST_SCENARIO=payload||LAST_SCENARIO;
     if(!rows||!rows.length){
-      body.innerHTML='<div class="si-card"><div class="si-rhead">No clean matches yet</div><div class="si-rsub">We didn\'t find lenders whose stated appetite fits this file within tolerance. It stays open and re-matches as new lenders join — we\'ll notify you. You can also <a style="color:var(--blue)" href="/lenders">browse the directory</a>.</div></div>';
+      body.innerHTML='<div class="si-card"><div class="si-rhead">No clean matches yet</div><div class="si-rsub">We didn\'t find lenders whose stated appetite fits this file within tolerance. It stays open and re-matches as new lenders join — we\'ll notify you. You can also <a style="color:var(--blue)" href="/lenders">browse the directory</a>.</div>'+renderDealRoomLaunchBox([])+'</div>';
       return;
     }
     var h='<div class="si-card"><div class="si-rhead">'+rows.length+' lender'+(rows.length>1?'s':'')+' fit your scenario</div>'+
-      '<div class="si-rsub">Ranked by how cleanly your file sits in each lender\'s stated appetite. Flags show where a number is unpublished or would need an exception. Lenders quote per file.</div>'+
+      '<div class="si-rsub">Ranked by how cleanly your file sits in each lender\'s stated appetite. Select the lenders you want to track in a Deal Room below. Lenders quote per file.</div>'+
       '<div class="si-results">';
-    rows.forEach(function(r){
+    rows.forEach(function(r, idx){
       var meta=[];
       if(r.max_ltv) meta.push('to '+r.max_ltv+'% LTV');
       if(r.max_loan) meta.push('up to '+money(r.max_loan));
@@ -220,24 +330,27 @@ Pegasus.boot(async function(){
       if(r.location) meta.push(r.location);
       var flags=(r.flags||[]).filter(function(f){return f!=='unclaimed_card'&&f!=='data_complete';})
         .map(function(f){return '<span class="si-flag">'+esc(f.replace(/_/g,' '))+'</span>';}).join('');
-      h+='<div class="si-match"><div style="flex:1 1 auto"><div class="si-mname">'+esc(r.lender)+'</div>'+
+      h+='<div class="si-match">'+
+         '<input type="checkbox" class="si-match-chk" value="'+idx+'"'+(idx<5?' checked':'')+' aria-label="Include '+esc(r.lender)+'">'+
+         '<div style="flex:1 1 auto"><div class="si-mname">'+esc(r.lender)+'</div>'+
          '<div class="si-mprog">'+esc(r.program||'')+'</div>'+
          (meta.length?'<div class="si-mmeta">'+esc(meta.join('  ·  '))+'</div>':'')+
          (flags?'<div>'+flags+'</div>':'')+
          '</div><span class="si-fit '+fitClass(r.fit)+'">'+esc(r.fit)+'</span></div>';
     });
-    h+='</div><div class="si-compliance">We notify the strongest matches on your behalf (up to 10). This file stays open and re-matches every few days as lenders join or update their programs. Manage it anytime from your <a style="color:var(--blue)" href="/dashboard.html">Workspace</a>.</div></div>';
+    h+='</div>'+renderDealRoomLaunchBox(rows)+'<div class="si-compliance">We notify the strongest matches on your behalf (up to 10). This file stays open and re-matches every few days as lenders join or update their programs. Manage it anytime from your <a style="color:var(--blue)" href="/dashboard.html">Workspace</a>.</div></div>';
     body.innerHTML=h;
     window.scrollTo({top:0,behavior:'smooth'});
   }
 
   async function doSubmit(c, payload){
+    LAST_SCENARIO=payload;
     var r=await c.rpc('submit_financing_scenario',{p:payload});
     if(r.error) throw r.error;
     var reqId=r.data;
     var m=await c.rpc('get_scenario_matches',{p_request_id:reqId,p_limit:10});
     if(m.error) throw m.error;
-    renderResults(reqId, m.data||[]);
+    renderResults(reqId, m.data||[], payload);
   }
 
   async function onSubmit(){
@@ -263,6 +376,14 @@ Pegasus.boot(async function(){
   }
 
   renderForm();
+  // Prefill ?type= and ?state= when arriving from SEO loan pages (/loans/:type/in/:state).
+  try{
+    var initQs=new URLSearchParams(location.search||'');
+    var preType=(initQs.get('type')||'').trim();
+    var preState=(initQs.get('state')||'').trim().toUpperCase();
+    if(preType){ setSel('si_loan', preType==='hard_money'?'bridge':preType); }
+    if(/^[A-Z]{2}$/.test(preState)){ setVal('si_state', preState); }
+  }catch(_){}
   // Return from the emailed sign-in link: finish the scenario the visitor started.
   (async function(){
     var pend=null; try{ pend=JSON.parse(localStorage.getItem('pegasus.pendingScenario')||'null'); }catch(_){}
