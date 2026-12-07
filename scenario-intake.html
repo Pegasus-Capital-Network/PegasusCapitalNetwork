@@ -206,7 +206,7 @@ Pegasus.boot(async function(){
   function money(n){if(!n)return '';n=Number(n);if(!n)return '';return n>=1e6?('$'+(n/1e6).toFixed(n%1e6?1:0)+'M'):('$'+Math.round(n/1000)+'K');}
   function renderResults(reqId, rows){
     if(!rows||!rows.length){
-      body.innerHTML='<div class="si-card"><div class="si-rhead">No clean matches yet</div><div class="si-rsub">We didn\'t find lenders whose stated appetite fits this file within tolerance. It stays open and re-matches as new lenders join — we\'ll notify you. You can also <a style="color:var(--blue)" href="/lender-directory.html">browse the directory</a>.</div></div>';
+      body.innerHTML='<div class="si-card"><div class="si-rhead">No clean matches yet</div><div class="si-rsub">We didn\'t find lenders whose stated appetite fits this file within tolerance. It stays open and re-matches as new lenders join — we\'ll notify you. You can also <a style="color:var(--blue)" href="/lenders">browse the directory</a>.</div></div>';
       return;
     }
     var h='<div class="si-card"><div class="si-rhead">'+rows.length+' lender'+(rows.length>1?'s':'')+' fit your scenario</div>'+

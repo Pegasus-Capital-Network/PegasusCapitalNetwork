@@ -17,7 +17,10 @@
     "qa:acceptance": "node qa/acceptance-ca-partner.js",
     "qa:enrichment": "node qa/enrichment-outreach-audit.js",
     "qa:dealroom": "node qa/dealroom-audit.js",
-    "qa:all": "npm run qa:links && npm run qa:dealroom && npm run qa:runtime && npm run qa:auth && npm run qa:mobile"
+    "qa:hygiene": "node qa/hygiene-audit.js",
+    "nav:sync": "node scripts/sync-nav.mjs",
+    "nav:check": "node scripts/sync-nav.mjs --check",
+    "qa:all": "npm run qa:links && npm run qa:dealroom && npm run qa:hygiene && npm run qa:runtime && npm run qa:auth && npm run qa:mobile"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",

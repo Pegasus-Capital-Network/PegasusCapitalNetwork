@@ -73,7 +73,7 @@ test('sitemap route and navigation are wired',async()=>{
   const files=await Promise.all(['netlify.toml','sitemap.xml','js/pegasus-core.js','netlify/functions/entity-sitemap.js'].map(p=>readFile(new URL('../'+p,import.meta.url),'utf8')));
   assert.match(files[0],/from = "\/lenders"\s+to = "\/\.netlify\/functions\/lenders-directory"\s+status = 200/);
   assert.match(files[1],/<loc>https:\/\/pegasuscapitalnetwork.com\/lenders<\/loc>/);
-  assert.match(files[2],/Lenders Directory','\/lenders/);
+  assert.match(files[2],/Lenders? Directory','\/lenders/);
   assert.match(files[3],/urlNode\(ORIGIN \+ "\/lenders"/);
 });
 test.after(()=>{globalThis.fetch=fetchOriginal;delete globalThis.Netlify;});
