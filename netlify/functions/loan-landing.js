@@ -45,6 +45,103 @@ async function fetchLenders(type,state){
   try{return await res.json()||[];}catch(_){return [];}
 }
 
+async function fetchMarketBenchmarks(){
+  try{
+    const {url,key}=cfg();
+    const res=await fetch(url+"/rest/v1/market_ticker?select=symbol,label,value,as_of,source&symbol=in.(PEG_RATE,UST10Y,SOFR,PRIME,MTG30,MTG15)",{
+      headers:{apikey:key,Authorization:"Bearer "+key,Accept:"application/json"}
+    });
+    if(!res.ok) return [];
+    return await res.json()||[];
+  }catch(_){ return []; }
+}
+
+function fmtPct(v){
+  const n=Number(v);
+  if(!Number.isFinite(n)) return "";
+  return n.toFixed(2).replace(/\.?0+$/,"")+"%";
+}
+
+function median(arr){
+  if(!arr.length) return null;
+  const s=arr.slice().sort((a,b)=>a-b);
+  const mid=Math.floor(s.length/2);
+  return s.length%2 ? s[mid] : (s[mid-1]+s[mid])/2;
+}
+
+export function computeBenchmarks(lenders, tickerRows){
+  const rates=[], ltvs=[], maxLoans=[], minLoans=[];
+  for(const r of (lenders||[])){
+    const l=Number(r.max_ltv); if(Number.isFinite(l)&&l>0&&l<=100) ltvs.push(l);
+    const mx=Number(r.max_loan); if(Number.isFinite(mx)&&mx>0) maxLoans.push(mx);
+    const mn=Number(r.min_loan); if(Number.isFinite(mn)&&mn>0) minLoans.push(mn);
+    const x=parseFloat(String(r.rate_from||"").replace(/[^0-9.]/g,""));
+    if(Number.isFinite(x)&&x>0&&x<30) rates.push(x);
+  }
+  const bySym={};
+  let asOf="";
+  for(const t of (tickerRows||[])){
+    if(!t||!t.symbol) continue;
+    bySym[t.symbol]=t;
+    if(t.as_of && (!asOf || String(t.as_of)>asOf)) asOf=String(t.as_of).slice(0,10);
+  }
+  const medRate=median(rates);
+  const minRate=rates.length?Math.min(...rates):null;
+  const maxRate=rates.length?Math.max(...rates):null;
+  const medLtv=median(ltvs);
+  const maxLtv=ltvs.length?Math.max(...ltvs):null;
+  const ust10=bySym.UST10Y?Number(bySym.UST10Y.value):null;
+  const spreadBps=(medRate!==null && Number.isFinite(ust10)) ? Math.round((medRate-ust10)*100) : null;
+  return {
+    lenderCount:(lenders||[]).length,
+    rateCount:rates.length,
+    minRate, medRate, maxRate,
+    medLtv, maxLtv,
+    minLoan:minLoans.length?Math.min(...minLoans):null,
+    maxLoan:maxLoans.length?Math.max(...maxLoans):null,
+    spreadBps,
+    macro:{
+      pegRate:bySym.PEG_RATE?Number(bySym.PEG_RATE.value):null,
+      ust10,
+      sofr:bySym.SOFR?Number(bySym.SOFR.value):null,
+      prime:bySym.PRIME?Number(bySym.PRIME.value):null,
+      mtg30:bySym.MTG30?Number(bySym.MTG30.value):null,
+      mtg15:bySym.MTG15?Number(bySym.MTG15.value):null,
+    },
+    asOf,
+  };
+}
+
+export function benchmarksBlock(loan, stateName, lenders, tickerRows){
+  const b=computeBenchmarks(lenders, tickerRows);
+  const items=[];
+  if(b.medRate!==null){
+    const rng=(b.rateCount>=2 && b.maxRate>b.minRate) ? (fmtPct(b.minRate)+"–"+fmtPct(b.maxRate)) : fmtPct(b.minRate);
+    items.push(["Published starting rates", rng, b.spreadBps!==null ? ("Median "+fmtPct(b.medRate)+" ("+(b.spreadBps>=0?"+":"")+b.spreadBps+" bps vs 10Y UST)") : ("Median "+fmtPct(b.medRate))]);
+  }
+  if(b.medLtv!==null){
+    items.push(["Typical max leverage", Math.round(b.medLtv)+"% LTV", b.maxLtv>b.medLtv ? ("Up to "+b.maxLtv+"% LTV published") : "Median across listed programs"]);
+  }
+  if(b.macro.pegRate!==null) items.push(["Pegasus avg private rate", fmtPct(b.macro.pegRate), "Across published Pegasus programs"]);
+  if(b.macro.ust10!==null)   items.push(["10Y U.S. Treasury", fmtPct(b.macro.ust10), "Long-term debt index"]);
+  if(b.macro.sofr!==null)    items.push(["SOFR (overnight)", fmtPct(b.macro.sofr), "Floating bridge / commercial index"]);
+  if(b.macro.prime!==null)   items.push(["U.S. Prime Rate", fmtPct(b.macro.prime), "Bank & SBA reference"]);
+  if(b.macro.mtg30!==null)   items.push(["30Y Fixed Mortgage", fmtPct(b.macro.mtg30), "Freddie Mac PMMS weekly"]);
+  if(!items.length) return "";
+  const scope=loan ? (loan.label+(stateName?(" · "+stateName):"")) : "U.S. Private & Commercial Capital";
+  return '<section class="ll-bench" aria-label="Live market rate benchmarks">'+
+    '<div class="ll-bench-h"><div><div class="ll-bench-k">Live Market Benchmarks</div><div class="ll-bench-t">'+esc(scope)+'</div></div>'+
+    (b.asOf?'<span class="ll-bench-dt">Updated '+esc(b.asOf)+'</span>':'')+
+    '</div>'+
+    '<div class="ll-bench-grid">'+
+      items.slice(0,6).map(function(it){
+        return '<div class="ll-bench-cell"><b>'+esc(it[1])+'</b><span>'+esc(it[0])+'</span><small>'+esc(it[2])+'</small></div>';
+      }).join("")+
+    '</div>'+
+    '<div class="ll-bench-foot">Reference rates from U.S. Treasury, Federal Reserve Bank of New York, Freddie Mac PMMS, and published lender programs on Pegasus. Informational benchmarks only — lenders quote per file.</div>'+
+  '</section>';
+}
+
 function head(title,desc,canonical,jsonld){
   return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">'+
   '<title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'">'+
@@ -90,12 +187,24 @@ function head(title,desc,canonical,jsonld){
   '.ll-fact{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:11px 15px;min-width:120px}'+
   '.ll-fact b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--text);line-height:1.2}'+
   '.ll-fact span{font-size:11.5px;color:var(--text3)}'+
+  '.ll-bench{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:0 0 26px}'+
+  '.ll-bench-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}'+
+  '.ll-bench-k{font-size:10px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}'+
+  '.ll-bench-t{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--text);margin-top:2px}'+
+  '.ll-bench-dt{font-size:10.5px;font-family:var(--mono);color:var(--text4)}'+
+  '.ll-bench-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}'+
+  '@media(max-width:640px){.ll-bench-grid{grid-template-columns:1fr 1fr}}'+
+  '.ll-bench-cell{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:11px 13px}'+
+  '.ll-bench-cell b{display:block;font-family:var(--mono);font-size:17px;font-weight:600;color:var(--text)}'+
+  '.ll-bench-cell span{display:block;font-size:11.5px;color:var(--text2);margin-top:2px}'+
+  '.ll-bench-cell small{display:block;font-size:10px;color:var(--text4);margin-top:3px;line-height:1.35}'+
+  '.ll-bench-foot{font-size:10.5px;color:var(--text4);margin-top:12px;line-height:1.5}'+
   '.ll-foot{border-top:1px solid var(--border);margin-top:40px;padding:22px 0 50px;font-size:11.5px;color:var(--text4);line-height:1.6}'+
   '.ll-foot a{color:var(--text3)}'+
   '</style><script src="/js/site-nav.js?v=20261203c" defer></script></head><body>';
 }
 function topbar(){return '<div id="pegSiteNav"></div><div class="ll-wrap"><div class="ll-top"><a class="ll-logo" href="/">Pegasus Capital Network</a><a class="ll-cta" href="/scenario-intake.html">Submit a scenario</a></div></div>';}
-function footer(){return '<div class="ll-wrap"><div class="ll-foot">Pegasus Capital Network is a membership marketplace that connects borrowers, brokers and private lenders. It is not a lender and charges no referral or success fees; lenders quote each file directly and an appetite match is a signal, not an approval or an offer of credit. Lender information is compiled from public sources. &nbsp;·&nbsp; <a href="/scenario-intake.html">Submit a scenario</a> &nbsp;·&nbsp; <a href="/lender-directory.html">Lender directory</a> &nbsp;·&nbsp; <a href="/disclosures.html">Disclosures</a><br>&copy; Pegasus Capital Network · Los Angeles, CA</div></div></body></html>';}
+function footer(){return '<div class="ll-wrap"><div class="ll-foot">Pegasus Capital Network is a membership marketplace that connects borrowers, brokers and private lenders. It is not a lender and charges no referral or success fees; lenders quote each file directly and an appetite match is a signal, not an approval or an offer of credit. Lender information is compiled from public sources. &nbsp;·&nbsp; <a href="/scenario-intake.html">Submit a scenario</a> &nbsp;·&nbsp; <a href="/lenders">Lender directory</a> &nbsp;·&nbsp; <a href="/disclosures.html">Disclosures</a><br>&copy; Pegasus Capital Network · Los Angeles, CA</div></div></body></html>';}
 
 function lenderRows(lenders){
   if(!lenders.length) return '<div class="ll-sub">No lenders have published appetite here yet. Submit your scenario and we match it as lenders join and claim their programs.</div>';
@@ -142,7 +251,7 @@ function faqFor(loan,stateName){
 function faqSchema(pairs){return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":pairs.map(function(p){return {"@type":"Question","name":p[0],"acceptedAnswer":{"@type":"Answer","text":p[1]}};})};}
 function crumbSchema(items){return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items.map(function(it,i){return {"@type":"ListItem","position":i+1,"name":it[0],"item":ORIGIN+it[1]};})};}
 
-function renderType(loan,state,lenders){
+function renderType(loan,state,lenders,tickerRows){
   const sName=state?stName(state):"";
   const title=loan.label+(sName?(" in "+sName):"")+" — Compare Lenders | Pegasus";
   const h1=loan.label+(sName?(" in "+sName):"");
@@ -154,12 +263,14 @@ function renderType(loan,state,lenders){
   if(state)crumbs.push([sName,"/loans/"+loan.slug+"/in/"+state.toLowerCase()]);
   const faqs=faqFor(loan,sName);
   const jsonld=[crumbSchema(crumbs),faqSchema(faqs)];
+  const intakeHref="/scenario-intake.html?type="+encodeURIComponent(loan.type)+(state?("&state="+encodeURIComponent(state)):"");
   let h=head(title,desc,canonical,jsonld)+topbar()+'<div class="ll-wrap">';
   h+='<div class="ll-crumb">'+crumbs.map(function(c,i){return i<crumbs.length-1?'<a href="'+c[1]+'">'+esc(c[0])+'</a> › ':esc(c[0]);}).join("")+'</div>';
   h+='<h1 class="ll-h1">'+esc(h1)+'</h1>';
   h+='<p class="ll-lead">'+(n?(""+n+" lender"+(n>1?"s":"")+" on Pegasus offer "):"Pegasus matches ")+esc(loan.kw)+(sName?(" "+(n?"that fund in ":"in ")+esc(sName)):"")+". "+esc(loan.what.charAt(0).toUpperCase()+loan.what.slice(1))+" Tell us your deal once and we show you which ones actually fit, sized to your numbers, not a generic list.</p>";
-  h+='<div class="ll-ctarow"><a class="ll-cta" href="/scenario-intake.html">Match my deal in 60 seconds →</a><span class="ll-ctanote">Free · no referral fees · you review before anyone is contacted</span></div>';
+  h+='<div class="ll-ctarow"><a class="ll-cta" href="'+intakeHref+'">Match my deal in 60 seconds →</a><span class="ll-ctanote">Free · no referral fees · you review before anyone is contacted</span></div>';
   h+=factsRow(lenders);
+  h+=benchmarksBlock(loan, sName, lenders, tickerRows);
   h+='<div class="ll-sect">Lenders'+(sName?(" lending in "+esc(sName)):"")+'</div><div class="ll-sub">Ranked by how much of their program they have published. Submit your scenario to see who fits your exact numbers.</div>';
   h+=lenderRows(lenders);
   h+='<div class="ll-sect">How matching works</div><div class="ll-steps">'+
@@ -182,7 +293,7 @@ function renderType(loan,state,lenders){
   return h;
 }
 
-function renderIndex(){
+function renderIndex(tickerRows){
   const title="Investment Property & Private Lending — Find a Loan | Pegasus";
   const desc="Fix and flip, DSCR rental, bridge, construction, commercial and multifamily lenders. Submit your deal once and see which private lenders fit — free, no referral fees.";
   const canonical=ORIGIN+"/loans";
@@ -191,6 +302,7 @@ function renderIndex(){
   h+='<h1 class="ll-h1">Find the right lender for your deal</h1>';
   h+='<p class="ll-lead">Pegasus matches your scenario against private and institutional lenders across the U.S. Pick a loan type, or just submit your deal once and we show you who fits — sized to your numbers. Free, and no referral fees.</p>';
   h+='<div class="ll-ctarow"><a class="ll-cta" href="/scenario-intake.html">Match my deal in 60 seconds →</a></div>';
+  h+=benchmarksBlock(null, "", [], tickerRows);
   h+='<div class="ll-sect">Loan types</div><div class="ll-list">'+LOANS.map(function(l){return '<div class="ll-row"><div style="flex:1 1 auto"><div class="ll-name"><a href="/loans/'+l.slug+'">'+esc(l.label)+'</a></div><div class="ll-prog">'+esc(l.what)+'</div></div></div>';}).join("")+'</div>';
   h+='</div>'+footer();
   return h;
@@ -220,16 +332,17 @@ export default async (request)=>{
     const typeSlug=cleanSlug((pm&&pm[1])||u.searchParams.get("type")||"");
     const state=cleanState((pm&&pm[2])||u.searchParams.get("state")||"");
     if(!typeSlug){
-      return new Response(renderIndex(),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=3600, stale-while-revalidate=86400","X-Robots-Tag":"index,follow,max-image-preview:large"}});
+      const tickerRows=await fetchMarketBenchmarks();
+      return new Response(renderIndex(tickerRows),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=3600, stale-while-revalidate=86400","X-Robots-Tag":"index,follow,max-image-preview:large"}});
     }
     const loan=BYSLUG[typeSlug];
     if(!loan){
-      return new Response(renderIndex(),{status:404,headers:{"Content-Type":"text/html; charset=utf-8","X-Robots-Tag":"noindex,follow"}});
+      return new Response(renderIndex([]),{status:404,headers:{"Content-Type":"text/html; charset=utf-8","X-Robots-Tag":"noindex,follow"}});
     }
-    const lenders=await fetchLenders(loan.type,state||null);
-    return new Response(renderType(loan,state||null,lenders),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=900, stale-while-revalidate=86400","X-Robots-Tag":"index,follow,max-image-preview:large"}});
+    const [lenders,tickerRows]=await Promise.all([fetchLenders(loan.type,state||null), fetchMarketBenchmarks()]);
+    return new Response(renderType(loan,state||null,lenders,tickerRows),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=900, stale-while-revalidate=86400","X-Robots-Tag":"index,follow,max-image-preview:large"}});
   }catch(err){
     console.error("[loan-landing]",err);
-    return new Response(renderIndex(),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=60","X-Robots-Tag":"index,follow"}});
+    return new Response(renderIndex([]),{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, s-maxage=60","X-Robots-Tag":"index,follow"}});
   }
 };

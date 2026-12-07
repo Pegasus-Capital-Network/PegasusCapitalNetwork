@@ -228,6 +228,18 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
  .sc-panel{padding:22px 18px 18px}
  .sc-v{font-size:28px}
 }
+/* role-based quick-start bar (Dec 2026) */
+.rolebar{position:relative;z-index:2;margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 16px;box-shadow:var(--shadow-sm)}
+.rolebar-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rolebar-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.rb-pill{border:1px solid var(--line);background:var(--bg2);color:var(--ink2);font-family:var(--sans);font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;transition:all .15s}
+.rb-pill:hover{border-color:var(--navy-l);color:var(--navy)}
+.rb-pill[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rolebar-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.rb-link{font-size:12.5px;font-weight:600;color:var(--navy);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;transition:all .15s}
+.rb-link:hover{border-color:var(--navy);background:#eef4fa}
+.rb-link.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rb-link.pri:hover{background:var(--navy-d);color:#fff}
 </style><script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script>
 <script type="application/ld+json">
 {
@@ -261,6 +273,17 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
     <a class="hero-cta secondary" href="/businesses">Explore businesses</a>
   </div>
 </div></section>
+
+<div class="wrap"><section class="rolebar" id="roleQuickStart" aria-label="Start by your role">
+  <div class="rolebar-top">
+    <span class="rolebar-lbl">I am here to:</span>
+    <button type="button" class="rb-pill" data-role="borrower" aria-pressed="true">Find Financing</button>
+    <button type="button" class="rb-pill" data-role="lender" aria-pressed="false">Lend or Invest</button>
+    <button type="button" class="rb-pill" data-role="ai" aria-pressed="false">AI &amp; Software</button>
+    <button type="button" class="rb-pill" data-role="infra" aria-pressed="false">Real Estate &amp; Infrastructure</button>
+  </div>
+  <div class="rolebar-links" id="roleQuickLinks"></div>
+</section></div>
 
 <div class="wrap"><section class="showcase" id="industries" aria-label="Industries on Pegasus">
   <div class="sc-list" role="tablist" aria-label="Industries">
@@ -432,6 +455,60 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
   if(stage){ stage.addEventListener('mouseenter',function(){ if(auto){ clearTimeout(timer); if(bar) bar.classList.remove('run'); } }); stage.addEventListener('mouseleave',function(){ if(auto) restart(); }); stage.addEventListener('focusin',stop); }
   document.addEventListener('visibilitychange',function(){ if(document.hidden) clearTimeout(timer); else if(auto) restart(); });
   restart();
+  /* role-based quick-start bar synced with showcase tabs */
+  (function initRoleQuickStart(){
+    var host=document.getElementById('roleQuickLinks');
+    var btns=[].slice.call(document.querySelectorAll('#roleQuickStart .rb-pill'));
+    if(!host||!btns.length) return;
+    var ROLES={
+      borrower:{ tab:'sct-capital', links:[
+        ['Match my deal with AI \u2192','/scenario-intake.html',true],
+        ['Compare rates by loan type','/loans',false],
+        ['Lender Directory','/lenders',false],
+        ['Open Deal Rooms','/deal-rooms.html',false]
+      ]},
+      lender:{ tab:'sct-capital', links:[
+        ['Browse Live Deals \u2192','/deals',true],
+        ['Borrower Financing Requests','/deal-requests',false],
+        ['HMDA 2025 Rankings','/rankings',false],
+        ['Invest in Loans','/pegasus-direct-lending.html',false]
+      ]},
+      ai:{ tab:'sct-ai', links:[
+        ['Explore AI Directory \u2192','/ai-directory.html',true],
+        ['AI Companies Raising','/seeking-capital',false],
+        ['List Your Product','/list-your-product',false],
+        ['AI Needs Board','/ai-needs.html',false]
+      ]},
+      infra:{ tab:'sct-energy', links:[
+        ['AI Infrastructure & Energy \u2192','/infrastructure',true],
+        ['Business Directory (2,900+)','/businesses',false],
+        ['Real Estate Agents','/realtors.html',false],
+        ['Claim Your Company Page','/claim',false]
+      ]}
+    };
+    function applyRole(key, userAction){
+      var cfg=ROLES[key]||ROLES.borrower;
+      btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.role===key?'true':'false'); });
+      host.innerHTML='';
+      cfg.links.forEach(function(it){
+        var a=document.createElement('a');
+        a.className='rb-link'+(it[2]?' pri':'');
+        a.href=it[1];
+        a.textContent=it[0];
+        host.appendChild(a);
+      });
+      if(userAction){
+        try{ localStorage.setItem('pegasus.homeRole', key); }catch(_){}
+        var tEl=document.getElementById(cfg.tab);
+        var idx=tabs.indexOf(tEl);
+        if(idx>=0){ stop(); show(idx); }
+      }
+    }
+    var saved='borrower';
+    try{ var s=localStorage.getItem('pegasus.homeRole'); if(s && ROLES[s]) saved=s; }catch(_){}
+    applyRole(saved, false);
+    btns.forEach(function(b){ b.addEventListener('click', function(){ applyRole(b.dataset.role, true); }); });
+  })();
   /* live lender stats from the market ticker */
   var C=window.PEG_CONFIG||{};var U=C.SUPABASE_URL||'https://auth.pegasuscapitalnetwork.com',K=C.SUPABASE_ANON||'sb_publishable_hrR8wI6hM921mnxk7bBE_A_YKxWsoBI';
   fetch(U+'/rest/v1/market_ticker?select=symbol,value&symbol=in.(PEG_RATE,PEG_LENDERS,PEG_PROGRAMS)',{headers:{apikey:K}}).then(function(r){return r.json();}).then(function(rows){
