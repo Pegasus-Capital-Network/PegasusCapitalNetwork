@@ -202,3 +202,119 @@ test('Growth 1: Claim, Realtor Claim, Signup, Signin, and Auth Callback conversi
   assert.ok(cb.includes("_qs.get('claim')"));
   assert.ok(cb.includes('safeNextPath'));
 });
+
+test('Growth 2: Loan calculator math engine (DSCR, Fix & Flip, Bridge, Construction)', () => {
+  const code = fs.readFileSync(path.join(ROOT, 'js', 'loan-calculators.js'), 'utf8');
+  const sandbox = { window: {}, URLSearchParams };
+  vm.runInNewContext(code, sandbox);
+  const C = sandbox.window.PegCalc;
+  assert.ok(C && typeof C.calcDSCR === 'function' && typeof C.buildScenarioUrl === 'function');
+
+  // DSCR Rental
+  const dscr = C.calcDSCR({
+    propertyValue: 500000,
+    ltvPct: 75,
+    ratePct: 7.25,
+    amort: '30yr_fixed',
+    monthlyRent: 4500,
+    annualTaxes: 5400,
+    annualInsurance: 1800,
+    monthlyHoa: 0,
+  });
+  assert.equal(dscr.loanAmount, 375000);
+  assert.equal(dscr.ltvPct, 75);
+  assert.ok(dscr.dscr > 1.35 && dscr.dscr < 1.55, `unexpected DSCR ${dscr.dscr}`);
+  assert.equal(dscr.tier, 'strong');
+  assert.ok(dscr.maxLoan125 > 375000);
+
+  const dscrUrl = C.buildScenarioUrl('dscr', dscr, { state: 'FL', asset: 'SFR' });
+  assert.ok(dscrUrl.startsWith('/scenario-intake.html?'));
+  assert.ok(dscrUrl.includes('type=dscr_rental'));
+  assert.ok(dscrUrl.includes('amount=375000'));
+  assert.ok(dscrUrl.includes('state=FL'));
+
+  // Fix & Flip
+  const flip = C.calcFixFlip({
+    purchasePrice: 350000,
+    rehabBudget: 95000,
+    arv: 585000,
+    purchaseLtcPct: 85,
+    rehabFundPct: 100,
+    ratePct: 10.5,
+    pointsPct: 2,
+    holdMonths: 6,
+    sellCostPct: 7,
+  });
+  assert.equal(flip.purchaseAdvance, 297500);
+  assert.equal(flip.rehabHoldback, 95000);
+  assert.equal(flip.totalLoan, 392500);
+  assert.ok(flip.ltarvPct > 65 && flip.ltarvPct < 70);
+  assert.equal(flip.tier, 'strong');
+  assert.ok(flip.netProfit > 50000);
+
+  // Bridge
+  const br = C.calcBridge({
+    asIsValue: 2000000,
+    stabilizedValue: 2650000,
+    ltvPct: 75,
+    ratePct: 10,
+    pointsPct: 1.5,
+    termMonths: 12,
+    reserveMonths: 3,
+  });
+  assert.equal(br.loanAmount, 1500000);
+  assert.equal(br.monthlyIO, 12500);
+  assert.equal(br.interestReserve, 37500);
+  assert.equal(br.originationFee, 22500);
+  assert.equal(br.netProceeds, 1440000);
+
+  // Ground-Up Construction
+  const con = C.calcConstruction({
+    landValue: 450000,
+    buildBudget: 1350000,
+    completedValue: 2450000,
+    ltcPct: 80,
+    ratePct: 10.25,
+    pointsPct: 1.75,
+    buildMonths: 14,
+    avgDrawPct: 55,
+  });
+  assert.equal(con.totalCost, 1800000);
+  assert.equal(con.loanAmount, 1440000);
+  assert.equal(con.borrowerEquity, 360000);
+  assert.ok(con.completedLtvPct < 60);
+  assert.equal(con.tier, 'strong');
+});
+
+test('Growth 2: Calculators SEO page, Scenario Intake prefill, and Request Terms CTAs', () => {
+  const calcHtml = assertInlineScriptsParse('calculators.html');
+  assert.ok(calcHtml.includes('/js/loan-calculators.js?v='));
+  assert.ok(calcHtml.includes('data-calc="dscr"'));
+  assert.ok(calcHtml.includes('data-calc="fix-and-flip"'));
+  assert.ok(calcHtml.includes('data-calc="bridge"'));
+  assert.ok(calcHtml.includes('data-calc="construction"'));
+  assert.ok(calcHtml.includes('"@type": "WebApplication"'));
+
+  const siHtml = assertInlineScriptsParse('scenario-intake.html');
+  assert.ok(siHtml.includes("initQs.get('lender_name')"));
+  assert.ok(siHtml.includes("initQs.get('amount')"));
+  assert.ok(siHtml.includes("initQs.get('source')"));
+  assert.ok(siHtml.includes('si-prefill-banner'));
+  assert.ok(siHtml.includes('showInlineAuthGate'));
+  assert.ok(!siHtml.includes("prompt('Enter your email"));
+
+  const ldSrc = fs.readFileSync(path.join(ROOT, 'netlify', 'functions', 'lenders-directory.js'), 'utf8');
+  assert.ok(ldSrc.includes('Request terms (+4 similar)'));
+  assert.ok(ldSrc.includes('/calculators'));
+
+  const seoSrc = fs.readFileSync(path.join(ROOT, 'netlify', 'functions', 'presence-seo-page.js'), 'utf8');
+  assert.ok(seoSrc.includes('borrowerTermsCta'));
+  assert.ok(seoSrc.includes('Request terms (+4 similar)'));
+
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  for (const r of ['/calculators', '/calculators/dscr', '/calculators/fix-and-flip', '/calculators/bridge', '/calculators/construction']) {
+    assert.ok(toml.includes(`from = "${r}"`), `netlify.toml missing ${r}`);
+  }
+  const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  assert.ok(sm.includes('https://pegasuscapitalnetwork.com/calculators/dscr'));
+});

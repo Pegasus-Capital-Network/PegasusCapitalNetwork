@@ -135,6 +135,32 @@
   status = 200
   force = true
 
+# Public no-login SEO loan calculators (DSCR, Fix & Flip, Bridge, Construction).
+[[redirects]]
+  from = "/calculators"
+  to = "/calculators.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculators/dscr"
+  to = "/calculators.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculators/fix-and-flip"
+  to = "/calculators.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculators/bridge"
+  to = "/calculators.html"
+  status = 200
+
+[[redirects]]
+  from = "/calculators/construction"
+  to = "/calculators.html"
+  status = 200
+
 # People surface retired — the network is lenders, borrowers and financial
 # institutions, not a public "people" roster. All /people URLs 301 to the
 # business/institution directory so old links and bookmarks never 404.
