@@ -29,17 +29,31 @@ function response(body, status = 200) {
 function error(status, message) {
   return response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(message)+' | Pegasus</title><meta name="robots" content="noindex,follow"></head><body><main><h1>'+esc(message)+'</h1><a href="/lenders">Lenders directory</a></main></body></html>', status);
 }
-function card(r) {
+function mapLenderLoanType(lenderType) {
+  if (lenderType === 'mortgage-companies' || lenderType === 'financial-institutions') return 'dscr_rental';
+  if (lenderType === 'commercial-finance') return 'commercial';
+  return 'bridge';
+}
+function extractState(loc, fallbackState) {
+  if (fallbackState && STATES.includes(fallbackState)) return fallbackState;
+  const m = String(loc || '').match(/,\s*([A-Z]{2})\b/);
+  return m && STATES.includes(m[1]) ? m[1] : '';
+}
+function card(r, filters) {
   const logo = /^https:\/\//i.test(r.logo_url || '') ? r.logo_url : '';
   const tags = Array.isArray(r.specialties) ? r.specialties.filter(t => typeof t === 'string').slice(0, 6) : [];
   const url = '/business/' + encodeURIComponent(r.slug);
   const rank = Number(r.hmda_rank);
+  const st = extractState(r.location, filters && filters.state);
+  const reqQs = new URLSearchParams({ lender: r.slug, lender_name: String(r.name || '').slice(0, 100), type: mapLenderLoanType(r.lender_type) });
+  if (st) reqQs.set('state', st);
+  const reqUrl = '/scenario-intake.html?' + reqQs.toString();
   return '<article class="lender-card"><div class="lender-top">'+(logo?'<img class="lender-logo" src="'+esc(logo)+'" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer">':'<span class="lender-initial" aria-hidden="true">'+esc(r.name.slice(0,1))+'</span>')+'<div><p class="lender-type">'+esc(r.primary_type || r.cat_label || r.category)+'</p><h2><a href="'+url+'">'+esc(r.name)+'</a></h2></div></div>'+
     (r.location ? '<p class="lender-location">'+esc(r.location)+'</p>' : '')+
     '<p class="lender-description">'+esc(r.short_description || r.tagline || '')+'</p>'+
     (tags.length ? '<ul class="lender-tags" aria-label="Specialties">'+tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>' : '')+
     (rank > 0 ? '<p class="lender-rank"><a href="/rankings/top-mortgage-lenders-2025">#'+esc(rank)+' · 2025 HMDA ranking</a></p>' : '')+
-    '<a class="lender-open" href="'+url+'">View business profile <span aria-hidden="true">→</span></a></article>';
+    '<div class="lender-actions"><a class="lender-req" href="'+esc(reqUrl)+'">Request terms (+4 similar) →</a><a class="lender-open" href="'+url+'">View business profile <span aria-hidden="true">→</span></a></div></article>';
 }
 function render(rows, total, filters, page) {
   const canonical = ORIGIN + path(filters, page);
@@ -56,10 +70,10 @@ function render(rows, total, filters, page) {
     (next ? '<link rel="next" href="'+esc(ORIGIN+path(filters,page+1))+'">' : '')+
     '<script type="application/ld+json">'+JSON.stringify(ld).replace(/</g,'\\u003c')+'</script><script src="/js/site-nav.js?v=20261203c" defer></script><script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script></head><body>'+
     '<a class="lenders-skip" href="#maincontent">Skip to lenders</a><div id="pegSiteNav"></div>'+
-    '<main id="maincontent" class="lenders-wrap"><header class="lenders-header"><p class="lenders-eyebrow">The Pegasus capital network</p><h1>Find your next lending partner.</h1><p>Explore lenders by business type and location. Every listing connects to its company’s Business Profile.</p><a href="/businesses/services">Looking for servicing, legal, insurance or technology providers? Browse business services →</a></header>'+
+    '<main id="maincontent" class="lenders-wrap"><header class="lenders-header"><p class="lenders-eyebrow">The Pegasus capital network</p><h1>Find your next lending partner.</h1><p>Explore lenders by business type and location. Every listing connects to its company’s Business Profile.</p><div class="lenders-head-links"><a class="lenders-head-cta" href="/scenario-intake.html">Match my deal in 60s →</a><a href="/calculators">DSCR, Fix &amp; Flip &amp; Bridge calculators →</a><a href="/businesses/services">Browse business services →</a></div></header>'+
     '<form class="lenders-filters" action="/lenders" method="get" role="search"><label>Company name<input type="search" name="q" value="'+esc(filters.q)+'" maxlength="80" placeholder="Search lenders"></label><label>Lender type<select name="category"><option value="">All lender types</option>'+Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'"'+(filters.category===k?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label>Headquarters state<select name="state"><option value="">All states</option>'+STATES.map(s=>'<option'+(filters.state===s?' selected':'')+'>'+s+'</option>').join('')+'</select></label><button type="submit">Search lenders</button></form>'+
     '<div class="lenders-results"><h2>'+(total === null ? 'Lenders' : total.toLocaleString('en-US')+' '+(total===1?'lender':'lenders'))+'</h2><p>Page '+page+(pages ? ' of '+pages : '')+'</p>'+(Object.values(filters).some(Boolean)?'<a href="/lenders">Clear filters</a>':'')+'</div>'+
-    (rows.length ? '<section class="lenders-grid" aria-label="Lender profiles">'+rows.map(card).join('')+'</section>' : '<section class="lenders-empty"><h2>No lenders match these filters</h2><p>Try another name, lender type or headquarters state.</p><a href="/lenders">Browse all lenders</a></section>')+
+    (rows.length ? '<section class="lenders-grid" aria-label="Lender profiles">'+rows.map(r => card(r, filters)).join('')+'</section>' : '<section class="lenders-empty"><h2>No lenders match these filters</h2><p>Try another name, lender type or headquarters state.</p><a href="/lenders">Browse all lenders</a></section>')+
     '<nav class="lenders-pager" aria-label="Pagination">'+(page>1?'<a rel="prev" href="'+esc(path(filters,page-1))+'">← Previous</a>':'')+(next?'<a rel="next" href="'+esc(path(filters,page+1))+'">Next →</a>':'')+'</nav>'+
     '<aside class="lenders-note"><h2>Represent a listed company?</h2><p>Open your Business Profile to use the existing claim process, update company details and connect your team.</p></aside></main><footer class="lenders-footer"><a href="/businesses">All businesses</a><a href="/lenders">Lenders directory</a><a href="/rankings">Lender rankings</a><a href="/disclosures.html">Disclosures</a><p>Pegasus is a professional network. Financing is provided by independent lenders.</p></footer></body></html>';
 }

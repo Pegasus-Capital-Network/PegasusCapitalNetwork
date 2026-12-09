@@ -205,6 +205,30 @@ function snapshot(p,kind,canonical){
     (website?'<p style="margin:18px 0 0"><a href="'+esc(website)+'">Official website</a></p>':'')+
     '<link rel="canonical" href="'+esc(canonical)+'"></article>';
 }
+// Borrower conversion bar on capital/lender business pages: routes straight to
+// scenario intake with this company pre-selected alongside up to 4 similar lenders.
+function borrowerTermsCta(p,kind){
+  if(kind!=="business") return "";
+  const d=p._dir||{};
+  const sec=cleanSlug(d.section_slug),cat=txt(d.cat_slug||p.category);
+  const isLender=sec==="capital"||Number(d.hmda_rank)>=1||p.presence_type==="capital_program"||/lender|mortgage|capital|finance|bank|credit/i.test(cat);
+  if(!isLender) return "";
+  const slug=cleanSlug(p.slug),name=txt(p.name),st=cleanState(d.state_code);
+  if(!slug||!name) return "";
+  const qs=new URLSearchParams({lender:slug,lender_name:name.slice(0,100)});
+  if(st) qs.set("state",st);
+  if(/mortgage|financial-institution/i.test(cat)) qs.set("type","dscr_rental");
+  else if(/commercial/i.test(cat)) qs.set("type","commercial");
+  else qs.set("type","bridge");
+  const href="/scenario-intake.html?"+qs.toString();
+  return '<aside id="peg-seo-terms" style="max-width:1000px;margin:0 auto 22px;padding:18px 26px;border:1px solid #cfe0f5;border-radius:16px;background:linear-gradient(135deg,#f1f7fe,#ffffff);color:#172033;font-family:Arial,sans-serif;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">'+
+    '<div style="min-width:240px;flex:1"><div style="font-size:16px;font-weight:700;margin-bottom:4px">Looking for financing from '+esc(name)+'?</div>'+
+    '<div style="font-size:13px;color:#4a5870;line-height:1.5">Submit your deal once to request terms from '+esc(name)+' plus up to 4 similar active lenders. Free, zero referral fees.</div></div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">'+
+      '<a href="'+esc(href)+'" style="background:#235fa6;color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;padding:10px 16px;border-radius:10px">Request terms (+4 similar) →</a>'+
+      '<a href="/calculators" style="border:1px solid #c5d4e8;color:#1d5a9e;text-decoration:none;font-weight:600;font-size:13px;padding:9px 14px;border-radius:10px">Loan calculators</a>'+
+    '</div></aside>';
+}
 // Server-rendered conversion CTA for business/event pages — converts anonymous
 // discovery traffic into signups. Honest + working today (routes to real
 // signup/sign-in; no not-yet-built claim flow is promised). Hidden for
@@ -323,7 +347,7 @@ function render(html,p,kind){
     }
   }
   html=html.replace("</head>",og+"\n"+jsonLd+"\n</head>");
-  html=html.replace("<body>","<body>\n"+snapshot(p,kind,canonical)+"\n"+(p.is_claimable===true?claimCta(kind,slug,(p._dir||{}).hmda_rank,p._spots)+"\n":"")+joinCta(kind));
+  html=html.replace("<body>","<body>\n"+snapshot(p,kind,canonical)+"\n"+borrowerTermsCta(p,kind)+(borrowerTermsCta(p,kind)?"\n":"")+(p.is_claimable===true?claimCta(kind,slug,(p._dir||{}).hmda_rank,p._spots)+"\n":"")+joinCta(kind));
   html=html.replace("</body>",viewsScript(slug)+"\n</body>");
   return html;
 }

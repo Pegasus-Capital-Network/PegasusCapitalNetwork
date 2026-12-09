@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Real Estate Loan Calculators — DSCR, Fix &amp; Flip, Bridge &amp; Construction | Pegasus</title>
+<meta name="description" content="Free no-login real estate investment loan calculators: DSCR rental cash flow, Fix &amp; Flip LTARV/ROI, Bridge I/O proceeds, and Ground-Up Construction LTC. Match your numbers with active lenders in 60 seconds.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://pegasuscapitalnetwork.com/calculators">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pegasus Capital Network">
+<meta property="og:title" content="Real Estate Loan Calculators — DSCR, Fix &amp; Flip, Bridge &amp; Construction">
+<meta property="og:description" content="Run DSCR, Fix &amp; Flip, Bridge, and Ground-Up Construction underwriting math with zero login, then match your exact scenario with active lenders.">
+<meta property="og:url" content="https://pegasuscapitalnetwork.com/calculators">
+<meta property="og:image" content="https://pegasuscapitalnetwork.com/assets/brand/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/pegasus.css">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#08111C">
+<script src="/js/i18n.js?v=20261021e"></script>
+<script src="/js/ticker.js?v=20261021b" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pegasus Real Estate Loan Calculators",
+  "url": "https://pegasuscapitalnetwork.com/calculators",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free institutional underwriting calculators for DSCR rental loans, fix and flip rehab projects, commercial bridge loans, and ground-up construction."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What DSCR ratio do most rental property lenders require?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Most institutional DSCR lenders price best at 1.25x DSCR or higher, approve standard programs down to 1.00x DSCR, and select private lenders offer sub-1.0x or no-ratio programs with lower LTV." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the typical maximum LTARV for a fix and flip loan?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Most private fix and flip lenders advance 80%–90% of purchase plus up to 100% of rehab costs, subject to a total loan cap of 70%–75% of After-Repair Value (ARV)." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account to run these real estate loan calculators?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. All four Pegasus underwriting calculators are 100% free with no login required. When you want quotes, one click carries your exact numbers into Pegasus Lender Matching." }
+    }
+  ]
+}
+</script>
+<style>
+.lc-wrap{max-width:1080px;margin:28px auto 80px;padding:0 20px}
+.lc-eyebrow{font-size:10px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lc-h1{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,42px);line-height:1.12;color:var(--text);margin:0 0 10px}
+.lc-lead{font-size:15px;color:var(--text2);line-height:1.65;max-width:68ch;margin:0 0 22px}
+.lc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;border-bottom:1px solid var(--border);padding-bottom:14px}
+.lc-tab{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--border);background:var(--bg1);color:var(--text2);font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s,color .15s}
+.lc-tab:hover{border-color:var(--blue);color:var(--text);text-decoration:none}
+.lc-tab.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(35,95,166,.22)}
+.lc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:860px){.lc-grid{grid-template-columns:1fr}}
+.lc-card{background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:24px 22px}
+.lc-sect{font-size:10px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.lc-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media(max-width:540px){.lc-fgrid{grid-template-columns:1fr}}
+.lc-field{display:flex;flex-direction:column}
+.lc-field.full{grid-column:1/-1}
+.lc-label{font-size:11.5px;color:var(--text3);margin:0 0 5px;display:flex;justify-content:space-between;gap:8px}
+.lc-label b{color:var(--text);font-family:var(--mono);font-weight:500}
+.lc-input,.lc-select{width:100%;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:14px;font-family:var(--sans);box-sizing:border-box}
+.lc-input:focus,.lc-select:focus{outline:none;border-color:var(--blue)}
+.lc-range{width:100%;accent-color:var(--blue);margin-top:6px;cursor:pointer}
+.lc-res-card{background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:24px 22px;position:sticky;top:76px}
+.lc-hero-stat{padding:18px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);margin-bottom:16px}
+.lc-hero-k{font-size:10px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.lc-hero-v{font-family:var(--serif);font-size:38px;line-height:1.1;color:var(--text);margin:6px 0 8px}
+.lc-badge{display:inline-block;font-size:11.5px;font-weight:500;padding:5px 10px;border-radius:999px}
+.lc-badge.strong{background:rgba(12,143,92,.12);color:var(--green)}
+.lc-badge.standard{background:var(--blue-dim);color:var(--blue)}
+.lc-badge.stretch,.lc-badge.bridge{background:rgba(199,154,58,.14);color:#c79a3a}
+.lc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.lc-m{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.lc-m b{display:block;font-family:var(--mono);font-size:16px;font-weight:600;color:var(--text)}
+.lc-m span{display:block;font-size:11px;color:var(--text3);margin-top:3px}
+.lc-cta-box{padding:16px;border-radius:12px;border:1px solid rgba(58,143,232,.35);background:linear-gradient(135deg,rgba(58,143,232,.1),var(--bg2))}
+.lc-cta-t{font-size:15px;font-weight:600;color:var(--text);margin:0 0 4px}
+.lc-cta-s{font-size:12.5px;color:var(--text2);line-height:1.5;margin:0 0 12px}
+.lc-cta-btn{width:100%;justify-content:center;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.lc-cta-btn:hover{filter:brightness(1.06);text-decoration:none}
+.lc-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.lc-links a{color:var(--blue);text-decoration:none}
+.lc-links a:hover{text-decoration:underline}
+.lc-faq{margin-top:36px;padding-top:26px;border-top:1px solid var(--border)}
+.lc-faq h2{font-family:var(--serif);font-weight:300;font-size:24px;color:var(--text);margin:0 0 14px}
+.lc-faq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:780px){.lc-faq-grid{grid-template-columns:1fr}}
+.lc-faq-item{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.lc-faq-item h3{font-size:14px;color:var(--text);margin:0 0 6px;font-weight:600}
+.lc-faq-item p{font-size:12.5px;color:var(--text2);line-height:1.55;margin:0}
+.lc-foot-note{margin-top:22px;font-size:11.5px;color:var(--text4);line-height:1.6}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main class="lc-wrap">
+  <div class="lc-eyebrow">Free Underwriting Suite · No Login Required</div>
+  <h1 class="lc-h1" id="lc-h1">Real Estate Investment Loan Calculators</h1>
+  <p class="lc-lead" id="lc-lead">Model DSCR rental cash flow, Fix &amp; Flip LTARV &amp; profit, Bridge interest-only proceeds, and Ground-Up Construction budgets instantly — then match your exact numbers against active private &amp; institutional lenders in 60 seconds.</p>
+
+  <nav class="lc-tabs" aria-label="Calculator type" id="lc-tabs">
+    <a class="lc-tab on" href="/calculators/dscr" data-calc="dscr">DSCR Rental</a>
+    <a class="lc-tab" href="/calculators/fix-and-flip" data-calc="fix-and-flip">Fix &amp; Flip</a>
+    <a class="lc-tab" href="/calculators/bridge" data-calc="bridge">Bridge Loan</a>
+    <a class="lc-tab" href="/calculators/construction" data-calc="construction">Ground-Up Construction</a>
+  </nav>
+
+  <div class="lc-grid">
+    <section class="lc-card" id="lc-inputs" aria-label="Deal inputs"></section>
+    <aside class="lc-res-card" id="lc-results" aria-live="polite" aria-label="Calculated underwriting metrics"></aside>
+  </div>
+
+  <section class="lc-faq">
+    <h2>Underwriting guidelines &amp; common questions</h2>
+    <div class="lc-faq-grid">
+      <div class="lc-faq-item">
+        <h3>What DSCR ratio do lenders look for?</h3>
+        <p>Most DSCR lenders price sharpest at <b>1.25x+</b>, fund standard programs down to <b>1.00x</b>, and select private lenders offer sub-1.0x / no-ratio options with slightly lower leverage (65%–70% LTV).</p>
+      </div>
+      <div class="lc-faq-item">
+        <h3>How much leverage do Fix &amp; Flip lenders fund?</h3>
+        <p>Active private lenders typically advance <b>80%–90% of purchase</b> plus up to <b>100% of rehab</b> draws, capped at <b>70%–75% of ARV</b> depending on sponsor experience and market liquidity.</p>
+      </div>
+      <div class="lc-faq-item">
+        <h3>How do I get real term sheets for my numbers?</h3>
+        <p>Click <b>Match this deal with active lenders →</b>. Your exact calculator inputs pre-fill into Pegasus Scenario Intake so matching lenders can respond — free, with zero referral fees.</p>
+      </div>
+    </div>
+    <p class="lc-foot-note">Estimates are for underwriting illustration only and do not constitute an offer of credit. Pegasus Capital Network is a membership marketplace connecting borrowers, brokers, and independent lenders — zero brokerage or referral fees.</p>
+  </section>
+</main>
+
+<script src="/js/pegasus-config.js?v=20261021a"></script>
+<script src="/js/pegasus-supabase.js"></script>
+<script src="/js/pegasus-entitlements.js"></script>
+<script src="/js/pegasus-data.js"></script>
+<script src="/js/pegasus-content.js"></script>
+<script src="/js/pegasus-match.js"></script>
+<script src="/js/pegasus-store.js"></script>
+<script src="/js/pegasus-api.js"></script>
+<script src="/js/pegasus-forms.js"></script>
+<script src="/js/pegasus-auth.js?v=20261208a"></script>
+<script src="/js/pegasus-core.js?v=20261203g"></script>
+<script src="/js/pegasus-pages.js"></script>
+<script src="/js/loan-calculators.js?v=20261208a"></script>
+<script>
+(function(){
+  if (window.Pegasus && typeof Pegasus.mountPublic === 'function') {
+    Pegasus.boot(function(){ Pegasus.mountPublic(''); });
+  }
+  var C = window.PegCalc;
+  if (!C) return;
+
+  var STATES = ['CA','TX','FL','NY','AZ','CO','GA','NC','WA','NJ','PA','TN','IL','OH','MI','VA','MD','MA','NV','UT','SC','AL','AK','AR','CT','DE','DC','HI','ID','IN','IA','KS','KY','LA','ME','MN','MS','MO','MT','NE','NH','NM','ND','OK','OR','RI','SD','VT','WV','WI','WY'];
+  var ASSETS = ['SFR','2-4 Units','Multifamily','Commercial','Mixed-Use','Land'];
+
+  var META = {
+    'dscr': {
+      title: 'DSCR Loan Calculator — Rental Cash Flow & Max Loan | Pegasus',
+      h1: 'DSCR Rental Loan Calculator',
+      lead: 'Calculate Debt Service Coverage Ratio (DSCR), monthly PITIA, net cash flow, and max qualifying loan amount — then match with active DSCR lenders in 60 seconds.',
+      loanUrl: '/loans/dscr-rental',
+      loanLabel: 'Browse DSCR rental lenders'
+    },
+    'fix-and-flip': {
+      title: 'Fix & Flip Loan Calculator — LTARV, LTC & Net Profit | Pegasus',
+      h1: 'Fix & Flip Loan Calculator',
+      lead: 'Size your purchase advance, rehab holdback, LTARV, cash-to-close, holding interest, and projected ROI — then match with active fix & flip lenders.',
+      loanUrl: '/loans/fix-and-flip',
+      loanLabel: 'Browse Fix & Flip lenders'
+    },
+    'bridge': {
+      title: 'Commercial & Real Estate Bridge Loan Calculator | Pegasus',
+      h1: 'Bridge Loan Calculator',
+      lead: 'Estimate monthly interest-only payments, As-Is & Stabilized LTV, interest reserves, and net borrower proceeds — then match with active bridge lenders.',
+      loanUrl: '/loans/bridge',
+      loanLabel: 'Browse Bridge lenders'
+    },
+    'construction': {
+      title: 'Ground-Up Construction Loan Calculator — LTC, Equity & Profit | Pegasus',
+      h1: 'Ground-Up Construction Loan Calculator',
+      lead: 'Model land + hard/soft build budget, LTC loan sizing, draw-weighted interest carry, and completed LTV — then match with active construction lenders.',
+      loanUrl: '/loans/new-construction',
+      loanLabel: 'Browse Construction lenders'
+    }
+  };
+
+  var STATE = {
+    dscr: { propertyValue: 550000, ltvPct: 75, ratePct: 7.25, amort: '30yr_fixed', monthlyRent: 4500, annualTaxes: 5800, annualInsurance: 1800, monthlyHoa: 0, state: 'FL', asset: 'SFR' },
+    'fix-and-flip': { purchasePrice: 350000, rehabBudget: 95000, arv: 585000, purchaseLtcPct: 85, rehabFundPct: 100, ratePct: 10.5, pointsPct: 2, holdMonths: 6, sellCostPct: 7, state: 'TX', asset: 'SFR' },
+    bridge: { asIsValue: 2000000, stabilizedValue: 2650000, ltvPct: 75, ratePct: 9.75, pointsPct: 1.5, termMonths: 12, reserveMonths: 3, exit: 'refinance', state: 'CA', asset: 'Multifamily' },
+    construction: { landValue: 450000, buildBudget: 1350000, completedValue: 2450000, ltcPct: 80, ratePct: 10.25, pointsPct: 1.75, buildMonths: 14, avgDrawPct: 55, exit: 'sale', state: 'CA', asset: 'SFR' }
+  };
+
+  function detectInitialTab(){
+    var p = (location.pathname || '').toLowerCase();
+    var q = new URLSearchParams(location.search || '').get('tab') || '';
+    var cand = q.toLowerCase();
+    if (!cand) {
+      if (p.indexOf('fix-and-flip') !== -1 || p.indexOf('flip') !== -1) cand = 'fix-and-flip';
+      else if (p.indexOf('bridge') !== -1) cand = 'bridge';
+      else if (p.indexOf('construction') !== -1) cand = 'construction';
+      else if (p.indexOf('dscr') !== -1) cand = 'dscr';
+    }
+    return META[cand] ? cand : 'dscr';
+  }
+
+  var activeTab = detectInitialTab();
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+  function stOpts(sel){ return STATES.map(function(s){ return '<option value="'+s+'"'+(s===sel?' selected':'')+'>'+s+'</option>'; }).join(''); }
+  function asOpts(sel){ return ASSETS.map(function(a){ return '<option value="'+esc(a)+'"'+(a===sel?' selected':'')+'>'+esc(a)+'</option>'; }).join(''); }
+
+  function renderInputs(){
+    var s = STATE[activeTab];
+    var el = document.getElementById('lc-inputs');
+    var html = '';
+    if (activeTab === 'dscr') {
+      html = '<div class="lc-sect">DSCR Property &amp; Loan Inputs</div><div class="lc-fgrid">'
+        + numField('propertyValue', 'Property value / purchase ($)', s.propertyValue, 10000)
+        + rangeField('ltvPct', 'Target LTV (%)', s.ltvPct, 40, 85, 1, s.ltvPct + '%')
+        + numField('monthlyRent', 'Gross monthly rent ($)', s.monthlyRent, 100)
+        + numField('ratePct', 'Interest rate (%)', s.ratePct, 0.125)
+        + '<div class="lc-field"><label class="lc-label" for="f_amort">Amortization</label><select class="lc-select" id="f_amort" data-k="amort">'
+          + '<option value="30yr_fixed"'+(s.amort==='30yr_fixed'?' selected':'')+'>30-Year Fixed (P&amp;I)</option>'
+          + '<option value="30yr_io"'+(s.amort==='30yr_io'?' selected':'')+'>30-Year (10-Yr Interest Only)</option>'
+          + '<option value="40yr_fixed"'+(s.amort==='40yr_fixed'?' selected':'')+'>40-Year Fixed (P&amp;I)</option>'
+        + '</select></div>'
+        + numField('annualTaxes', 'Annual property taxes ($)', s.annualTaxes, 250)
+        + numField('annualInsurance', 'Annual insurance ($)', s.annualInsurance, 100)
+        + numField('monthlyHoa', 'Monthly HOA / dues ($)', s.monthlyHoa, 25)
+        + '<div class="lc-field"><label class="lc-label" for="f_state">Property state</label><select class="lc-select" id="f_state" data-k="state">'+stOpts(s.state)+'</select></div>'
+        + '<div class="lc-field"><label class="lc-label" for="f_asset">Property type</label><select class="lc-select" id="f_asset" data-k="asset">'+asOpts(s.asset)+'</select></div>'
+        + '</div>';
+    } else if (activeTab === 'fix-and-flip') {
+      html = '<div class="lc-sect">Fix &amp; Flip Acquisition &amp; Rehab Inputs</div><div class="lc-fgrid">'
+        + numField('purchasePrice', 'Purchase price ($)', s.purchasePrice, 10000)
+        + numField('rehabBudget', 'Rehab / renovation budget ($)', s.rehabBudget, 5000)
+        + numField('arv', 'After-Repair Value / ARV ($)', s.arv, 10000)
+        + rangeField('purchaseLtcPct', 'Purchase financing (%)', s.purchaseLtcPct, 60, 95, 5, s.purchaseLtcPct + '%')
+        + rangeField('rehabFundPct', 'Rehab funded (%)', s.rehabFundPct, 50, 100, 10, s.rehabFundPct + '%')
+        + numField('ratePct', 'Interest rate (%, I/O)', s.ratePct, 0.25)
+        + numField('pointsPct', 'Origination points (%)', s.pointsPct, 0.25)
+        + numField('holdMonths', 'Hold period (months)', s.holdMonths, 1)
+        + numField('sellCostPct', 'Selling &amp; closing costs (% ARV)', s.sellCostPct, 0.5)
+        + '<div class="lc-field"><label class="lc-label" for="f_state">Property state</label><select class="lc-select" id="f_state" data-k="state">'+stOpts(s.state)+'</select></div>'
+        + '<div class="lc-field"><label class="lc-label" for="f_asset">Property type</label><select class="lc-select" id="f_asset" data-k="asset">'+asOpts(s.asset)+'</select></div>'
+        + '</div>';
+    } else if (activeTab === 'bridge') {
+      html = '<div class="lc-sect">Bridge Acquisition / Refinance Inputs</div><div class="lc-fgrid">'
+        + numField('asIsValue', 'As-is property value ($)', s.asIsValue, 50000)
+        + numField('stabilizedValue', 'Stabilized / exit value ($)', s.stabilizedValue, 50000)
+        + rangeField('ltvPct', 'Target As-Is LTV (%)', s.ltvPct, 40, 85, 1, s.ltvPct + '%')
+        + numField('ratePct', 'Interest rate (%, I/O)', s.ratePct, 0.25)
+        + numField('pointsPct', 'Origination points (%)', s.pointsPct, 0.25)
+        + numField('termMonths', 'Loan term (months)', s.termMonths, 3)
+        + numField('reserveMonths', 'Interest reserve (months)', s.reserveMonths, 1)
+        + '<div class="lc-field"><label class="lc-label" for="f_exit">Exit strategy</label><select class="lc-select" id="f_exit" data-k="exit">'
+          + '<option value="refinance"'+(s.exit==='refinance'?' selected':'')+'>Refinance (Perm / DSCR)</option>'
+          + '<option value="sale"'+(s.exit==='sale'?' selected':'')+'>Sale</option>'
+        + '</select></div>'
+        + '<div class="lc-field"><label class="lc-label" for="f_state">Property state</label><select class="lc-select" id="f_state" data-k="state">'+stOpts(s.state)+'</select></div>'
+        + '<div class="lc-field"><label class="lc-label" for="f_asset">Property type</label><select class="lc-select" id="f_asset" data-k="asset">'+asOpts(s.asset)+'</select></div>'
+        + '</div>';
+    } else {
+      html = '<div class="lc-sect">Ground-Up Construction Inputs</div><div class="lc-fgrid">'
+        + numField('landValue', 'Land value / purchase ($)', s.landValue, 25000)
+        + numField('buildBudget', 'Hard + soft build budget ($)', s.buildBudget, 25000)
+        + numField('completedValue', 'Completed value / ARV ($)', s.completedValue, 50000)
+        + rangeField('ltcPct', 'Target Loan-to-Cost / LTC (%)', s.ltcPct, 50, 90, 5, s.ltcPct + '%')
+        + numField('ratePct', 'Interest rate (%)', s.ratePct, 0.25)
+        + numField('pointsPct', 'Origination points (%)', s.pointsPct, 0.25)
+        + numField('buildMonths', 'Construction timeline (months)', s.buildMonths, 1)
+        + numField('avgDrawPct', 'Average draw utilization (%)', s.avgDrawPct, 5)
+        + '<div class="lc-field"><label class="lc-label" for="f_state">Property state</label><select class="lc-select" id="f_state" data-k="state">'+stOpts(s.state)+'</select></div>'
+        + '<div class="lc-field"><label class="lc-label" for="f_asset">Property type</label><select class="lc-select" id="f_asset" data-k="asset">'+asOpts(s.asset)+'</select></div>'
+        + '</div>';
+    }
+    el.innerHTML = html;
+    el.querySelectorAll('input,select').forEach(function(inp){
+      inp.addEventListener('input', onInputChange);
+      inp.addEventListener('change', onInputChange);
+    });
+  }
+
+  function numField(key, label, val, step){
+    return '<div class="lc-field"><label class="lc-label" for="f_'+key+'">'+label+'</label>'
+      + '<input class="lc-input" id="f_'+key+'" data-k="'+key+'" type="number" step="'+(step||1)+'" value="'+esc(val)+'"></div>';
+  }
+  function rangeField(key, label, val, min, max, step, disp){
+    return '<div class="lc-field"><label class="lc-label" for="f_'+key+'"><span>'+label+'</span><b id="rv_'+key+'">'+esc(disp)+'</b></label>'
+      + '<input class="lc-range" id="f_'+key+'" data-k="'+key+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+esc(val)+'"></div>';
+  }
+
+  function onInputChange(e){
+    var el = e.target;
+    var k = el.getAttribute('data-k');
+    if (!k) return;
+    var s = STATE[activeTab];
+    s[k] = (el.tagName === 'SELECT') ? el.value : parseFloat(el.value || '0');
+    var rv = document.getElementById('rv_' + k);
+    if (rv) rv.textContent = (s[k] || 0) + '%';
+    renderResults();
+  }
+
+  function renderResults(){
+    var s = STATE[activeTab];
+    var m = META[activeTab];
+    var res, heroK, heroV, metrics, ctaSummary;
+
+    if (activeTab === 'dscr') {
+      res = C.calcDSCR(s);
+      heroK = 'Debt Service Coverage Ratio (DSCR)';
+      heroV = res.dscr.toFixed(2) + 'x';
+      metrics = [
+        [C.fmtUsd(res.loanAmount), 'Loan amount (' + C.fmtPct(res.ltvPct, 1) + ' LTV)'],
+        [C.fmtUsd(res.monthlyPitia) + '/mo', 'Total monthly PITIA'],
+        [C.fmtUsd(res.netCashFlow) + '/mo', 'Estimated net cash flow'],
+        [C.fmtUsd(res.maxLoan125), 'Max loan @ 1.25x DSCR']
+      ];
+      ctaSummary = 'Send your ' + C.fmtUsd(res.loanAmount) + ' DSCR scenario (' + res.dscr.toFixed(2) + 'x DSCR · ' + s.state + ') to matching lenders.';
+    } else if (activeTab === 'fix-and-flip') {
+      res = C.calcFixFlip(s);
+      heroK = 'Projected Net Profit · ' + C.fmtPct(res.roiPct, 1) + ' ROI';
+      heroV = C.fmtUsd(res.netProfit);
+      metrics = [
+        [C.fmtUsd(res.totalLoan), 'Total loan (' + C.fmtPct(res.ltarvPct, 1) + ' LTARV)'],
+        [C.fmtUsd(res.cashAtClosing), 'Estimated cash at closing'],
+        [C.fmtPct(res.ltcPct, 1), 'Loan-to-Cost (LTC)'],
+        [C.fmtUsd(res.holdingInterest), 'Est. interest (' + res.holdMonths + ' mo)']
+      ];
+      ctaSummary = 'Match your ' + C.fmtUsd(res.totalLoan) + ' fix & flip loan (' + C.fmtPct(res.ltarvPct, 1) + ' LTARV · ' + s.state + ') with active lenders.';
+    } else if (activeTab === 'bridge') {
+      res = C.calcBridge(s);
+      heroK = 'Estimated Monthly Interest-Only Payment';
+      heroV = C.fmtUsd(res.monthlyIO) + '/mo';
+      metrics = [
+        [C.fmtUsd(res.loanAmount), 'Bridge loan (' + C.fmtPct(res.asIsLtvPct, 1) + ' As-Is LTV)'],
+        [C.fmtUsd(res.netProceeds), 'Est. net proceeds after reserve & pts'],
+        [C.fmtPct(res.stabilizedLtvPct, 1), 'Stabilized / exit LTV'],
+        [C.fmtUsd(res.totalCapitalCost), 'Total interest + points (' + res.termMonths + ' mo)']
+      ];
+      ctaSummary = 'Match your ' + C.fmtUsd(res.loanAmount) + ' bridge loan (' + C.fmtPct(res.asIsLtvPct, 1) + ' LTV · ' + s.state + ') with active bridge lenders.';
+    } else {
+      res = C.calcConstruction(s);
+      heroK = 'Estimated Construction Loan';
+      heroV = C.fmtUsd(res.loanAmount);
+      metrics = [
+        [C.fmtPct(res.completedLtvPct, 1), 'Completed LTV (' + C.fmtPct(res.ltcPct, 1) + ' LTC)'],
+        [C.fmtUsd(res.borrowerEquity), 'Borrower equity required'],
+        [C.fmtUsd(res.interestCarry), 'Est. draw-weighted interest'],
+        [C.fmtUsd(res.devProfit), 'Projected dev profit (' + C.fmtPct(res.profitMarginPct, 1) + ')']
+      ];
+      ctaSummary = 'Match your ' + C.fmtUsd(res.loanAmount) + ' construction project (' + C.fmtPct(res.ltcPct, 1) + ' LTC · ' + s.state + ') with active lenders.';
+    }
+
+    var scenarioUrl = C.buildScenarioUrl(activeTab, res, { state: s.state, asset: s.asset, exit: s.exit });
+    var out = document.getElementById('lc-results');
+    out.innerHTML =
+      '<div class="lc-hero-stat">'
+        + '<div class="lc-hero-k">' + esc(heroK) + '</div>'
+        + '<div class="lc-hero-v">' + esc(heroV) + '</div>'
+        + '<span class="lc-badge ' + esc(res.tier) + '">' + esc(res.tierLabel) + '</span>'
+      + '</div>'
+      + '<div class="lc-metrics">'
+        + metrics.map(function(row){ return '<div class="lc-m"><b>'+esc(row[0])+'</b><span>'+esc(row[1])+'</span></div>'; }).join('')
+      + '</div>'
+      + '<div class="lc-cta-box">'
+        + '<div class="lc-cta-t">Ready to see real lender quotes?</div>'
+        + '<div class="lc-cta-s">' + esc(ctaSummary) + ' Free · no referral fees · all numbers pre-filled.</div>'
+        + '<a class="lc-cta-btn" id="lc-match-cta" href="' + esc(scenarioUrl) + '">Match this deal with active lenders →</a>'
+        + '<div class="lc-links">'
+          + '<a href="' + esc(m.loanUrl) + '">' + esc(m.loanLabel) + ' →</a>'
+          + '<a href="/lenders">Explore lender directory →</a>'
+        + '</div>'
+      + '</div>';
+  }
+
+  function setTab(tab, pushUrl){
+    if (!META[tab]) return;
+    activeTab = tab;
+    document.querySelectorAll('#lc-tabs .lc-tab').forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('data-calc') === tab);
+    });
+    var m = META[tab];
+    document.title = m.title;
+    var h1 = document.getElementById('lc-h1'); if (h1) h1.textContent = m.h1;
+    var lead = document.getElementById('lc-lead'); if (lead) lead.textContent = m.lead;
+    var can = document.querySelector('link[rel="canonical"]');
+    if (can) can.href = 'https://pegasuscapitalnetwork.com/calculators/' + tab;
+    if (pushUrl && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '/calculators/' + tab); } catch(_) {}
+    }
+    renderInputs();
+    renderResults();
+  }
+
+  document.getElementById('lc-tabs').addEventListener('click', function(e){
+    var a = e.target.closest('.lc-tab');
+    if (!a) return;
+    e.preventDefault();
+    setTab(a.getAttribute('data-calc'), true);
+  });
+
+  setTab(activeTab, false);
+})();
+</script>
+</body>
+</html>

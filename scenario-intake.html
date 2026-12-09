@@ -57,6 +57,16 @@
 .si-dr-sub{font-size:12px;color:var(--text2);line-height:1.5;max-width:54ch}
 .si-dr-opts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .si-match-chk{margin-top:4px;accent-color:var(--blue);flex-shrink:0}
+.si-banner{background:linear-gradient(135deg,rgba(58,143,232,.1),var(--bg1));border:1px solid rgba(58,143,232,.32);border-radius:14px;padding:15px 18px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.si-banner b{color:var(--text)}
+.si-banner-t{font-size:14px;color:var(--text);font-weight:600;margin-bottom:3px}
+.si-banner-s{font-size:12.5px;color:var(--text2);line-height:1.5}
+.si-auth-gate{background:var(--bg1);border:1px solid rgba(58,143,232,.38);border-radius:14px;padding:20px;margin-top:16px}
+.si-auth-gate h3{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--text);margin:0 0 6px}
+.si-auth-gate p{font-size:13px;color:var(--text2);line-height:1.55;margin:0 0 14px}
+.si-auth-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.si-auth-email{display:flex;gap:8px;flex-wrap:wrap}
+.si-auth-email input{flex:1;min-width:210px}
 </style>
 </head><body>
 <div id="nav"></div>
@@ -78,7 +88,7 @@
 <script src="/js/pegasus-store.js"></script>
 <script src="/js/pegasus-api.js"></script>
 <script src="/js/pegasus-forms.js"></script>
-<script src="/js/pegasus-auth.js?v=20261020b"></script>
+<script src="/js/pegasus-auth.js?v=20261208a"></script>
 <script src="/js/pegasus-core.js?v=20261203g"></script>
 <script src="/js/pegasus-pages.js"></script>
 <script>
@@ -141,7 +151,8 @@ Pegasus.boot(async function(){
       '<div class="si-compliance">Your name, address and contact stay private and are revealed to a lender only after you both agree to connect. Pegasus charges no referral or success fees. Lenders quote per file; appetite is a guide, not an approval.</div>'+
     '</div>'+
 
-    '<div class="si-actions"><button class="btn btn-pri" id="si_submit">Match my scenario &rarr;</button><span class="si-err" id="si_err"></span></div>';
+    '<div class="si-actions"><button class="btn btn-pri" id="si_submit">Match my scenario &rarr;</button><a class="btn btn-ghost" href="/calculators">Loan calculators</a><span class="si-err" id="si_err"></span></div>'+
+    '<div id="si_auth_slot"></div>';
 
     wireMic();
     document.getElementById('si_fill').onclick=onFill;
@@ -353,6 +364,52 @@ Pegasus.boot(async function(){
     renderResults(reqId, m.data||[], payload);
   }
 
+  function showInlineAuthGate(c, payload){
+    var slot=document.getElementById('si_auth_slot');
+    if(!slot) return;
+    var nextPath='/scenario-intake.html';
+    slot.innerHTML='<div class="si-auth-gate" id="si-auth-gate">'+
+      '<h3>See your matched lenders in 1 click</h3>'+
+      '<p>Your scenario is saved and ready. Sign in free with Google or Apple — or enter your email for a 1-click link — and we immediately run your match.</p>'+
+      '<div class="si-auth-row">'+
+        '<button type="button" class="btn btn-pri" id="si_g_btn">Continue with Google (1 click)</button>'+
+        '<button type="button" class="btn btn-ghost" id="si_a_btn">Continue with Apple</button>'+
+      '</div>'+
+      '<div class="si-auth-email">'+
+        '<input type="email" id="si_otp_em" class="si-input" autocomplete="email" placeholder="Or enter your email for a 1-click link">'+
+        '<button type="button" class="btn btn-ghost" id="si_otp_btn">Send link</button>'+
+      '</div>'+
+    '</div>';
+    slot.scrollIntoView({behavior:'smooth',block:'nearest'});
+    document.getElementById('si_g_btn').onclick=async function(){
+      this.disabled=true; this.textContent='Redirecting to Google…';
+      try{ localStorage.setItem('pegasus.pendingRole','borrower'); await PegAuth.signInWithGoogle({next:nextPath}); }
+      catch(e){ this.disabled=false; this.textContent='Continue with Google (1 click)'; Pegasus.toast('!','var(--gold-dim)','Google unavailable',(e&&e.message)||'Use email below.'); }
+    };
+    document.getElementById('si_a_btn').onclick=async function(){
+      this.disabled=true; this.textContent='Redirecting to Apple…';
+      try{ localStorage.setItem('pegasus.pendingRole','borrower'); await PegAuth.signInWithApple({next:nextPath}); }
+      catch(e){ this.disabled=false; this.textContent='Continue with Apple'; Pegasus.toast('!','var(--gold-dim)','Apple unavailable',(e&&e.message)||'Use email below.'); }
+    };
+    var otpBtn=document.getElementById('si_otp_btn');
+    var otpEm=document.getElementById('si_otp_em');
+    if(otpEm) otpEm.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); otpBtn.click(); } });
+    otpBtn.onclick=async function(){
+      var em=(otpEm&&otpEm.value||'').trim().toLowerCase();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ Pegasus.toast('!','var(--gold-dim)','Enter your email','We send your 1-click match link there.'); return; }
+      otpBtn.disabled=true; otpBtn.textContent='Sending…';
+      try{
+        var cbUrl=(window.PegAuth&&PegAuth.callbackUrl)?PegAuth.callbackUrl(nextPath):(location.origin+'/auth-callback.html?next='+encodeURIComponent(nextPath));
+        var rs=await c.auth.signInWithOtp({email:em,options:{emailRedirectTo:cbUrl,data:{role:'borrower'}}});
+        if(rs&&rs.error) throw rs.error;
+        slot.innerHTML='<div class="si-auth-gate"><h3>Check your inbox</h3><p>We sent a 1-click sign-in link to <b>'+esc(em)+'</b>. Open it and your scenario matches right away.</p></div>';
+      }catch(e){
+        otpBtn.disabled=false; otpBtn.textContent='Send link';
+        Pegasus.toast('!','var(--gold-dim)','Could not send link',(e&&e.message)||'Please try again.');
+      }
+    };
+  }
+
   async function onSubmit(){
     var err=document.getElementById('si_err'); err.textContent='';
     var payload=buildPayload();
@@ -364,11 +421,7 @@ Pegasus.boot(async function(){
       var u=await c.auth.getUser(); var uid=u&&u.data&&u.data.user&&u.data.user.id;
       if(!uid){
         try{ localStorage.setItem('pegasus.pendingScenario',JSON.stringify({p:payload,at:Date.now()})); localStorage.setItem('pegasus.redirectAfterAuth','/scenario-intake.html'); }catch(_){}
-        var em=prompt('Enter your email to see your matches — we send a one-time sign-in link, no password:');
-        if(!em){ btn.disabled=false; btn.textContent=t; return; }
-        var rs=await c.auth.signInWithOtp({email:(''+em).trim().toLowerCase(),options:{emailRedirectTo:location.origin+'/auth-callback.html',data:{role:'borrower'}}});
-        if(rs&&rs.error) throw rs.error;
-        Pegasus.toast('✓','var(--green-dim)','Check your inbox','Open the link on this device and your scenario matches right away.');
+        showInlineAuthGate(c, payload);
         btn.disabled=false; btn.textContent=t; return;
       }
       await doSubmit(c, payload);
@@ -376,13 +429,55 @@ Pegasus.boot(async function(){
   }
 
   renderForm();
-  // Prefill ?type= and ?state= when arriving from SEO loan pages (/loans/:type/in/:state).
+  // Prefill from SEO loan pages (/loans/*), calculators (/calculators/*), or lender CTAs (/lenders, /business/:slug).
   try{
     var initQs=new URLSearchParams(location.search||'');
     var preType=(initQs.get('type')||'').trim();
     var preState=(initQs.get('state')||'').trim().toUpperCase();
+    var preAsset=(initQs.get('asset')||'').trim();
+    var preAmount=(initQs.get('amount')||'').replace(/[^0-9]/g,'');
+    var prePp=(initQs.get('pp')||'').replace(/[^0-9]/g,'');
+    var preAsis=(initQs.get('asis')||'').replace(/[^0-9]/g,'');
+    var preArv=(initQs.get('arv')||'').replace(/[^0-9]/g,'');
+    var preRrem=(initQs.get('rrem')||'').replace(/[^0-9]/g,'');
+    var preExit=(initQs.get('exit')||'').trim();
+    var preNotes=(initQs.get('notes')||'').trim().slice(0,600);
+    var preSource=(initQs.get('source')||'').trim();
+    var preLenderSlug=(initQs.get('lender')||'').trim();
+    var preLenderName=(initQs.get('lender_name')||'').trim().slice(0,120);
+
     if(preType){ setSel('si_loan', preType==='hard_money'?'bridge':preType); }
     if(/^[A-Z]{2}$/.test(preState)){ setVal('si_state', preState); }
+    if(preAsset){ setSel('si_asset', preAsset); }
+    if(preAmount){ setVal('si_amount', Number(preAmount).toLocaleString('en-US')); }
+    if(prePp){ setVal('si_pp', Number(prePp).toLocaleString('en-US')); }
+    if(preAsis){ setVal('si_asis', Number(preAsis).toLocaleString('en-US')); }
+    if(preArv){ setVal('si_arv', Number(preArv).toLocaleString('en-US')); }
+    if(preRrem){ setVal('si_rrem', Number(preRrem).toLocaleString('en-US')); }
+    if(preExit){ setSel('si_exit', preExit); }
+
+    var noteParts=[];
+    if(preLenderName){
+      noteParts.push('Preferred lender: '+preLenderName+(preLenderSlug?' (/business/'+preLenderSlug+')':'')+' — plus up to 4 similar matching lenders.');
+    }
+    if(preNotes){ noteParts.push(preNotes); }
+    if(noteParts.length){ setVal('si_notes', noteParts.join('\n')); }
+
+    var bannerHtml='';
+    if(preLenderName){
+      bannerHtml='<div class="si-banner" id="si-prefill-banner"><div>'+
+        '<div class="si-banner-t">Requesting terms from '+esc(preLenderName)+' (+4 similar lenders)</div>'+
+        '<div class="si-banner-s">Enter your loan size and property details once. We log your preference for <b>'+esc(preLenderName)+'</b> and rank up to 4 similar active lenders who fit your box — free, zero referral fees.</div>'+
+      '</div></div>';
+    }else if(preSource && preSource.indexOf('calc_')===0){
+      var calcNames={calc_dscr:'DSCR Rental Calculator',calc_flip:'Fix & Flip Calculator',calc_bridge:'Bridge Loan Calculator',calc_construction:'Ground-Up Construction Calculator'};
+      var cName=calcNames[preSource]||'Pegasus Loan Calculator';
+      bannerHtml='<div class="si-banner" id="si-prefill-banner"><div>'+
+        '<div class="si-banner-t">Pre-filled from your '+esc(cName)+'</div>'+
+        '<div class="si-banner-s">Your calculated numbers are already loaded below. Review anything you’d like to adjust and click <b>Match my scenario →</b> to see active lenders.</div>'+
+      '</div><a class="btn btn-ghost" href="/calculators">Edit calculation</a></div>';
+    }
+    if(bannerHtml){ body.insertAdjacentHTML('afterbegin', bannerHtml); }
   }catch(_){}
   // Return from the emailed sign-in link: finish the scenario the visitor started.
   (async function(){

@@ -23,14 +23,14 @@ function money(n){const v=Number(n);if(!Number.isFinite(v)||v<=0)return "";if(v>
 
 // Loan taxonomy: slug -> matcher loan_type (or 'hard_money' umbrella), copy.
 const LOANS=[
- {slug:"fix-and-flip",type:"fix_flip",label:"Fix & Flip Loans",kw:"fix and flip loans",what:"short-term financing to buy and renovate a property for resale, usually covering a large share of purchase plus rehab, interest-only, with a sale exit."},
- {slug:"hard-money",type:"hard_money",label:"Hard Money Loans",kw:"hard money loans",what:"fast, asset-based financing for investment property secured by the real estate rather than the borrower's income, for flips, bridges and construction."},
- {slug:"bridge",type:"bridge",label:"Bridge Loans",kw:"bridge loans",what:"short-term financing to acquire, reposition or refinance an investment property before a longer-term loan or sale."},
- {slug:"dscr-rental",type:"dscr_rental",label:"DSCR Rental Loans",kw:"DSCR rental loans",what:"long-term rental financing qualified on the property's cash flow (debt service coverage ratio) instead of personal income."},
- {slug:"new-construction",type:"construction",label:"New Construction Loans",kw:"new construction loans",what:"ground-up and completion financing for residential and small commercial builds, funded against cost and after-built value."},
- {slug:"multifamily",type:"multifamily",label:"Multifamily Loans",kw:"multifamily loans",what:"acquisition, bridge and construction financing for 5+ unit and small multifamily investment property."},
- {slug:"commercial",type:"commercial",label:"Commercial Real Estate Loans",kw:"commercial real estate loans",what:"bridge and value-add financing for commercial, mixed-use and larger investment assets."},
- {slug:"cash-out-refinance",type:"residential_refi",label:"Investment Property Cash-Out Refinance",kw:"investment property cash-out refinance",what:"refinancing an investment property to pull equity or improve terms, often DSCR-qualified."},
+ {slug:"fix-and-flip",type:"fix_flip",calc:"fix-and-flip",label:"Fix & Flip Loans",kw:"fix and flip loans",what:"short-term financing to buy and renovate a property for resale, usually covering a large share of purchase plus rehab, interest-only, with a sale exit."},
+ {slug:"hard-money",type:"hard_money",calc:"bridge",label:"Hard Money Loans",kw:"hard money loans",what:"fast, asset-based financing for investment property secured by the real estate rather than the borrower's income, for flips, bridges and construction."},
+ {slug:"bridge",type:"bridge",calc:"bridge",label:"Bridge Loans",kw:"bridge loans",what:"short-term financing to acquire, reposition or refinance an investment property before a longer-term loan or sale."},
+ {slug:"dscr-rental",type:"dscr_rental",calc:"dscr",label:"DSCR Rental Loans",kw:"DSCR rental loans",what:"long-term rental financing qualified on the property's cash flow (debt service coverage ratio) instead of personal income."},
+ {slug:"new-construction",type:"construction",calc:"construction",label:"New Construction Loans",kw:"new construction loans",what:"ground-up and completion financing for residential and small commercial builds, funded against cost and after-built value."},
+ {slug:"multifamily",type:"multifamily",calc:"bridge",label:"Multifamily Loans",kw:"multifamily loans",what:"acquisition, bridge and construction financing for 5+ unit and small multifamily investment property."},
+ {slug:"commercial",type:"commercial",calc:"bridge",label:"Commercial Real Estate Loans",kw:"commercial real estate loans",what:"bridge and value-add financing for commercial, mixed-use and larger investment assets."},
+ {slug:"cash-out-refinance",type:"residential_refi",calc:"dscr",label:"Investment Property Cash-Out Refinance",kw:"investment property cash-out refinance",what:"refinancing an investment property to pull equity or improve terms, often DSCR-qualified."},
 ];
 const BYSLUG=Object.fromEntries(LOANS.map(l=>[l.slug,l]));
 
@@ -206,7 +206,7 @@ function head(title,desc,canonical,jsonld){
 function topbar(){return '<div id="pegSiteNav"></div><div class="ll-wrap"><div class="ll-top"><a class="ll-logo" href="/">Pegasus Capital Network</a><a class="ll-cta" href="/scenario-intake.html">Submit a scenario</a></div></div>';}
 function footer(){return '<div class="ll-wrap"><div class="ll-foot">Pegasus Capital Network is a membership marketplace that connects borrowers, brokers and private lenders. It is not a lender and charges no referral or success fees; lenders quote each file directly and an appetite match is a signal, not an approval or an offer of credit. Lender information is compiled from public sources. &nbsp;·&nbsp; <a href="/scenario-intake.html">Submit a scenario</a> &nbsp;·&nbsp; <a href="/lenders">Lender directory</a> &nbsp;·&nbsp; <a href="/disclosures.html">Disclosures</a><br>&copy; Pegasus Capital Network · Los Angeles, CA</div></div></body></html>';}
 
-function lenderRows(lenders){
+function lenderRows(lenders,loan,state){
   if(!lenders.length) return '<div class="ll-sub">No lenders have published appetite here yet. Submit your scenario and we match it as lenders join and claim their programs.</div>';
   return '<div class="ll-list">'+lenders.map(function(r){
     const meta=[];
@@ -215,9 +215,13 @@ function lenderRows(lenders){
     if(r.rate_from)meta.push("from "+esc(r.rate_from));
     if(r.location)meta.push(esc(r.location));
     const name=r.unclaimed?esc(r.lender):'<a href="/business/'+encodeURIComponent(r.slug)+'">'+esc(r.lender)+'</a>';
-    return '<div class="ll-row"><div style="flex:1 1 auto"><div class="ll-name">'+name+'</div>'+
+    const rQs=new URLSearchParams({lender:r.slug||"",lender_name:String(r.lender||"").slice(0,100)});
+    if(loan&&loan.type) rQs.set("type",loan.type);
+    if(state) rQs.set("state",state);
+    return '<div class="ll-row" style="align-items:center"><div style="flex:1 1 auto"><div class="ll-name">'+name+'</div>'+
       '<div class="ll-prog">'+esc(r.program||"")+'</div>'+
-      (meta.length?'<div class="ll-meta">'+meta.join("  ·  ")+'</div>':'')+'</div></div>';
+      (meta.length?'<div class="ll-meta">'+meta.join("  ·  ")+'</div>':'')+'</div>'+
+      '<a class="ll-chip" style="color:var(--blue);border-color:var(--blue);white-space:nowrap;font-weight:500" href="/scenario-intake.html?'+esc(rQs.toString())+'">Request terms →</a></div>';
   }).join("")+'</div>';
 }
 
@@ -268,11 +272,12 @@ function renderType(loan,state,lenders,tickerRows){
   h+='<div class="ll-crumb">'+crumbs.map(function(c,i){return i<crumbs.length-1?'<a href="'+c[1]+'">'+esc(c[0])+'</a> › ':esc(c[0]);}).join("")+'</div>';
   h+='<h1 class="ll-h1">'+esc(h1)+'</h1>';
   h+='<p class="ll-lead">'+(n?(""+n+" lender"+(n>1?"s":"")+" on Pegasus offer "):"Pegasus matches ")+esc(loan.kw)+(sName?(" "+(n?"that fund in ":"in ")+esc(sName)):"")+". "+esc(loan.what.charAt(0).toUpperCase()+loan.what.slice(1))+" Tell us your deal once and we show you which ones actually fit, sized to your numbers, not a generic list.</p>";
-  h+='<div class="ll-ctarow"><a class="ll-cta" href="'+intakeHref+'">Match my deal in 60 seconds →</a><span class="ll-ctanote">Free · no referral fees · you review before anyone is contacted</span></div>';
+  const calcHref="/calculators/"+(loan.calc||"dscr");
+  h+='<div class="ll-ctarow"><a class="ll-cta" href="'+intakeHref+'">Match my deal in 60 seconds →</a><a class="ll-cta ghost" href="'+calcHref+'">Run loan calculator</a><span class="ll-ctanote">Free · no referral fees · you review before anyone is contacted</span></div>';
   h+=factsRow(lenders);
   h+=benchmarksBlock(loan, sName, lenders, tickerRows);
   h+='<div class="ll-sect">Lenders'+(sName?(" lending in "+esc(sName)):"")+'</div><div class="ll-sub">Ranked by how much of their program they have published. Submit your scenario to see who fits your exact numbers.</div>';
-  h+=lenderRows(lenders);
+  h+=lenderRows(lenders, loan, state);
   h+='<div class="ll-sect">How matching works</div><div class="ll-steps">'+
      '<div class="ll-step"><b>1 · Tell us the deal</b><span>Type it or dictate it. Property, loan type, numbers, exit.</span></div>'+
      '<div class="ll-step"><b>2 · We match appetite</b><span>Scored against each lender\'s stated box with a sensible tolerance band.</span></div>'+
@@ -301,7 +306,7 @@ function renderIndex(tickerRows){
   let h=head(title,desc,canonical,jsonld)+topbar()+'<div class="ll-wrap">';
   h+='<h1 class="ll-h1">Find the right lender for your deal</h1>';
   h+='<p class="ll-lead">Pegasus matches your scenario against private and institutional lenders across the U.S. Pick a loan type, or just submit your deal once and we show you who fits — sized to your numbers. Free, and no referral fees.</p>';
-  h+='<div class="ll-ctarow"><a class="ll-cta" href="/scenario-intake.html">Match my deal in 60 seconds →</a></div>';
+  h+='<div class="ll-ctarow"><a class="ll-cta" href="/scenario-intake.html">Match my deal in 60 seconds →</a><a class="ll-cta ghost" href="/calculators">Run loan calculators</a></div>';
   h+=benchmarksBlock(null, "", [], tickerRows);
   h+='<div class="ll-sect">Loan types</div><div class="ll-list">'+LOANS.map(function(l){return '<div class="ll-row"><div style="flex:1 1 auto"><div class="ll-name"><a href="/loans/'+l.slug+'">'+esc(l.label)+'</a></div><div class="ll-prog">'+esc(l.what)+'</div></div></div>';}).join("")+'</div>';
   h+='</div>'+footer();
