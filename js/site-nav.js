@@ -60,6 +60,7 @@
       ['Family Offices','/private-network.html#register','Introduce your mandate']
     ]],
     ['Learn',[
+      ['Pegasus News','/news','Market, capital & AI briefings'],
       ['How It Works','/how-it-works.html','The system explained'],
       ['Capital Academy','/capital-academy.html','Finance fundamentals'],
       ['FAQ','/faq.html','Common questions'],

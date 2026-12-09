@@ -413,3 +413,41 @@ test('Growth 3: outreach-sender templates use real 30d views, 1-click Google cla
   assert.match(realtorMail.text, /1-click Google, Apple/);
   assert.match(realtorMail.text, /\/calculators\?/);
 });
+
+test('Growth 3b: YouTube Pegasus News Atom parser, /news page, and homepage pulse wiring', async () => {
+  const { parseYouTubeFeed } = await import('../netlify/functions/youtube-news.js');
+  const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
+  <feed>
+    <entry>
+      <yt:videoId>Vpek_I8oKKY</yt:videoId>
+      <title>Can AI Tell What Was Actually Built? &amp; More | Pegasus News</title>
+      <published>2026-12-08T20:14:48+00:00</published>
+      <media:description>AI vs real estate verification briefing.</media:description>
+    </entry>
+    <entry>
+      <yt:videoId>8AygdewhdvA</yt:videoId>
+      <title>Why Data Centers Need Power Before They Need Servers</title>
+      <published>2026-12-07T21:00:02+00:00</published>
+    </entry>
+  </feed>`;
+  const vids = parseYouTubeFeed(sampleXml, 10);
+  assert.equal(vids.length, 2);
+  assert.equal(vids[0].id, 'Vpek_I8oKKY');
+  assert.equal(vids[0].title, 'Can AI Tell What Was Actually Built? & More | Pegasus News');
+  assert.equal(vids[0].is_news, true);
+  assert.equal(vids[0].thumb, 'https://i.ytimg.com/vi/Vpek_I8oKKY/hqdefault.jpg');
+  assert.equal(vids[1].is_news, false);
+
+  const newsHtml = assertInlineScriptsParse('news.html');
+  assert.ok(newsHtml.includes('/.netlify/functions/youtube-news'));
+  assert.ok(newsHtml.includes('https://www.youtube.com/embed/'));
+
+  const homeHtml = assertInlineScriptsParse('index.html');
+  assert.ok(homeHtml.includes('/.netlify/functions/youtube-news?limit=4'));
+  assert.ok(homeHtml.includes('href="/news"'));
+
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  assert.ok(toml.includes('from = "/news"'));
+  const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  assert.ok(sm.includes('https://pegasuscapitalnetwork.com/news'));
+});
