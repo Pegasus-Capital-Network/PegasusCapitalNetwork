@@ -128,3 +128,77 @@ test('3.4 Live market benchmarks calculation and SEO rendering', () => {
   assert.ok(fnSrc.includes('/scenario-intake.html?type='));
   assert.ok(!fnSrc.includes('/lender-directory.html'));
 });
+
+test('Growth 1: PegAuth.safeNext & callbackUrl open-redirect protection', () => {
+  const code = fs.readFileSync(path.join(ROOT, 'js', 'pegasus-auth.js'), 'utf8');
+  const sandbox = {
+    window: {
+      PegSB: { ready: Promise.resolve(null) },
+      PEG_CONFIG: { ALLOW_DEMO_FALLBACK: false },
+      location: { origin: 'https://pegasuscapitalnetwork.com' },
+    },
+    location: { replace: () => {} },
+    localStorage: { length: 0, key: () => null, removeItem: () => {} },
+    setTimeout,
+  };
+  vm.runInNewContext(code, sandbox);
+  const Auth = sandbox.window.PegAuth;
+  assert.ok(Auth && typeof Auth.safeNext === 'function' && typeof Auth.callbackUrl === 'function');
+
+  assert.equal(Auth.safeNext('/claim?presence=acme&auto=1'), '/claim?presence=acme&auto=1');
+  assert.equal(Auth.safeNext('/claim-realtor?agent=jane-doe&auto=1'), '/claim-realtor?agent=jane-doe&auto=1');
+  assert.equal(Auth.safeNext('/deal-room.html?id=123'), '/deal-room.html?id=123');
+
+  // Open redirects and auth loops must be rejected
+  assert.equal(Auth.safeNext('//evil.com/phish'), '');
+  assert.equal(Auth.safeNext('https://evil.com/phish'), '');
+  assert.equal(Auth.safeNext('/\\evil.com'), '');
+  assert.equal(Auth.safeNext('javascript:alert(1)'), '');
+  assert.equal(Auth.safeNext('/signin.html'), '');
+  assert.equal(Auth.safeNext('/signup.html?next=/feed'), '');
+  assert.equal(Auth.safeNext('/auth-callback.html'), '');
+  assert.equal(Auth.safeNext('/'), '');
+  assert.equal(Auth.safeNext('/index.html'), '');
+
+  assert.equal(
+    Auth.callbackUrl('/claim?presence=acme&auto=1'),
+    'https://pegasuscapitalnetwork.com/auth-callback.html?next=%2Fclaim%3Fpresence%3Dacme%26auto%3D1'
+  );
+  assert.equal(
+    Auth.callbackUrl('//evil.com'),
+    'https://pegasuscapitalnetwork.com/auth-callback.html'
+  );
+});
+
+test('Growth 1: Claim, Realtor Claim, Signup, Signin, and Auth Callback conversion contracts', () => {
+  const claim = assertInlineScriptsParse('claim.html');
+  assert.ok(claim.includes('id="cl-google"') && claim.includes('id="cl-apple"'));
+  assert.ok(claim.includes('get_presence_views'));
+  assert.ok(claim.includes('PegAuth.callbackUrl(autoBack)'));
+  assert.ok(claim.includes('id="cl-role-chips"'));
+  assert.ok(claim.includes('isAuto && instant'));
+
+  const realtor = assertInlineScriptsParse('claim-realtor.html');
+  assert.ok(realtor.includes('id="cl-google"') && realtor.includes('id="cl-apple"'));
+  assert.ok(realtor.includes('PegAuth.callbackUrl(autoBack)'));
+  assert.ok(!realtor.includes('agent_claim_'), 'realtor claim must use valid site_events names');
+  assert.ok(realtor.includes("track('claim_view')") && realtor.includes("track('claim_done')"));
+
+  const signup = assertInlineScriptsParse('signup.html');
+  assert.ok(signup.includes('su-oauth-pri'));
+  assert.ok(signup.includes('doMagicSignup'));
+  assert.ok(signup.includes('PegAuth.signInWithGoogle({next:_nextDest})'));
+  assert.ok(signup.includes('PegAuth.signInWithApple({next:_nextDest})'));
+  assert.ok(signup.includes('next:_nextDest'));
+  assert.ok(signup.includes('location.replace(_nextDest)'));
+
+  const signin = assertInlineScriptsParse('signin.html');
+  assert.ok(signin.includes('PegAuth.signInWithGoogle({next:_nextDest})'));
+  assert.ok(signin.includes('PegAuth.signInWithApple({next:_nextDest})'));
+  assert.ok(signin.includes('location.replace(_nextDest)'));
+
+  const cb = assertInlineScriptsParse('auth-callback.html');
+  assert.ok(cb.includes("_qs.get('next')"));
+  assert.ok(cb.includes("_qs.get('claim')"));
+  assert.ok(cb.includes('safeNextPath'));
+});

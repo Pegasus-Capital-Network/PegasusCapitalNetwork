@@ -28,6 +28,19 @@
 .cl-card-ag .mt{font-size:12px;color:var(--text3);margin-top:2px}
 .cl-next{list-style:none;padding:0;margin:4px 0 18px}.cl-next li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--text2)}
 .cl-next li b{color:var(--text);font-weight:600}.cl-next a{color:var(--blue);text-decoration:none;margin-left:auto;white-space:nowrap}
+.cl-oauth{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.cl-oauth-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;font-family:var(--sans);cursor:pointer;transition:filter .15s,border-color .15s}
+.cl-oauth-pri{background:var(--blue);color:#fff;border:1px solid var(--blue);box-shadow:0 6px 18px rgba(35,95,166,.22)}
+.cl-oauth-pri:hover{filter:brightness(1.06)}
+.cl-oauth-sec{background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+.cl-oauth-sec:hover{border-color:var(--blue)}
+.cl-g-ico{width:22px;height:22px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+.cl-fast{font-size:10px;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff}
+.cl-div{display:flex;align-items:center;gap:10px;margin:16px 0 14px;font-size:10px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text4)}
+.cl-div:before,.cl-div:after{content:'';flex:1;height:1px;background:var(--border)}
+.cl-more{margin:-4px 0 14px}
+.cl-more summary{cursor:pointer;font-size:12px;color:var(--blue);list-style:none;user-select:none;padding:4px 0}
+.cl-more[open] summary{margin-bottom:10px}
 </style>
 <script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script>
 </head><body>
@@ -45,7 +58,7 @@
 <script src="/js/pegasus-store.js"></script>
 <script src="/js/pegasus-api.js"></script>
 <script src="/js/pegasus-forms.js"></script>
-<script src="/js/pegasus-auth.js?v=20261020b"></script>
+<script src="/js/pegasus-auth.js?v=20261208a"></script>
 <script src="/js/pegasus-core.js?v=20261203g"></script>
 <script src="/js/pegasus-pages.js"></script>
 <script>
@@ -66,14 +79,16 @@ Pegasus.boot(async function(){
   if(!slug){ state('Nothing to claim','No profile was specified. Browse the realtor directory and find your listing.','<a class="btn btn-ghost" href="/realtors.html">Browse realtors</a>'); return; }
 
   function track(ev){ (window.PegTrackQ=window.PegTrackQ||[]).push([ev,{slug:slug}]); }
-  track('agent_claim_view');
+  track('claim_view');
   var back='/claim-realtor?agent='+encodeURIComponent(slug);
-  var pwLinks='<a style="text-decoration:underline" href="/signup.html?role=agent&next='+encodeURIComponent(back)+'">create a profile with a password</a> or <a style="text-decoration:underline" href="/signin.html?next='+encodeURIComponent(back)+'">sign in</a>';
+  var autoBack=back+'&auto=1';
+  var isAuto=qs.get('auto')==='1';
+  var pwLinks='<a style="text-decoration:underline" href="/signup.html?role=agent&next='+encodeURIComponent(autoBack)+'">create a profile with a password</a> or <a style="text-decoration:underline" href="/signin.html?next='+encodeURIComponent(autoBack)+'">sign in</a>';
 
   var c=null; try{ c=await window.PegSB.ready; }catch(e){ c=null; }
   var uid=null; if(c){ try{ var u=await c.auth.getUser(); uid=u&&u.data&&u.data.user&&u.data.user.id; }catch(e){} }
   if(!c){
-    try{ localStorage.setItem('pegasus.redirectAfterAuth',back); }catch(_){}
+    try{ localStorage.setItem('pegasus.redirectAfterAuth',autoBack); }catch(_){}
     state('Sign in to claim your profile','Claiming connects your listing to your Pegasus account. You can '+pwLinks+', and we’ll bring you right back.','',0);
     return;
   }
@@ -95,41 +110,72 @@ Pegasus.boot(async function(){
     '</ul>';
   }
 
-  // Signed out: work email → one-time sign-in link → back here → auto-submit.
+  var gSvg='<span class="cl-g-ico"><svg width="14" height="14" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.614z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg></span>';
+  var aSvg='<svg width="15" height="15" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
+
+  // Signed out: 1-click Google/Apple OR one-time sign-in link (works cross-device).
   if(!uid){
-    try{ localStorage.setItem('pegasus.redirectAfterAuth',back); }catch(_){}
-    track('agent_claim_signin_prompt');
+    try{ localStorage.setItem('pegasus.redirectAfterAuth',autoBack); }catch(_){}
+    track('claim_signin_prompt');
     show(
       steps(0)+
       '<div class="cl-eyebrow">Claim your profile</div>'+
       '<div class="cl-h1">Claim your Pegasus profile</div>'+
       agCard()+
-      '<div class="cl-sub">Claiming is free. Enter your email and we’ll send a one-time sign-in link — no password needed. Open it and your claim is submitted.</div>'+
+      '<div class="cl-sub">Claiming is free. Sign in with Google or Apple in 1 click, or enter your email for a passwordless link.</div>'+
+      '<div class="cl-oauth">'+
+        '<button type="button" class="cl-oauth-btn cl-oauth-pri" id="cl-google">'+gSvg+'<span>Continue with Google</span><span class="cl-fast">1 click</span></button>'+
+        '<button type="button" class="cl-oauth-btn cl-oauth-sec" id="cl-apple">'+aSvg+'<span>Continue with Apple</span></button>'+
+      '</div>'+
       '<div class="cl-hint">Use the email on your record and your claim is verified instantly. Otherwise a Pegasus admin reviews it, usually within one business day.</div>'+
-      '<label class="cl-label">Your email *</label>'+
+      '<div class="cl-div">or use email</div>'+
+      '<label class="cl-label" for="cl-email">Your email *</label>'+
       '<input id="cl-email" class="cl-input" type="email" autocomplete="email" placeholder="you@email.com">'+
-      '<label class="cl-label">Your name</label>'+
-      '<input id="cl-name" class="cl-input" type="text" autocomplete="name" placeholder="First and last name" value="'+esc(ag.full_name||'')+'">'+
-      '<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn btn-pri" id="cl-send">Email me a sign-in link</button>'+
+      '<details class="cl-more"><summary>+ Edit display name (pre-filled as '+esc(ag.full_name||'agent')+')</summary>'+
+        '<label class="cl-label" for="cl-name">Your name</label>'+
+        '<input id="cl-name" class="cl-input" type="text" autocomplete="name" placeholder="First and last name" value="'+esc(ag.full_name||'')+'">'+
+      '</details>'+
+      '<div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><button class="btn btn-pri" id="cl-send">Email me a 1-click sign-in link</button>'+
       '<a class="btn btn-ghost" href="/realtors.html">Back to directory</a></div>'+
-      '<div class="cl-note">Prefer a password? You can also '+pwLinks+'.</div>'
+      '<div class="cl-note">Works on any device — or '+pwLinks+'.</div>'
     );
+    async function startOAuth(provider, btn){
+      btn.disabled=true; var prev=btn.innerHTML; btn.textContent='Redirecting…';
+      try{
+        localStorage.setItem('pegasus.pendingAgentClaim',JSON.stringify({slug:slug,at:Date.now()}));
+        localStorage.setItem('pegasus.redirectAfterAuth',autoBack);
+        localStorage.setItem('pegasus.pendingRole','agent');
+      }catch(_){}
+      track('claim_link_sent');
+      try{
+        if(provider==='google') await PegAuth.signInWithGoogle({next:autoBack});
+        else await PegAuth.signInWithApple({next:autoBack});
+      }catch(err){
+        btn.disabled=false; btn.innerHTML=prev;
+        Pegasus.toast('!','var(--gold-dim)','Could not start sign-in',(err&&err.message)||'Please try email below.');
+      }
+    }
+    document.getElementById('cl-google').onclick=function(){ startOAuth('google', this); };
+    document.getElementById('cl-apple').onclick=function(){ startOAuth('apple', this); };
+    var emailInput=document.getElementById('cl-email');
+    if(emailInput) emailInput.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('cl-send').click(); } });
     document.getElementById('cl-send').onclick=async function(){
       var btn=this, em=(document.getElementById('cl-email').value||'').trim().toLowerCase();
-      var nm=(document.getElementById('cl-name').value||'').trim();
+      var nm=(document.getElementById('cl-name')&&document.getElementById('cl-name').value||ag.full_name||'').trim();
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ Pegasus.toast('!','var(--gold-dim)','Enter your email','We send the sign-in link there.'); return; }
       btn.disabled=true; btn.textContent='Sending…';
-      try{ localStorage.setItem('pegasus.pendingAgentClaim',JSON.stringify({slug:slug,at:Date.now()})); localStorage.setItem('pegasus.redirectAfterAuth',back); }catch(_){}
+      try{ localStorage.setItem('pegasus.pendingAgentClaim',JSON.stringify({slug:slug,at:Date.now()})); localStorage.setItem('pegasus.redirectAfterAuth',autoBack); }catch(_){}
       try{
         var meta={role:'agent'}; if(nm) meta.full_name=nm;
-        var rs=await c.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/auth-callback.html',data:meta}});
+        var cbUrl=(window.PegAuth&&PegAuth.callbackUrl)?PegAuth.callbackUrl(autoBack):(location.origin+'/auth-callback.html?next='+encodeURIComponent(autoBack));
+        var rs=await c.auth.signInWithOtp({email:em,options:{emailRedirectTo:cbUrl,data:meta}});
         if(rs && rs.error) throw rs.error;
-        track('agent_claim_link_sent');
-        state('Check your inbox','We sent a sign-in link to <b>'+esc(em)+'</b>. Open it <b>on this device</b> and you’ll come straight back here — your claim is then submitted automatically.<br><br>Nothing after a few minutes? Check spam, or '+pwLinks+'.','',1);
+        track('claim_link_sent');
+        state('Check your inbox','We sent a 1-click sign-in link to <b>'+esc(em)+'</b>. Open it on <b>any device</b> and you’ll come straight back here — your claim is then submitted automatically.<br><br>Nothing after a few minutes? Check spam, or '+pwLinks+'.','',1);
       }catch(err){
         console.error('[agent-claim] sign-in link failed:', err);
         Pegasus.toast('!','var(--gold-dim)','Could not send the link',(err&&err.message)||'Please try again in a minute.');
-        btn.disabled=false; btn.textContent='Email me a sign-in link';
+        btn.disabled=false; btn.textContent='Email me a 1-click sign-in link';
       }
     };
     return;
@@ -148,8 +194,8 @@ Pegasus.boot(async function(){
     c.rpc('create_agent_claim',{p_agent_id:ag.id}).then(function(rr){
       if(rr && rr.error) throw rr.error;
       var st=(rr&&rr.data&&rr.data.status)||'pending';
-      if(st==='approved'){ track('agent_claim_done'); state('Your profile is yours', 'Verified. Here’s how to get the most from your listing:', mineCta(), 2); }
-      else{ track('agent_claim_submit'); state('Claim submitted','Thanks — your claim for <b>'+esc(ag.full_name)+'</b> is with our review team, usually within one business day. You’ll be able to edit your listing once it’s approved.','<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-pri" href="/realtors.html">Browse directory</a></div>',1); }
+      if(st==='approved'){ track('claim_done'); state('Your profile is yours', 'Verified. Here’s how to get the most from your listing:', mineCta(), 2); }
+      else{ track('claim_submit'); state('Claim submitted','Thanks — your claim for <b>'+esc(ag.full_name)+'</b> is with our review team, usually within one business day. You’ll be able to edit your listing once it’s approved.','<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-pri" href="/realtors.html">Browse directory</a></div>',1); }
     }).catch(function(err){
       console.error('[agent-claim] submit failed:', err);
       Pegasus.toast('!','var(--gold-dim)','Could not submit',(err&&err.message)||'Please try again in a minute.');
@@ -170,9 +216,9 @@ Pegasus.boot(async function(){
   }
   renderForm();
 
-  // Back from the emailed sign-in link: finish the claim automatically.
+  // Back from Google/Apple or emailed sign-in link (same-device OR cross-device ?auto=1).
   var pend=null; try{ pend=JSON.parse(localStorage.getItem('pegasus.pendingAgentClaim')||'null'); }catch(_){}
-  if(pend && pend.slug===slug && Date.now()-(pend.at||0) < 2*86400000){
+  if((pend && pend.slug===slug && Date.now()-(pend.at||0) < 2*86400000) || isAuto){
     try{ localStorage.removeItem('pegasus.pendingAgentClaim'); }catch(_){}
     submit();
   }

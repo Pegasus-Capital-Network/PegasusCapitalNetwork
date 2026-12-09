@@ -10,7 +10,7 @@
 <script src="/js/pegasus-store.js"></script>
 <script src="/js/pegasus-api.js"></script>
 <script src="/js/pegasus-forms.js"></script>
-<script src="/js/pegasus-auth.js?v=20261020b"></script>
+<script src="/js/pegasus-auth.js?v=20261208a"></script>
 <script src="/js/pegasus-core.js?v=20261203g"></script>
 <script src="/js/pegasus-billing.js"></script>
 <script src="/js/pegasus-pages.js"></script>
@@ -248,16 +248,27 @@ Pegasus.mountPublic('');
       hubDest = '/feed';
     }
 
-    /* ── Check for deep link (user was heading somewhere before login) ── */
-    var deepLink = '';
+    /* ── Check for deep link (cross-device ?next= query param OR same-device localStorage) ── */
+    function safeNextPath(raw){
+      if (window.PegAuth && typeof PegAuth.safeNext === 'function') return PegAuth.safeNext(raw);
+      var s = String(raw || '').trim();
+      if (!s || s.charAt(0) !== '/' || s.indexOf('//') === 0 || s.indexOf('\\') !== -1) return '';
+      if (/^\/(signin|signup|auth-callback|forgot-password|reset-password)(\.html)?([/?#]|$)/i.test(s)) return '';
+      if (s === '/' || s === '/index.html') return '';
+      return s;
+    }
+    var urlNext = safeNextPath(_qs.get('next') || '');
+    var urlClaim = (_qs.get('claim') || '').trim();
+    if (!urlNext && urlClaim && /^[a-z0-9][a-z0-9-]{0,120}$/i.test(urlClaim)) {
+      urlNext = '/claim?presence=' + encodeURIComponent(urlClaim) + '&auto=1';
+    }
+    var storedNext = '';
     try {
-      deepLink = localStorage.getItem('pegasus.redirectAfterAuth') || '';
-      if (deepLink) localStorage.removeItem('pegasus.redirectAfterAuth');
+      storedNext = safeNextPath(localStorage.getItem('pegasus.redirectAfterAuth') || '');
+      localStorage.removeItem('pegasus.redirectAfterAuth');
     } catch(_) {}
-    /* Only honor deep links to protected app pages, not auth pages */
-    var isValidDeep = deepLink && deepLink.startsWith('/') &&
-      !deepLink.startsWith('/signin') && !deepLink.startsWith('/signup') &&
-      !deepLink.startsWith('/auth-callback') && deepLink !== '/' && deepLink !== '/index.html';
+    var deepLink = urlNext || storedNext;
+    var isValidDeep = !!deepLink;
 
     if (redeemed && redeemed.ok) {
       var w = (window.PegAccessOnboarding
@@ -272,18 +283,22 @@ Pegasus.mountPublic('');
       welcomeBody = 'Your access is active. Opening your profile…';
     } else {
       dest = isValidDeep ? deepLink : hubDest;
+      if (isValidDeep && /^\/claim(-realtor)?(\?|$)/.test(dest)) {
+        welcomeBody = 'Taking you straight back to complete your claim…';
+      }
     }
 
+    var safeHref = String(dest || '/feed').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
     // Auto-forward after a short beat so the user sees they’ve been recognized.
     show('<div class="auth-card"><div class="auth-body" style="text-align:center;padding:44px 32px">'
       + '<div style="width:56px;height:56px;border-radius:14px;background:var(--green-dim);border:1px solid rgba(13,184,122,0.25);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 18px">\u2713</div>'
       + '<div class="auth-title">' + welcomeTitle + '</div>'
       + '<p class="sub" style="margin:8px auto 14px;text-align:center">' + welcomeBody + '</p>'
       + tierLine
-      + '<a class="btn btn-pri" style="width:100%;justify-content:center" href="' + dest + '">Continue \u2192</a>'
+      + '<a class="btn btn-pri" style="width:100%;justify-content:center" href="' + safeHref + '">Continue \u2192</a>'
       + '</div></div>');
 
-    setTimeout(function(){ location.href = dest; }, 900);
+    setTimeout(function(){ location.href = dest; }, isValidDeep && /^\/claim(-realtor)?(\?|$)/.test(dest) ? 500 : 900);
 
   } catch (e) {
     show('<div class="auth-card"><div class="auth-body" style="text-align:center;padding:44px 32px">'
