@@ -129,45 +129,62 @@ function fmtUsdLong(n){
 //     verify_domain } — labels empty when ranked but not an award honoree.
 // Campaign tag on links to public pages (never on /yes or /unsubscribe, which
 // carry the token), so site analytics (migration 101) can attribute visits.
-// Founding offer (migration 104) — mentioned only while spots remain; set once per run.
+// Founding offer (migration 104) & live page views — refreshed once per run.
 let PERK_SPOTS = 0;
-function perkLine(){ return PERK_SPOTS > 0 ? " The first 50 companies to claim their page are Featured free for 60 days at the top of their directory and search results." : ""; }
+let VIEW_COUNTS = new Map();
+let LIVE_DEALS_COUNT = 0;
+function perkLine(spots){
+  const n = spots == null ? PERK_SPOTS : Number(spots) || 0;
+  return n > 0 ? " The first 50 companies to claim their page are Featured free for 60 days at the top of their directory and search results ("+n+" spots left)." : "";
+}
+function viewsFor(slug, opts){
+  if(opts && opts.views != null) return Number(opts.views) || 0;
+  return slug ? (VIEW_COUNTS.get(slug) || 0) : 0;
+}
+function liveDealsCount(opts){
+  if(opts && opts.liveDeals != null) return Number(opts.liveDeals) || 0;
+  return LIVE_DEALS_COUNT || 0;
+}
 function utm(url, r){ return url+(url.indexOf("?")>=0?"&":"?")+"utm_source=email&utm_medium=outreach&utm_campaign="+encodeURIComponent(r.source||"outreach"); }
-function buildAwardEmail(r, footer, unsub){
+function buildAwardEmail(r, footer, unsub, opts){
   const m = r.metadata||{}, a = m.award||{}, co = r.company||"your company";
   const slug = m.presence_slug, rank = fmtInt(a.rank);
   const labels = Array.isArray(a.labels) ? a.labels.filter(Boolean) : [];
   const vol = fmtUsdLong(a.volume_usd), cnt = Number(a.count)>0 ? fmtInt(a.count) : "";
+  const views = viewsFor(slug, opts);
   const greet = m.mailbox==="direct" && firstName(r) ? "Hi "+firstName(r)+"," : "Hello,";
   const fact = "In 2025, "+co+" originated "+(vol||"its mortgage volume")+(cnt?" across "+cnt+" loans":"")+
     ", according to public Home Mortgage Disclosure Act (HMDA) data. That places it #"+rank+" among U.S. mortgage lenders by origination volume.";
+  const viewLine = views >= 3 ? "\n\nYour company page on Pegasus was viewed "+fmtInt(views)+" times in the last 30 days by borrowers, brokers, and capital partners." : "";
   const claim = co+" also has a free page on Pegasus Capital Network: "+utm(ORIGIN+"/business/"+slug, r)+"\n"+
-    "Anyone on your team can claim it and keep the details current"+(a.verify_domain ? ". Sign in with an @"+a.verify_domain+" email address and the claim is verified instantly" : "")+"."+perkLine()+" Claim it here:\n"+
+    "Claim it in 1 click with Google, Apple, or your work email (no password required)"+(a.verify_domain ? " — accounts on @"+a.verify_domain+" are verified instantly" : "")+"."+perkLine(opts&&opts.perkSpots)+" Claim it here:\n"+
     utm(ORIGIN+"/claim?presence="+encodeURIComponent(slug), r);
+  const dealsLine = "You can also browse live anonymized borrower scenarios seeking quotes at "+utm(ORIGIN+"/deals", r)+" (zero referral or brokerage fees).";
   const about = "Pegasus Capital Network (pegasuscapitalnetwork.com) is a professional network for real estate developers, lenders, brokers, and capital partners. The ranking reflects 2025 origination volume reported under HMDA, aggregated by Pegasus; it is not a paid listing.";
   let subject, body;
   if(labels.length){
     subject = co+" named to Pegasus Top Lenders 2025 (#"+rank+")";
     body = greet+"\n\nCongratulations — "+co+" has been named to Pegasus Top Lenders 2025, our recognition of the largest U.S. mortgage lenders:\n"+
-      labels.map(l=>"  • "+l).join("\n")+"\n\n"+fact+"\n\n"+
+      labels.map(l=>"  • "+l).join("\n")+"\n\n"+fact+viewLine+"\n\n"+
       "Your honoree page has the official award badge for your website and a ready-to-use press release:\n"+utm(ORIGIN+"/awards/top-lenders-2025/"+encodeURIComponent(slug), r)+"\n"+
-      "The badge and press materials are free to use. No membership or payment is required.\n\n"+claim+"\n\n"+about+"\n\n"+footer;
+      "The badge and press materials are free to use. No membership or payment is required.\n\n"+claim+"\n\n"+dealsLine+"\n\n"+about+"\n\n"+footer;
   } else {
     subject = co+" ranked #"+rank+" among U.S. mortgage lenders (2025)";
-    body = greet+"\n\n"+fact+"\n\n"+
-      "The full ranking and a free \"Ranked by Pegasus\" badge for your website are here:\n"+utm(ORIGIN+"/rankings/badge/"+encodeURIComponent(slug), r)+"\n\n"+claim+"\n\n"+about+"\n\n"+footer;
+    body = greet+"\n\n"+fact+viewLine+"\n\n"+
+      "The full ranking and a free \"Ranked by Pegasus\" badge for your website are here:\n"+utm(ORIGIN+"/rankings/badge/"+encodeURIComponent(slug), r)+"\n\n"+claim+"\n\n"+dealsLine+"\n\n"+about+"\n\n"+footer;
   }
   return { subject, text: body, unsub };
 }
 // Scenario match: a borrower's file fits this (unclaimed) lender's stated
 // appetite. We never reveal the borrower; the lender claims the page to see
 // matching scenarios and respond. Minimal, one-time, opt-out in the footer.
-function buildScenarioInvite(r, footer, unsub){
+function buildScenarioInvite(r, footer, unsub, opts){
   const m = r.metadata||{}, co = r.company||"your firm", slug = m.presence_slug;
   const claim = utm(ORIGIN+"/claim?presence="+encodeURIComponent(slug), r);
   const page = utm(ORIGIN+"/business/"+slug, r);
+  const deals = utm(ORIGIN+"/deals", r);
   const subject = "A borrower on Pegasus matches "+co+"'s lending";
-  const body = "Hello,\n\nA borrower on Pegasus Capital Network submitted a financing scenario that lines up with what "+co+" lends on, based on the public information on your website. We can't share the borrower's details until "+co+" is on the platform and both sides agree to connect.\n\n"+co+" has a free page here: "+page+"\nClaim it to see matching scenarios and respond to the ones that fit."+perkLine()+" Claim it here:\n"+claim+"\n\nPegasus is a professional network for lenders, borrowers and brokers. It charges no referral or success fees, and lenders quote each file directly. An appetite match is a signal, not an approval.\n\n"+footer;
+  const body = "Hello,\n\nA borrower on Pegasus Capital Network submitted a financing scenario that lines up with what "+co+" lends on, based on the public information on your website. We can't share the borrower's details until "+co+" is on the platform and both sides agree to connect.\n\n"+co+" has a free page here: "+page+"\nClaim it in 1 click with Google, Apple, or your work email (no password needed) to view matching scenarios and respond directly."+perkLine(opts&&opts.perkSpots)+" Claim it here:\n"+claim+"\n\nYou can also preview anonymized open borrower requests on Live Deals:\n"+deals+"\n\nPegasus is a professional network for lenders, borrowers and brokers. It charges no referral or success fees, and lenders quote each file directly. An appetite match is a signal, not an approval.\n\n"+footer;
   return { subject, text: body, unsub };
 }
 // Realtor invite (warm list from the WCCM CRM). Personal, one email each, with
@@ -176,42 +193,63 @@ function buildRealtorEmail(r){
   const m=r.metadata||{}, f=firstName(r)||"there";
   const unsub = ORIGIN+"/unsubscribe?t="+r.token;
   const claim = utm(ORIGIN+"/claim-realtor?agent="+encodeURIComponent(m.agent_slug||""), r);
+  const calcs = utm(ORIGIN+"/calculators", r);
   const subject = (firstName(r)?firstName(r)+", your":"Your")+" Pegasus agent profile is ready to claim";
   const text =
     "Hi "+f+",\n\n"+
     "You're listed in the Pegasus Capital Network real estate directory — we built a profile for you from public information, and it's live now.\n\n"+
-    "Claiming it is free and takes about a minute:\n"+
+    "Claiming it is free and takes 15 seconds with 1-click Google, Apple, or email sign-in (no password needed):\n"+
     "  - It already exists: nothing to set up from scratch.\n"+
-    "  - You control it: add your photo and specialties, fix your brokerage and title, and choose whether your contact details show publicly.\n"+
-    "  - You get found: clients, lenders and capital partners search the network to find agents.\n\n"+
-    "Find and claim your profile here:\n"+claim+"\n\n"+
+    "  - You control it: add your photo and specialties, update your brokerage, and choose what contact details show publicly.\n"+
+    "  - Investor tools included: share our free DSCR, Fix & Flip, Bridge, and Construction calculators with clients ("+calcs+") and connect deals directly to active lenders.\n\n"+
+    "Claim your profile here:\n"+claim+"\n\n"+
     "Pegasus Capital Network (pegasuscapitalnetwork.com) is a professional network for real estate, lending and capital.\n\n"+
     "Best regards,\nPegasus Capital Network\n\n"+
     "You are receiving this one-time note because you're listed in the Pegasus real estate directory. We will not follow up unless you reply.\n"+ADDRESS+"\nUnsubscribe: "+unsub;
   return { subject, text, unsub };
 }
-function buildEmail(r){
+function buildEmail(r, opts){
   const m = r.metadata||{};
   if(m.kind==="realtor" && m.agent_slug) return buildRealtorEmail(r);
-  const page = m.presence_slug ? utm(ORIGIN+"/business/"+m.presence_slug, r) : null;
+  const slug = m.presence_slug || "";
+  const page = slug ? utm(ORIGIN+"/business/"+slug, r) : null;
+  const claimUrl = slug ? utm(ORIGIN+"/claim?presence="+encodeURIComponent(slug), r) : null;
   const unsub = ORIGIN+"/unsubscribe?t="+r.token;
   const domain = m.source_domain || String(r.email.split("@")[1]||"");
-  const intro = "I'm reaching out from Pegasus Capital Network (pegasuscapitalnetwork.com), a professional network for real estate developers, lenders, brokers, and capital partners. Our directory covers more than 2,400 companies in more than 80 countries, including the largest U.S. mortgage lenders, ranked by 2025 origination volume, and members share deals, projects, market views, and events in a shared network feed.";
-  const pageLine = page ? "We've added a page for "+r.company+", based on the public information on your website: "+page+" — it's free to claim and manage. Your marketing or business-development team can keep it current and use it as a shareable company profile."+perkLine() : "";
+  const views = viewsFor(slug, opts);
+  const cat = String(m.cat_label||"").toLowerCase();
+  const isLender = /lender|credit|mortgage|bank|broker|capital/.test(cat);
+  const dealsN = liveDealsCount(opts);
+  const intro = "Pegasus Capital Network (pegasuscapitalnetwork.com) connects 2,900+ real estate lenders, developers, brokers, and capital partners — including U.S. mortgage lenders ranked by 2025 HMDA origination volume, live borrower financing requests, and instant lender matching (zero referral fees).";
+  const viewsHook = views >= 3
+    ? "Your company page for "+(r.company||"your team")+" on Pegasus was viewed "+fmtInt(views)+" times in the last 30 days by borrowers, brokers, and capital partners."
+    : "";
+  const pageLine = page
+    ? (viewsHook ? viewsHook+"\n" : "We've built a free public profile for "+(r.company||"your company")+" from your website: ")+page+"\n"+
+      "Claim it free in 1 click with Google, Apple, or your work email (no password needed) to update your programs and receive direct inquiries:"+perkLine(opts&&opts.perkSpots)+"\n"+claimUrl
+    : "";
+  const valueHook = isLender
+    ? "Browse "+(dealsN>0 ? fmtInt(dealsN)+" open anonymized borrower deals" : "open anonymized borrower deals")+" seeking terms right now: "+utm(ORIGIN+"/deals", r)
+    : "Run free DSCR, Fix & Flip, Bridge, or Construction deal numbers and match with active lenders in 60 seconds: "+utm(ORIGIN+"/calculators", r);
   const footer = "Best regards,\nPegasus Capital Network\n\nYou are receiving this one-time note because this address is published on "+domain+" as a business contact. We will not follow up unless you reply.\n"+ADDRESS+"\nUnsubscribe: "+unsub;
-  if(m.scenario_match && m.presence_slug) return buildScenarioInvite(r, footer, unsub);
-  if(m.award && Number(m.award.rank) >= 1 && m.presence_slug) return buildAwardEmail(r, footer, unsub);
+  if(m.scenario_match && slug) return buildScenarioInvite(r, footer, unsub, opts);
+  if(m.award && Number(m.award.rank) >= 1 && slug) return buildAwardEmail(r, footer, unsub, opts);
   let subject, text;
   if(m.mailbox === "direct"){
     const f = firstName(r);
-    subject = (r.company ? r.company+" on " : "")+"Pegasus Capital Network";
-    text = "Hi "+(f||"there")+",\n\n"+intro+"\n\n"+whyLine(r)+"\n\n"+(pageLine?pageLine+"\n\n":"")+
-      "If you'd like, we can also set up a free personal profile for you. Confirm here and we'll email you a private link to review it (nothing goes live until you approve it):\n"+ORIGIN+"/yes?t="+r.token+"\n\nNot interested? Simply ignore this email.\n\n"+footer;
+    subject = views >= 3 && r.company
+      ? r.company+" on Pegasus ("+fmtInt(views)+" views in the last 30 days)"
+      : (r.company ? r.company+" — free profile & deal flow on Pegasus" : "Pegasus Capital Network");
+    text = "Hi "+(f||"there")+",\n\n"+(pageLine ? pageLine+"\n\n" : "")+whyLine(r)+"\n\n"+valueHook+"\n\n"+intro+"\n\n"+
+      "Prefer a free personal profile as well? Confirm in one click here and we'll send a private preview link (nothing goes live until you approve it):\n"+ORIGIN+"/yes?t="+r.token+"\n\nNot interested? Simply ignore this email.\n\n"+footer;
   } else {
     const name = String(r.full_name||"").trim(), title = String(m.title||"").trim();
-    subject = (name ? "For "+name+" — " : "")+(r.company||"Your company")+" on Pegasus Capital Network";
-    text = "Hello,\n\n"+(name ? "Could you please pass this note to "+name+(title?", "+title:"")+"? Thank you.\n\n"+firstName(r)+" — " : "")+intro+"\n\n"+whyLine(r)+"\n\n"+(pageLine?pageLine+"\n\n":"")+
-      "Prefer a personal profile? Create one for free: "+utm(ORIGIN+"/signup.html", r)+" — or simply reply to this email.\n\n"+footer;
+    subject = views >= 3 && r.company
+      ? (name ? "For "+name+" — " : "")+r.company+" on Pegasus ("+fmtInt(views)+" views in 30 days)"
+      : (name ? "For "+name+" — " : "")+(r.company||"Your company")+" on Pegasus Capital Network";
+    text = "Hello,\n\n"+(name ? "Could you please pass this note to "+name+(title?", "+title:"")+"? Thank you.\n\n"+firstName(r)+" — " : "")+
+      (pageLine ? pageLine+"\n\n" : "")+whyLine(r)+"\n\n"+valueHook+"\n\n"+intro+"\n\n"+
+      "Prefer a personal profile? Create one free in 1 click: "+utm(ORIGIN+"/signup.html", r)+" — or simply reply to this email.\n\n"+footer;
   }
   return { subject, text, unsub };
 }
@@ -234,6 +272,8 @@ exports.handler = async () => {
   try{
     const s = await loadSettings();
     try{ const n = await sb("/rest/v1/rpc/founding_perk_spots_left", { method:"POST", body:"{}" }); PERK_SPOTS = Number(n)||0; }catch(_){ PERK_SPOTS = 0; }
+    try{ LIVE_DEALS_COUNT = await count("/rest/v1/financing_requests?select=id&status=eq.open"); }catch(_){ LIVE_DEALS_COUNT = 0; }
+    VIEW_COUNTS = new Map();
     if(!s || !s.source){ out.reason="no settings"; return done(out); }
     const sources = [...new Set([].concat(s.priority_sources||[], s.source).filter(x=>/^[a-z0-9_-]+$/i.test(String(x||""))))];
     out.health = await checkDeliveries(sources);
@@ -274,11 +314,18 @@ exports.handler = async () => {
     // warmest prospects (and see "viewed N times" on their page).
     let viewedFirst = [];
     try{
-      const viewed = await sb("/rest/v1/rpc/outreach_viewed_slugs", { method:"POST", body: JSON.stringify({ p_days:30, p_limit:150 }) });
-      const slugs = (viewed||[]).map(v=>String(v.slug||"")).filter(x=>/^[a-z0-9][a-z0-9-]*$/.test(x));
+      const viewed = await sb("/rest/v1/rpc/outreach_viewed_slugs", { method:"POST", body: JSON.stringify({ p_days:30, p_limit:200 }) });
+      const slugs = [];
+      for(const v of (viewed||[])){
+        const sl = String(v.slug||"");
+        if(/^[a-z0-9][a-z0-9-]*$/.test(sl)){
+          slugs.push(sl);
+          if(Number(v.views) > 0) VIEW_COUNTS.set(sl, Number(v.views));
+        }
+      }
       if(slugs.length){
         viewedFirst = await sb("/rest/v1/pn_invite_consent?select=id,token,email,full_name,company,state,source,metadata&source=eq."+encodeURIComponent(s.source)+
-          "&status=eq.invited&last_sent_at=is.null&metadata->>presence_slug=in.("+slugs.join(",")+")&order=priority.asc.nullslast,created_at.asc&limit=200") || [];
+          "&status=eq.invited&last_sent_at=is.null&metadata->>presence_slug=in.("+slugs.slice(0,150).join(",")+")&order=priority.asc.nullslast,created_at.asc&limit=200") || [];
         const rank = new Map(slugs.map((x,i)=>[x,i]));
         viewedFirst.sort((a,b)=>(rank.get((a.metadata||{}).presence_slug)??999)-(rank.get((b.metadata||{}).presence_slug)??999));
       }
