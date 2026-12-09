@@ -318,3 +318,98 @@ test('Growth 2: Calculators SEO page, Scenario Intake prefill, and Request Terms
   const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   assert.ok(sm.includes('https://pegasuscapitalnetwork.com/calculators/dscr'));
 });
+
+test('Growth 3: outreach-sender templates use real 30d views, 1-click Google claim, and Live Deals / Calculator hooks', async () => {
+  const mod = await import('../netlify/functions/outreach-sender.js');
+  const buildEmail = mod._buildEmail || (mod.default && mod.default._buildEmail);
+  assert.equal(typeof buildEmail, 'function');
+
+  // 1. Viewed lender (direct mailbox) gets real view count in subject & opener + direct /claim + /deals
+  const lenderMail = buildEmail(
+    {
+      token: 'tok-123',
+      email: 'alex@apexcapital.com',
+      full_name: 'Alex Morgan',
+      company: 'Apex Capital',
+      state: 'United States',
+      source: 'global_2026_10',
+      metadata: {
+        mailbox: 'direct',
+        first_name: 'Alex',
+        cat_label: 'Private Lender',
+        presence_slug: 'apex-capital',
+        source_domain: 'apexcapital.com',
+      },
+    },
+    { views: 24, perkSpots: 42, liveDeals: 5 }
+  );
+  assert.match(lenderMail.subject, /24 views in the last 30 days/);
+  assert.match(lenderMail.text, /viewed 24 times in the last 30 days/);
+  assert.match(lenderMail.text, /\/claim\?presence=apex-capital/);
+  assert.match(lenderMail.text, /1 click with Google/);
+  assert.match(lenderMail.text, /\/deals\?/);
+  assert.match(lenderMail.text, /42 spots left/);
+  assert.match(lenderMail.text, /\/yes\?t=tok-123/);
+
+  // 2. Developer / non-lender gets free calculators hook instead of lender deals hook
+  const devMail = buildEmail(
+    {
+      token: 'tok-456',
+      email: 'info@skylinebuild.com',
+      full_name: 'Jordan Lee',
+      company: 'Skyline Builders',
+      state: 'United States',
+      source: 'global_2026_10',
+      metadata: {
+        mailbox: 'shared',
+        cat_label: 'Real Estate Developer',
+        presence_slug: 'skyline-builders',
+        source_domain: 'skylinebuild.com',
+      },
+    },
+    { views: 0, perkSpots: 42 }
+  );
+  assert.match(devMail.text, /\/calculators\?/);
+  assert.match(devMail.text, /\/claim\?presence=skyline-builders/);
+  assert.ok(!devMail.text.includes('/yes?t='), 'shared mailbox never gets personal /yes link');
+
+  // 3. HMDA 2025 Award honoree gets badge + 30d views + 1-click Google claim + Live Deals
+  const awardMail = buildEmail(
+    {
+      token: 'tok-789',
+      email: 'ceo@primebank.com',
+      full_name: 'Sam Patel',
+      company: 'Prime Bank',
+      source: 'award_2026_10',
+      metadata: {
+        mailbox: 'direct',
+        presence_slug: 'prime-bank',
+        award: {
+          rank: 18,
+          volume_usd: 4200000000,
+          count: 9100,
+          labels: ['Top 100 U.S. Mortgage Lenders 2025 (#18)'],
+          verify_domain: 'primebank.com',
+        },
+      },
+    },
+    { views: 15, perkSpots: 40 }
+  );
+  assert.match(awardMail.subject, /Top Lenders 2025 \(#18\)/);
+  assert.match(awardMail.text, /viewed 15 times in the last 30 days/);
+  assert.match(awardMail.text, /\/awards\/top-lenders-2025\/prime-bank/);
+  assert.match(awardMail.text, /1 click with Google/);
+  assert.match(awardMail.text, /\/deals\?/);
+
+  // 4. Realtor gets 1-click Google/Apple claim + investor calculators link
+  const realtorMail = buildEmail({
+    token: 'tok-999',
+    email: 'jane@realty.com',
+    full_name: 'Jane Doe',
+    source: 'realtor_2026_11',
+    metadata: { kind: 'realtor', agent_slug: 'jane-doe' },
+  });
+  assert.match(realtorMail.text, /\/claim-realtor\?agent=jane-doe/);
+  assert.match(realtorMail.text, /1-click Google, Apple/);
+  assert.match(realtorMail.text, /\/calculators\?/);
+});
