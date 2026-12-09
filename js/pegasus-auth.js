@@ -5,11 +5,24 @@
   const SB = window.PegSB; const C = window.PEG_CONFIG;
   async function client(){ return await SB.ready; }
 
-  async function signUp({email,password,full_name,role,access_code,headline,location}){
-    const sb = await client(); if(!sb) throw new Error('Auth unavailable');
-    const redirectTo = (typeof window!=='undefined' && window.location && window.location.origin)
+  function safeNext(raw){
+    const s = String(raw || '').trim();
+    if(!s || s.charAt(0) !== '/' || s.indexOf('//') === 0 || s.indexOf('\\') !== -1) return '';
+    if(/^\/(signin|signup|auth-callback|forgot-password|reset-password)(\.html)?([/?#]|$)/i.test(s)) return '';
+    if(s === '/' || s === '/index.html') return '';
+    return s;
+  }
+  function callbackUrl(next){
+    const base = (typeof window!=='undefined' && window.location && window.location.origin)
       ? window.location.origin + '/auth-callback.html'
       : 'https://pegasuscapitalnetwork.com/auth-callback.html';
+    const safe = safeNext(next);
+    return safe ? (base + '?next=' + encodeURIComponent(safe)) : base;
+  }
+
+  async function signUp({email,password,full_name,role,access_code,headline,location,next}){
+    const sb = await client(); if(!sb) throw new Error('Auth unavailable');
+    const redirectTo = callbackUrl(next);
     const meta = { full_name, role };
     if(access_code) meta.access_code = access_code;
     /* Small-profile onboarding: carry the one-line focus + optional location
@@ -56,22 +69,18 @@
     }catch(e){}
     location.replace('/');
   }
-  async function signInWithGoogle(){
+  async function signInWithGoogle(opts){
     const sb = await client(); if(!sb) throw new Error('Auth unavailable');
-    const redirectTo = (typeof window!=='undefined' && window.location && window.location.origin)
-      ? window.location.origin + '/auth-callback.html'
-      : 'https://pegasuscapitalnetwork.com/auth-callback.html';
+    const redirectTo = callbackUrl(opts && opts.next);
     const { data, error } = await sb.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: redirectTo }
     });
     if(error) throw error; return data;
   }
-  async function signInWithApple(){
+  async function signInWithApple(opts){
     const sb = await client(); if(!sb) throw new Error('Auth unavailable');
-    const redirectTo = (typeof window!=='undefined' && window.location && window.location.origin)
-      ? window.location.origin + '/auth-callback.html'
-      : 'https://pegasuscapitalnetwork.com/auth-callback.html';
+    const redirectTo = callbackUrl(opts && opts.next);
     const { data, error } = await sb.auth.signInWithOAuth({
       provider: 'apple',
       options: { redirectTo: redirectTo }
@@ -90,5 +99,5 @@
     if(!s){ if(C.ALLOW_DEMO_FALLBACK) return null; location.href='/'; }
     return s;
   }
-  window.PegAuth = { signUp, signIn, signOut, signInWithGoogle, signInWithApple, getSession, onChange, requireAuth };
+  window.PegAuth = { signUp, signIn, signOut, signInWithGoogle, signInWithApple, getSession, onChange, requireAuth, safeNext, callbackUrl };
 })();

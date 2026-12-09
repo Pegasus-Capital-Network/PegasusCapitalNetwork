@@ -6,6 +6,17 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#08111C">
 <script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script>
+<style>
+.su-perks{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 12px;margin:10px auto 0;padding:0;list-style:none;font-size:11.5px;color:var(--text2)}
+.su-perks li:before{content:'✓ ';color:var(--green);font-weight:600}
+.su-oauth-pri{width:100%;justify-content:center;gap:10px;margin-bottom:10px;background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important;box-shadow:0 6px 18px rgba(35,95,166,.22)}
+.su-oauth-pri:hover{filter:brightness(1.06)}
+.su-g-ico{width:22px;height:22px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+.su-fast{font-size:10px;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff}
+.su-magic-row{text-align:center;margin:10px 0 2px}
+.su-magic-btn{background:none;border:0;padding:4px 6px;color:var(--blue);font-size:12px;font-family:var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.su-magic-btn:hover{opacity:.85}
+</style>
 </head><body class="auth-blue">
 <script src="/js/pegasus-config.js?v=20261021a"></script>
 <script src="/js/pegasus-supabase.js"></script>
@@ -16,20 +27,22 @@
 <script src="/js/pegasus-store.js"></script>
 <script src="/js/pegasus-api.js"></script>
 <script src="/js/pegasus-forms.js"></script>
-<script src="/js/pegasus-auth.js?v=20261020b"></script>
+<script src="/js/pegasus-auth.js?v=20261208a"></script>
 <script src="/js/pegasus-core.js?v=20261203g"></script>
 <script src="/js/pegasus-billing.js"></script>
 <script src="/js/pegasus-pages.js"></script>
 <script src="/js/access/access-validate.js"></script>
 <div class="auth-wrap"><div class="auth-card">
-  <div class="auth-head"><div class="auth-mark"><img src="/assets/brand/pegasus-symbol.svg" alt="Pegasus" style="width:32px;height:32px;object-fit:contain"></div><div class="auth-title">Create your free account</div><div class="auth-sub">Build your professional presence in under a minute. No invitation required.</div></div>
+  <div class="auth-head"><div class="auth-mark"><img src="/assets/brand/pegasus-symbol.svg" alt="Pegasus" style="width:32px;height:32px;object-fit:contain"></div><div class="auth-title">Create your free account</div><div class="auth-sub">Join in seconds — no credit card or invitation required.</div><ul class="su-perks"><li>Free forever</li><li>2,900+ verified firms</li><li>AI lender match in 60s</li></ul></div>
   <div id="foundingScar" style="display:none;margin:0 auto 4px;text-align:center;font-size:12px;font-weight:600;color:#9a7b3f;background:rgba(154,123,63,.08);border:1px solid rgba(154,123,63,.25);border-radius:999px;padding:6px 14px;max-width:max-content"></div>
   <script>(async function(){try{var sb=await window.PegSB.ready;var r=await sb.rpc('founding_perk_spots_left');var n=(r&&!r.error)?r.data:null;if(n!=null&&n>0){var el=document.getElementById('foundingScar');if(el){el.textContent='★ Founding Member access — only '+n+' spots left';el.style.display='block';}}}catch(e){}})();</script>
   <div class="auth-body" id="signup-form">
-    <button class="btn btn-ghost" id="goGoogle" style="width:100%;justify-content:center;gap:10px;margin-bottom:14px" onclick="doGoogleSignup()"><svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.614z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg><span>Continue with Google</span></button>    <button class="btn btn-ghost" id="goApple" style="width:100%;justify-content:center;gap:10px;margin-bottom:14px" onclick="doAppleSignup()"><svg width="16" height="16" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Continue with Apple</span></button>    <div class="divider" style="margin:14px 0 16px">OR USE EMAIL</div>
-    <div class="field"><label class="label" for="nm">Your name</label><input class="input" id="nm" maxlength="80" placeholder="Jordan Maxwell"></div>
-    <div class="field"><label class="label" for="em">Email</label><input class="input" id="em" maxlength="120" placeholder="you@email.com"></div>
-    <div class="field"><label class="label" for="pw">Create a password</label><div class="pw-wrap"><input class="input" type="password" id="pw" placeholder="At least 8 characters"><button class="pw-toggle" type="button" aria-label="Show password" title="Show password">👁</button></div></div>
+    <button class="btn su-oauth-pri" id="goGoogle" type="button" onclick="doGoogleSignup()"><span class="su-g-ico"><svg width="14" height="14" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.614z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg></span><span>Continue with Google</span><span class="su-fast">1 click</span></button>
+    <button class="btn btn-ghost" id="goApple" type="button" style="width:100%;justify-content:center;gap:10px;margin-bottom:14px" onclick="doAppleSignup()"><svg width="16" height="16" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Continue with Apple</span></button>
+    <div class="divider" style="margin:14px 0 16px">OR USE EMAIL</div>
+    <div class="field"><label class="label" for="nm">Your name</label><input class="input" id="nm" maxlength="80" autocomplete="name" placeholder="Jordan Maxwell"></div>
+    <div class="field"><label class="label" for="em">Email</label><input class="input" id="em" type="email" maxlength="120" autocomplete="email" placeholder="you@email.com"></div>
+    <div class="field"><label class="label" for="pw">Create a password</label><div class="pw-wrap"><input class="input" type="password" id="pw" autocomplete="new-password" placeholder="At least 8 characters"><button class="pw-toggle" type="button" aria-label="Show password" title="Show password">👁</button></div></div>
     <details id="moreFields" style="margin:0 0 12px"><summary style="cursor:pointer;font-size:12.5px;color:var(--blue);list-style:none;user-select:none">+ Add your role &amp; focus <span style="color:var(--text3)">· optional, you can do this later</span></summary>
     <div style="margin-top:12px">
     <div class="field"><label class="label" for="role">How would you like to participate?</label><select class="input" id="role" onchange="onRoleChange()"><option value="ecosystem_member">Network Member</option><option value="borrower">Growth Partner</option><option value="lender">Lender</option><option value="broker">Broker</option><option value="agent">Real Estate Professional</option><option value="investor">Capital Partner</option><option value="developer">Developer</option><option value="rwa_partner">RWA Partner</option><option value="business_funding_provider">Business Funding Provider</option></select></div>
@@ -39,31 +52,51 @@
     <div class="field"><label class="label" for="ac">Referral / Access Code (optional)</label><input class="input" id="ac" maxlength="40" placeholder="Only if you have a referral code" style="text-transform:uppercase" autocomplete="off"><div id="ac-preview" style="font-size:11px;font-family:var(--mono);min-height:14px;margin-top:6px"></div></div>
     </div></details>
     <div id="err" style="color:var(--red);font-size:11px;font-family:var(--mono);min-height:14px;margin-bottom:10px"></div>
-    <button class="btn btn-pri" id="go" style="width:100%;justify-content:center" onclick="doSignup()">Create account →</button>
+    <button class="btn btn-pri" id="go" type="button" style="width:100%;justify-content:center" onclick="doSignup()">Create account →</button>
+    <div class="su-magic-row"><button type="button" class="su-magic-btn" id="goMagic" onclick="doMagicSignup()">Skip password — email me a 1-click sign-in link</button></div>
     <div class="auth-alt">By continuing you agree to the <a href="/terms.html">Terms</a> &amp; <a href="/privacy.html">Privacy</a>.</div>
-    <div class="auth-alt">Already a member? <a href="/signin.html">Sign in</a></div>
+    <div class="auth-alt">Already a member? <a id="su-signin-link" href="/signin.html">Sign in</a></div>
   </div>
   <div class="auth-body" id="check-email" style="display:none">
     <div style="text-align:center;padding:8px 0 4px">
       <div style="width:52px;height:52px;border-radius:13px;background:rgba(35,95,166,0.08);border:1px solid rgba(35,95,166,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 16px">✉️</div>
       <div class="auth-title" style="font-size:18px">Check your email</div>
-      <p style="font-size:13px;color:var(--text2);line-height:1.6;margin:8px 0 18px">We sent a confirmation link to activate your account. Click it to enter the network — your invitation is honored automatically.</p>
+      <p id="check-email-msg" style="font-size:13px;color:var(--text2);line-height:1.6;margin:8px 0 18px">We sent a confirmation link to activate your account. Open it on any device to enter the network right away.</p>
       <button class="btn btn-ghost" id="resend-btn" style="width:100%;justify-content:center" onclick="resendConfirmation()">Resend confirmation email</button>
-      <div class="auth-alt" style="margin-top:12px">Already confirmed? <a href="/signin.html">Sign in</a></div>
+      <div class="auth-alt" style="margin-top:12px">Already confirmed? <a id="su-signin-link-2" href="/signin.html">Sign in</a></div>
     </div>
   </div></div></div>
 <script>
 Pegasus.mountPublic();
+function _safeNext(raw){
+  if (window.PegAuth && typeof PegAuth.safeNext === 'function') return PegAuth.safeNext(raw);
+  var s = String(raw || '').trim();
+  if (!s || s.charAt(0) !== '/' || s.indexOf('//') === 0 || s.indexOf('\\') !== -1) return '';
+  if (/^\/(signin|signup|auth-callback|forgot-password|reset-password)(\.html)?([/?#]|$)/i.test(s)) return '';
+  if (s === '/' || s === '/index.html') return '';
+  return s;
+}
+var _nextDest = '';
+try { _nextDest = _safeNext(new URLSearchParams(location.search).get('next') || ''); } catch(_) {}
+if (!_nextDest) { try { _nextDest = _safeNext(localStorage.getItem('pegasus.redirectAfterAuth') || ''); } catch(_) {} }
+if (_nextDest) {
+  try { localStorage.setItem('pegasus.redirectAfterAuth', _nextDest); } catch(_) {}
+  ['su-signin-link','su-signin-link-2'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.href = '/signin.html?next=' + encodeURIComponent(_nextDest);
+  });
+}
 /* Guard: a Google-authenticated user landing here from any old link / bookmark
- * should never see the public signup form. Route them to their proper place. */
+ * should never see the public signup form. Route them to their proper place,
+ * honoring ?next= (e.g. /claim?presence=... or /deal-room.html?id=...). */
 (async function(){
   try {
     var s = await PegAuth.getSession();
     if (s && s.user) {
       await Pegasus.store.hydrate();
       var p = Pegasus.store.get().profile;
-      /* Already authenticated — go to the signed-in home: their own profile */
       if (p && p.profile_slug) { try { localStorage.setItem('peg_slug', p.profile_slug); } catch(e){} }
+      if (_nextDest) { try { localStorage.removeItem('pegasus.redirectAfterAuth'); } catch(_) {} location.replace(_nextDest); return; }
       location.replace(p ? '/feed' : '/profile-edit.html');
     }
   } catch(_) {}
@@ -87,7 +120,6 @@ Pegasus.mountPublic();
     var qs=new URLSearchParams(location.search);
     var role=(qs.get('role')||'').trim().toLowerCase();
     if(role){ var rs=document.getElementById('role'); if(rs){ for(var i=0;i<rs.options.length;i++){ if(rs.options[i].value===role){ rs.selectedIndex=i; break; } } try{ onRoleChange(); }catch(_){} } }
-    var nx=(qs.get('next')||'').trim(); if(nx && nx.charAt(0)==='/' && nx.indexOf('//')!==0){ try{ localStorage.setItem('pegasus.redirectAfterAuth', nx); }catch(_){} }
     var intent=(qs.get('intent')||'').trim().toLowerCase();
     var MAP={ 'invest':'Create your free investor account to review live deals and invest.', 'private-network':'Create your free account to join the private capital network.', 'financing':'Create your free account to submit your deal and get matched with capital.', 'find-a-lender':'Create your free account to send your deal to lenders.', 'ai-network':'Create your free account to join the Pegasus AI network.', 'ai-intro':'Create your free account to request introductions in the Pegasus AI network.', 'deal':'Create your free investor account to see the full deal package.', 'program':'Create your free lender account to publish your lending program.' };
     var msg=null; for(var k in MAP){ if(intent.indexOf(k)===0){ msg=MAP[k]; break; } }
@@ -110,7 +142,11 @@ function onRoleChange(){
   var r=(document.getElementById('role').value||'').toLowerCase();
   var h=document.getElementById('role-hint'); if(h) h.style.display=(r==='ecosystem_member')?'block':'none';
 }
-var _signupEmail='';
+var _signupEmail='', _signupMode='password';
+['nm','em','pw'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el) el.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); doSignup(); } });
+});
 async function doGoogleSignup(){
   var btn=document.getElementById('goGoogle'); btn.disabled=true; var prev=btn.innerHTML; btn.innerHTML='Redirecting to Google…';
   /* Carry any entered access code + small-profile fields into localStorage so
@@ -125,7 +161,7 @@ async function doGoogleSignup(){
     if(lc) localStorage.setItem('pegasus.pendingLocation', lc.slice(0,120));
   }catch(_){ }
   try{ __suReleaseGuard(); }catch(_){}
-  try{ await PegAuth.signInWithGoogle(); }
+  try{ await PegAuth.signInWithGoogle({next:_nextDest}); }
   catch(e){ btn.disabled=false; btn.innerHTML=prev; var err=document.getElementById('err'); if(err) err.textContent=(e&&e.message)||'Google sign-in unavailable.'; }
 }
 async function doAppleSignup(){
@@ -140,8 +176,44 @@ async function doAppleSignup(){
     if(lc) localStorage.setItem('pegasus.pendingLocation', lc.slice(0,120));
   }catch(_){ }
   try{ __suReleaseGuard(); }catch(_){}
-  try{ await PegAuth.signInWithApple(); }
+  try{ await PegAuth.signInWithApple({next:_nextDest}); }
   catch(e){ btn.disabled=false; btn.innerHTML=prev; var err=document.getElementById('err'); if(err) err.textContent=(e&&e.message)||'Apple sign-in unavailable.'; }
+}
+async function doMagicSignup(){
+  var email=(document.getElementById('em').value||'').trim().toLowerCase();
+  var full_name=(document.getElementById('nm').value||'').trim();
+  var role=(document.getElementById('role').value||'ecosystem_member').toLowerCase();
+  var headline=(document.getElementById('focus')&&document.getElementById('focus').value||'').trim();
+  var loc=(document.getElementById('loc')&&document.getElementById('loc').value||'').trim();
+  var access_code=(document.getElementById('ac').value||'').trim().toUpperCase();
+  var err=document.getElementById('err'); err.textContent='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    err.textContent='Enter your email above to receive a 1-click sign-in link.';
+    var emEl=document.getElementById('em'); if(emEl) emEl.focus();
+    return;
+  }
+  var btn=document.getElementById('goMagic'); btn.disabled=true; var prev=btn.textContent; btn.textContent='Sending 1-click link…';
+  try{
+    var sb=await window.PegSB.ready; if(!sb) throw new Error('Auth unavailable');
+    var meta={role:role};
+    if(full_name) meta.full_name=full_name;
+    if(access_code) meta.access_code=access_code;
+    if(headline) meta.headline=headline.slice(0,160);
+    if(loc) meta.location=loc.slice(0,120);
+    var cbUrl=(window.PegAuth&&PegAuth.callbackUrl)?PegAuth.callbackUrl(_nextDest):(location.origin+'/auth-callback.html');
+    var rs=await sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:cbUrl,data:meta}});
+    if(rs&&rs.error) throw rs.error;
+    try{ __suReleaseGuard(); }catch(_){}
+    (window.PegTrackQ=window.PegTrackQ||[]).push(['signup_submit']);
+    _signupEmail=email; _signupMode='magic';
+    var msgEl=document.getElementById('check-email-msg');
+    if(msgEl) msgEl.textContent='We sent a 1-click sign-in link to '+email+'. Open it on any device to enter Pegasus right away — no password needed.';
+    var sf=document.getElementById('signup-form'); if(sf) sf.style.display='none';
+    var ce=document.getElementById('check-email'); if(ce) ce.style.display='block';
+  }catch(e){
+    btn.disabled=false; btn.textContent=prev;
+    err.textContent=(e&&e.message)||'Could not send sign-in link. Try again in a moment.';
+  }
 }
 async function doSignup(){
   var full_name=document.getElementById('nm').value.trim();
@@ -157,10 +229,10 @@ async function doSignup(){
   if(password.length<8){err.textContent='Password must be at least 8 characters.';return;}
   var btn=document.getElementById('go'); btn.disabled=true; btn.textContent='Creating…';
   try{
-    await PegAuth.signUp({email,password,full_name,role,access_code:access_code||null,headline:headline||null,location:location||null});
+    await PegAuth.signUp({email,password,full_name,role,access_code:access_code||null,headline:headline||null,location:location||null,next:_nextDest});
     try{ __suReleaseGuard(); }catch(_){}
     (window.PegTrackQ=window.PegTrackQ||[]).push(['signup_submit']);
-    _signupEmail=email;
+    _signupEmail=email; _signupMode='password';
     // Do NOT redirect — show "check your email" state.
     // Supabase sends a confirmation email; user must click it before accessing the platform.
     var sf=document.getElementById('signup-form'); if(sf) sf.style.display='none';
@@ -195,7 +267,14 @@ async function resendConfirmation(){
   var btn=document.getElementById('resend-btn'); btn.disabled=true; btn.textContent='Sending…';
   try{
     var sb=await window.PegSB.ready;
-    if(sb&&_signupEmail){ await sb.auth.resend({type:'signup',email:_signupEmail}); }
+    if(sb&&_signupEmail){
+      if(_signupMode==='magic'){
+        var cbUrl=(window.PegAuth&&PegAuth.callbackUrl)?PegAuth.callbackUrl(_nextDest):(location.origin+'/auth-callback.html');
+        await sb.auth.signInWithOtp({email:_signupEmail,options:{emailRedirectTo:cbUrl}});
+      }else{
+        await sb.auth.resend({type:'signup',email:_signupEmail});
+      }
+    }
     btn.textContent='Sent ✓';
     setTimeout(function(){btn.disabled=false;btn.textContent='Resend confirmation email';},4000);
   }catch(e){ btn.disabled=false; btn.textContent='Resend confirmation email'; }
