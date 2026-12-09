@@ -381,15 +381,21 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
       <li><a href="/feed"><span class="pl-t">See what members, lenders and companies are posting</span><span class="pl-m">Pegasus Network Feed</span></a></li>
     </ul>
   </div>
-  <a class="pl-yt" href="https://youtu.be/JOvxuvzWVqc" target="_blank" rel="noopener noreferrer" aria-label="Watch the Pegasus introduction on YouTube">
-    <span class="pl-thumb"><img src="https://i.ytimg.com/vi/JOvxuvzWVqc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></span>
-    <span class="pl-yk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#ff0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg>Pegasus on YouTube</span>
-    <span class="pl-yt-t">Watch the introduction to Pegasus Capital Network</span>
-  </a>
-  <a class="pl-sub" href="https://www.youtube.com/@PegasusCapitalNetwork?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe to the channel ↗</a>
+  <div class="pl-yt-wrap" style="display:flex;flex-direction:column;gap:8px">
+    <a class="pl-yt" id="ytFeaturedLink" href="/news" aria-label="Watch the latest Pegasus News episode">
+      <span class="pl-thumb"><img id="ytFeaturedImg" src="https://i.ytimg.com/vi/JOvxuvzWVqc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="pl-yk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#ff0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span id="ytFeaturedKicker">Pegasus News on YouTube</span></span>
+      <span class="pl-yt-t" id="ytFeaturedTitle">Watch the latest Pegasus News briefing</span>
+    </a>
+    <ul class="pl-list" id="ytRecentList" style="margin:0"></ul>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <a class="pl-sub" href="/news" style="margin:0">All Pegasus News →</a>
+      <a class="pl-sub" href="https://www.youtube.com/@PegasusCapitalNetwork?sub_confirmation=1" target="_blank" rel="noopener noreferrer" style="margin:0">Subscribe ↗</a>
+    </div>
+  </div>
 </section></div>
 
-<nav aria-label="Browse Pegasus directories" class="wrap dir-links"><a href="/businesses">Business Directory</a><a href="/lenders">Lender Directory</a><a href="/find-a-lender">Find a Lender</a><a href="/loans">Loans by Type &amp; State</a><a href="/realtors.html">Real estate agents</a><a href="/products">Products</a><a href="/chatgpt-for-business.html?source=pegasuscapitalnetwork.com">ChatGPT by OpenAI</a><a href="/jobs">Jobs &amp; Talent</a><a href="/request-capital.html?utm_source=pcn_home&amp;utm_medium=owned&amp;utm_campaign=capital_request">Submit a capital need</a></nav>
+<nav aria-label="Browse Pegasus directories" class="wrap dir-links"><a href="/businesses">Business Directory</a><a href="/lenders">Lender Directory</a><a href="/calculators">Loan Calculators</a><a href="/news">Pegasus News</a><a href="/find-a-lender">Find a Lender</a><a href="/loans">Loans by Type &amp; State</a><a href="/realtors.html">Real estate agents</a><a href="/products">Products</a><a href="/chatgpt-for-business.html?source=pegasuscapitalnetwork.com">ChatGPT by OpenAI</a><a href="/jobs">Jobs &amp; Talent</a><a href="/request-capital.html?utm_source=pcn_home&amp;utm_medium=owned&amp;utm_campaign=capital_request">Submit a capital need</a></nav>
 <div class="foot">
   Discover the network, <a href="/how-it-works.html">see how Pegasus works</a>, or <a href="/signup.html">join free</a>.<br>
   Questions? Call us <a href="tel:+15106866062">(510)&nbsp;686-6062</a>.
@@ -412,6 +418,24 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
   fetch(U+'/rest/v1/public_business_facets?select=section_slug,n',{headers:H}).then(function(r){return r.json();}).then(function(rows){
     var t={};(rows||[]).forEach(function(x){t[x.section_slug]=(t[x.section_slug]||0)+(x.n||0);});
     Object.keys(t).forEach(function(k){ set('.sc-n[data-sec="'+k+'"]',f(t[k])); set('[data-stat="'+k+'"]',f(t[k])); });
+  }).catch(function(){});
+  fetch('/.netlify/functions/youtube-news?limit=4').then(function(r){return r.json();}).then(function(d){
+    var vids=(d&&Array.isArray(d.videos))?d.videos:[];
+    if(!vids.length)return;
+    var top=vids[0];
+    var lk=document.getElementById('ytFeaturedLink'),im=document.getElementById('ytFeaturedImg'),ti=document.getElementById('ytFeaturedTitle'),ki=document.getElementById('ytFeaturedKicker');
+    if(lk) lk.href='/news?v='+encodeURIComponent(top.id);
+    if(im&&top.thumb) im.src=top.thumb;
+    if(ti) ti.textContent=top.title;
+    if(ki&&top.published){ try{ ki.textContent='Pegasus News · '+new Date(top.published).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }catch(_){} }
+    var ul=document.getElementById('ytRecentList');
+    if(ul&&vids.length>1){
+      ul.innerHTML=vids.slice(1,4).map(function(v){
+        var dt=''; try{ if(v.published) dt=new Date(v.published).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }catch(_){}
+        var safeT=String(v.title||'').replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});
+        return '<li><a href="/news?v='+encodeURIComponent(v.id)+'"><span class="pl-t">'+safeT+'</span>'+(dt?'<span class="pl-m">'+dt+'</span>':'')+'</a></li>';
+      }).join('');
+    }
   }).catch(function(){});
   fetch(U+'/rest/v1/public_products?select=slug',{headers:Object.assign({Prefer:'count=exact',Range:'0-0'},H)}).then(function(r){var m=String(r.headers.get('content-range')||'').match(/\/(\d+)$/);if(m&&+m[1]>0)set('.sc-n[data-sec="products"]',f(+m[1]));}).catch(function(){});
   fetch(U+'/rest/v1/rpc/get_network_feed',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_limit:4,p_before:null,p_type:null,p_id:null})})

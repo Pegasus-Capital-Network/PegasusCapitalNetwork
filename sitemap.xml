@@ -36,6 +36,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://pegasuscapitalnetwork.com/news</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://pegasuscapitalnetwork.com/</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>weekly</changefreq>

@@ -161,6 +161,12 @@
   to = "/calculators.html"
   status = 200
 
+# Public Pegasus News hub (synced live from @PegasusCapitalNetwork on YouTube).
+[[redirects]]
+  from = "/news"
+  to = "/news.html"
+  status = 200
+
 # People surface retired — the network is lenders, borrowers and financial
 # institutions, not a public "people" roster. All /people URLs 301 to the
 # business/institution directory so old links and bookmarks never 404.
