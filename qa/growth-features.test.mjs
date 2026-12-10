@@ -614,14 +614,30 @@ test('Infrastructure Deal Monitor: schema security, provenance separation, API &
   // UI inline script syntax & key Deal Monitor contracts
   const infHtml = assertInlineScriptsParse('infrastructure.html');
   assert.ok(infHtml.includes('/api/infrastructure-monitor'));
+  assert.ok(infHtml.includes('id="dmTiles"'));
+  assert.ok(infHtml.includes('id="dmTableWrap"'));
+  assert.ok(infHtml.includes('id="dmDrawerBg"'));
+  assert.ok(infHtml.includes('function openDrawer'));
   assert.ok(infHtml.includes('Equipment for Sale'));
   assert.ok(infHtml.includes('Equipment Wanted'));
   assert.ok(infHtml.includes('Powered Land'));
-  assert.ok(infHtml.includes('Projects &amp; Opportunities') || infHtml.includes('Projects & Opportunities'));
-  assert.ok(infHtml.includes('Public Market Findings'));
+  assert.ok(infHtml.includes('Projects & Opportunities'));
+  assert.ok(infHtml.includes('Public Market Finding'));
   assert.ok(infHtml.includes('Owner-Verified'));
   assert.ok(infHtml.includes('Not Pegasus Inventory'));
+  assert.ok(infHtml.includes('/u/jimmy-hayes'));
   assert.ok(!infHtml.includes('console.log('));
+
+  // Featured house placements must NOT leak into unrelated sections (e.g. M&A / Energy)
+  const pdSrc = fs.readFileSync(path.join(ROOT, 'netlify', 'functions', 'public-directory.js'), 'utf8');
+  assert.ok(pdSrc.includes('if(p.section_slug) return p.section_slug===activeSection;'), 'featured house listings must be scoped to their matching section');
+
+  // Streamlined 6-group top navigation (Capital owns Lenders, no duplicate Industries menu)
+  const navGroups = JSON.parse(fs.readFileSync(path.join(ROOT, 'js', 'nav-groups.json'), 'utf8'));
+  const topNames = navGroups.map((g) => g[0]);
+  assert.deepEqual(topNames, ['Capital', 'Directory', 'Infrastructure', 'AI', 'Private', 'Learn']);
+  const capitalLinks = navGroups[0][1].map((x) => x[1]);
+  assert.ok(capitalLinks.includes('/lenders') && capitalLinks.includes('/find-a-lender') && capitalLinks.includes('/calculators'));
 
   const subHtml = assertInlineScriptsParse('infrastructure-submit.html');
   assert.ok(subHtml.includes('/api/infrastructure-monitor'));

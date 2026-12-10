@@ -13,38 +13,29 @@
   if (window.PegasusSiteNav && window.PegasusSiteNav.mounted) return;
 
   var GROUPS=[
-    ['Directory',[
-      ['Business Directory','/businesses','2,900+ companies'],
-      ['Products','/products','Try, pilot, partner, invest'],
-      ['Lender Directory','/lenders','Ranked by real lending'],
-      ['Lender Rankings','/rankings','HMDA 2025'],
-      ['Real Estate Agents','/realtors.html','Agents & brokers'],
-      ['Members','/members','People in the network'],
-      ['Lending Programs','/lending-programs.html','What lenders publish'],
-      ['Jobs & Talent','/jobs','Roles across the network']
-    ]],
-    ['Industries',[
-      ['Construction & Development','/businesses/construction','Developers, contractors, architects, engineers'],
-      ['Construction Inspections','/inspections','Independent draw inspectors by ZIP'],
-      ['Energy & Power','/businesses/energy','Developers, utilities, EPC, equipment, data centers'],
-      ['Business Succession & M&A','/businesses/business','Brokers, acquirers, succession advisors'],
-      ['Franchise & Multi-Unit','/businesses/franchise','Brands, operators, franchise finance'],
-      ['International Business','/businesses/international','Chambers, market entry, EB-5, cross-border'],
-      ['Jobs & Talent','/jobs','Hiring across every industry']
-    ]],
     ['Capital',[
+      ['Lender Directory','/lenders','Ranked by real lending'],
       ['Find a Lender','/find-a-lender','Match by state & amount'],
+      ['Lender Rankings','/rankings','HMDA 2025'],
+      ['Lending Programs','/lending-programs.html','What lenders publish'],
       ['Loan Calculators','/calculators','DSCR, Fix & Flip, Bridge, Construction'],
       ['Live Deals','/deals','Open deals looking for a lender'],
       ['Get Financing','/get-financing.html','Bridge, DSCR, construction'],
       ['Invest in Loans','/pegasus-direct-lending.html','Real estate-backed'],
       ['Financing Requests','/deal-requests','Live borrower requests']
     ]],
-    ['AI',[
-      ['AI Directory','/ai-directory.html','Who exists'],
-      ['Seeking Capital','/seeking-capital','Raising now'],
-      ['Capital Providers','/capital-providers','Who funds AI'],
-      ['Needs Board','/ai-needs.html','Demand meets builders']
+    ['Directory',[
+      ['All Businesses','/businesses','2,900+ companies across all industries'],
+      ['Members','/members','People in the network'],
+      ['Real Estate Agents','/realtors.html','Agents & brokers'],
+      ['Construction Inspections','/inspections','Independent draw inspectors by ZIP'],
+      ['Construction & Development','/businesses/construction','Developers, contractors, architects, engineers'],
+      ['Energy & Power','/businesses/energy','Utilities, EPC, equipment, data centers'],
+      ['Business Succession & M&A','/businesses/business','Brokers, acquirers, succession advisors'],
+      ['Franchise & Multi-Unit','/businesses/franchise','Brands, operators, franchise finance'],
+      ['International Business','/businesses/international','Chambers, market entry, EB-5, cross-border'],
+      ['Products','/products','Try, pilot, partner, invest'],
+      ['Jobs & Talent','/jobs','Roles across every industry']
     ]],
     ['Infrastructure',[
       ['Deal Monitor','/infrastructure','Daily verified equipment, land & projects'],
@@ -53,6 +44,12 @@
       ['Powered Land','/infrastructure?track=powered_land','MW capacity, utility, gas, fiber & water'],
       ['Projects & Opportunities','/infrastructure?track=projects_opportunities','Calls for sites, closures, dev & JV'],
       ['Submit Deal / Lot','/infrastructure-submit.html','Post an asset, requirement or tip']
+    ]],
+    ['AI',[
+      ['AI Directory','/ai-directory.html','Who exists'],
+      ['Seeking Capital','/seeking-capital','Raising now'],
+      ['Capital Providers','/capital-providers','Who funds AI'],
+      ['Needs Board','/ai-needs.html','Demand meets builders']
     ]],
     ['Private',[
       ['Private Network','/private-network.html','Family offices & investors'],

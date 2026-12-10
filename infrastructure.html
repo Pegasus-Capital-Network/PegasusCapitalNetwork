@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="en"><head>
 <title>Pegasus Infrastructure — Daily Deal Monitor | Equipment, Powered Land &amp; Projects</title>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Daily infrastructure deal monitor for Equipment for Sale, Equipment Wanted, Powered Land, and Projects & Opportunities. Owner-verified listings kept strictly separate from publicly sourced market findings.">
+<meta name="description" content="Structured daily infrastructure deal screener for Equipment for Sale, Equipment Wanted, Powered Land, and Projects & Opportunities. Click any row for full specs, verification status, caveats, and source links.">
 <link rel="canonical" href="https://pegasuscapitalnetwork.com/infrastructure">
 <meta property="og:type" content="website"><meta property="og:title" content="Pegasus Infrastructure — Daily Deal Monitor">
-<meta property="og:description" content="Live verified deals across surplus & new power equipment, buyer requirements, powered land (MW/utility/gas/fiber/water), and data-center projects & Calls for Sites.">
+<meta property="og:description" content="Structured deal monitor for surplus & new power equipment, buyer requirements, powered land (MW/utility/gas/fiber/water), and data-center Calls for Sites.">
 <meta property="og:url" content="https://pegasuscapitalnetwork.com/infrastructure">
 <meta property="og:image" content="https://pegasuscapitalnetwork.com/assets/brand/og-default.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -13,119 +13,137 @@
 <link rel="stylesheet" href="/css/pegasus.css?v=dealroom-entitlements-20260524-1529">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><meta name="theme-color" content="#08111C">
 <style>
-.dm-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.dm-hero{padding:44px 0 24px}
-.dm-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dm-wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+.dm-hero{padding:36px 0 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.dm-hero-left{max-width:740px}
+.dm-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dm-live-dot{width:7px;height:7px;border-radius:50%;background:#1f9d55;display:inline-block}
-.dm-h1{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.6vw,48px);line-height:1.06;color:var(--text);margin:0 0 12px}
-.dm-sub{font-size:15.5px;color:var(--text2);line-height:1.6;max-width:74ch;margin:0}
-.dm-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
-.dm-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}
-@media(max-width:920px){.dm-kpis{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.dm-kpis{grid-template-columns:repeat(2,1fr)}}
-.dm-kpi{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--bg1)}
-.dm-kpi .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
-.dm-kpi .v{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--text);margin-top:3px;line-height:1.1}
-.dm-kpi .s{font-size:11px;color:var(--text3);margin-top:3px}
+.dm-h1{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.06;color:var(--text);margin:0 0 8px}
+.dm-sub{font-size:14.5px;color:var(--text2);line-height:1.55;margin:0}
+.dm-cta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
-.dm-rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 12px}
-@media(max-width:760px){.dm-rules{grid-template-columns:1fr}}
-.dm-rule{border-radius:14px;padding:15px 18px;border:1px solid var(--border);background:var(--bg1)}
-.dm-rule.owner{border-left:3px solid #1f9d55}
-.dm-rule.public{border-left:3px solid #c98a1c}
-.dm-rule h3{margin:0 0 5px;font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.dm-rule p{margin:0;font-size:12.5px;color:var(--text2);line-height:1.55}
+/* 4 Track Tiles */
+.dm-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 18px}
+@media(max-width:920px){.dm-tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.dm-tiles{grid-template-columns:1fr}}
+.dm-tile{text-align:left;border:1px solid var(--border);border-radius:14px;padding:15px 16px;background:var(--bg1);cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:5px;position:relative}
+.dm-tile:hover{border-color:var(--blue);transform:translateY(-1px)}
+.dm-tile.on{border-color:var(--blue);background:var(--bg2);box-shadow:0 0 0 1px var(--blue)}
+.dm-tile-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dm-tile-name{font-size:14.5px;font-weight:600;color:var(--text)}
+.dm-tile-cnt{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--blue);background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:2px 9px}
+.dm-tile.on .dm-tile-cnt{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dm-tile-desc{font-size:12px;color:var(--text3);line-height:1.45}
 
-.dm-controls{position:sticky;top:64px;z-index:20;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--border);margin-bottom:18px}
-.dm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.dm-tab{font-size:12.5px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg1);color:var(--text2);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,background .15s}
-.dm-tab:hover{border-color:var(--blue);color:var(--text)}
-.dm-tab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
-.dm-tab .cnt{font-family:var(--mono);font-size:10px;opacity:.75}
-.dm-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.dm-seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg1)}
-.dm-seg button{border:0;background:transparent;padding:7px 12px;font-size:12px;color:var(--text2);cursor:pointer;font-weight:500}
-.dm-seg button.on{background:var(--bg2);color:var(--text);box-shadow:inset 0 0 0 1px var(--border2)}
-.dm-filters-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1;justify-content:flex-end}
-.dm-select,.dm-search{border:1px solid var(--border);border-radius:10px;background:var(--bg1);color:var(--text);font-size:12.5px;padding:7px 11px;outline:0;font-family:var(--sans)}
-.dm-search{min-width:210px;flex:0 1 280px}
+/* Toolbar */
+.dm-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--border);border-radius:14px 14px 0 0;background:var(--bg1);border-bottom:0}
+.dm-tb-left{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dm-tb-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1;justify-content:flex-end}
+.dm-seg{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--bg2)}
+.dm-seg button{border:0;background:transparent;padding:6px 11px;font-size:12px;color:var(--text2);cursor:pointer;font-weight:500;white-space:nowrap}
+.dm-seg button.on{background:var(--text);color:var(--bg)}
+.dm-select,.dm-search{border:1px solid var(--border);border-radius:9px;background:var(--bg2);color:var(--text);font-size:12.5px;padding:6px 10px;outline:0;font-family:var(--sans)}
+.dm-search{min-width:190px;flex:0 1 260px}
 .dm-select:focus,.dm-search:focus{border-color:var(--blue)}
+.dm-legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 14px;border:1px solid var(--border);border-top:1px solid var(--border);background:var(--bg2);font-size:11.5px;color:var(--text3)}
+.dm-legend-items{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.dm-dot{display:inline-flex;align-items:center;gap:6px}
+.dm-dot::before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block}
+.dm-dot.owner::before{background:#1f9d55}
+.dm-dot.public::before{background:#d99018}
 
-.dm-section-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px}
-.dm-section-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:8px}
-.dm-section-sub{font-size:12px;color:var(--text3)}
+/* Screener Table */
+.dm-table-wrap{border:1px solid var(--border);border-top:0;border-radius:0 0 14px 14px;background:var(--bg1);overflow-x:auto}
+.dm-table{width:100%;border-collapse:collapse;font-size:13px;min-width:780px}
+.dm-table thead th{text-align:left;padding:10px 14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);background:var(--bg2);border-bottom:1px solid var(--border);white-space:nowrap}
+.dm-table tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s}
+.dm-table tbody tr:last-child{border-bottom:0}
+.dm-table tbody tr:hover{background:var(--bg2)}
+.dm-table tbody tr.sel{background:rgba(44,104,196,.08)}
+.dm-table tbody td{padding:12px 14px;vertical-align:middle;color:var(--text2);line-height:1.4}
+.dm-table tbody tr.origin-owner td:first-child{box-shadow:inset 3px 0 0 #1f9d55}
+.dm-table tbody tr.origin-public td:first-child{box-shadow:inset 3px 0 0 #d99018}
+.dm-row-title{font-weight:600;color:var(--text);font-size:13.5px;line-height:1.3;display:block}
+.dm-row-sub{font-size:11.5px;color:var(--text3);margin-top:2px;display:block}
+.dm-cell-strong{font-weight:600;color:var(--text)}
+.dm-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--border2);color:var(--text2);background:var(--bg2);white-space:nowrap}
+.dm-pill.owner{color:#0d7a4f;border-color:rgba(31,157,85,.35);background:rgba(31,157,85,.08)}
+.dm-pill.public{color:#9a6208;border-color:rgba(217,144,24,.38);background:rgba(217,144,24,.09)}
+.dm-pill.verified{color:#0d7a4f;border-color:rgba(31,157,85,.35);background:rgba(31,157,85,.07)}
+.dm-pill.caution{color:#9a6208;border-color:rgba(217,144,24,.4);background:rgba(217,144,24,.09)}
+.dm-pill.urgent{color:#b42318;border-color:rgba(180,35,24,.4);background:rgba(180,35,24,.09);font-weight:600}
+.dm-pill.track{color:var(--blue);border-color:rgba(44,104,196,.32)}
+.dm-row-btn{font-size:11.5px;font-weight:600;color:var(--blue);white-space:nowrap}
 
-.dm-grid{display:grid;grid-template-columns:1fr;gap:14px}
-.dm-card{border:1px solid var(--border);border-radius:16px;background:var(--bg1);overflow:hidden;transition:border-color .15s}
-.dm-card:hover{border-color:var(--border2)}
-.dm-card.origin-owner{border-left:4px solid #1f9d55}
-.dm-card.origin-public{border-left:4px solid #c98a1c}
-.dm-card-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 18px;background:var(--bg2);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
-.dm-origin-pill{display:inline-flex;align-items:center;gap:6px;font-weight:600}
-.dm-origin-pill.owner{color:#0d7a4f}
-.dm-origin-pill.public{color:#9a6208}
-.dm-origin-pill::before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block}
-.dm-origin-pill.owner::before{background:#1f9d55}
-.dm-origin-pill.public::before{background:#d99018}
-.dm-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.dm-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--border2);color:var(--text2);background:var(--bg1);white-space:nowrap}
-.dm-badge.track{color:var(--blue);border-color:rgba(44,104,196,.35)}
-.dm-badge.verified{color:#0d7a4f;border-color:rgba(31,157,85,.35);background:rgba(31,157,85,.07)}
-.dm-badge.caution{color:#9a6208;border-color:rgba(217,144,24,.4);background:rgba(217,144,24,.09)}
-.dm-badge.urgent{color:#b42318;border-color:rgba(180,35,24,.4);background:rgba(180,35,24,.09);font-weight:600}
+/* Mobile compact rows */
+.dm-mobile-list{display:none}
+@media(max-width:760px){
+  .dm-table-wrap{display:none}
+  .dm-mobile-list{display:flex;flex-direction:column;border:1px solid var(--border);border-top:0;border-radius:0 0 14px 14px;background:var(--bg1);overflow:hidden}
+  .dm-m-row{padding:13px 15px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;flex-direction:column;gap:6px}
+  .dm-m-row:last-child{border-bottom:0}
+  .dm-m-row.origin-owner{border-left:3px solid #1f9d55}
+  .dm-m-row.origin-public{border-left:3px solid #d99018}
+  .dm-m-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .dm-m-facts{font-size:12px;color:var(--text2);display:flex;gap:10px;flex-wrap:wrap}
+}
 
-.dm-card-body{padding:16px 18px}
-.dm-card-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
-.dm-card h3{margin:0;font-size:17px;line-height:1.3;color:var(--text);font-weight:600}
-.dm-loc{font-size:12.5px;color:var(--text3);margin-top:4px}
-.dm-sum{font-size:13.5px;color:var(--text2);line-height:1.58;margin:10px 0 0}
+.dm-empty{text-align:center;padding:42px 22px;color:var(--text3)}
+.dm-empty .big{font-family:var(--serif);font-size:21px;font-weight:300;color:var(--text);margin-bottom:6px}
 
-.dm-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-@media(max-width:840px){.dm-specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.dm-specs{grid-template-columns:1fr}}
-.dm-spec{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 11px}
-.dm-spec.wide{grid-column:1/-1}
-.dm-spec .k{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--text3)}
-.dm-spec .v{font-size:12.5px;color:var(--text);font-weight:500;margin-top:2px;line-height:1.4}
-
-.dm-caveat{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(217,144,24,.35);background:rgba(217,144,24,.07);font-size:12.5px;color:var(--text2);line-height:1.5}
+/* Slide-Over Deal Dossier Drawer */
+.dm-drawer-bg{position:fixed;inset:0;background:rgba(8,17,28,.52);z-index:420;display:none;justify-content:flex-end}
+.dm-drawer-bg.on{display:flex}
+.dm-drawer{width:min(600px,100vw);height:100%;background:var(--bg1);border-left:1px solid var(--border2);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.28)}
+.dm-drawer-banner{padding:10px 20px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.dm-drawer-banner.owner{background:rgba(31,157,85,.1);color:#0d7a4f}
+.dm-drawer-banner.public{background:rgba(217,144,24,.11);color:#9a6208}
+.dm-drawer-close{border:1px solid var(--border2);background:var(--bg1);color:var(--text);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.dm-drawer-close:hover{border-color:var(--blue)}
+.dm-drawer-body{flex:1;overflow-y:auto;padding:20px 22px}
+.dm-drawer-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.dm-drawer h2{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.18;color:var(--text)}
+.dm-drawer-loc{font-size:13px;color:var(--text3);margin-bottom:16px}
+.dm-drawer-sec{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:18px 0 8px}
+.dm-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.dm-spec-grid{grid-template-columns:1fr}}
+.dm-spec-cell{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.dm-spec-cell.wide{grid-column:1/-1}
+.dm-spec-cell .k{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--text3)}
+.dm-spec-cell .v{font-size:13px;color:var(--text);font-weight:500;margin-top:2px;line-height:1.45}
+.dm-drawer-sum{font-size:13.5px;color:var(--text2);line-height:1.6}
+.dm-caveat{padding:12px 14px;border-radius:10px;border:1px solid rgba(217,144,24,.38);background:rgba(217,144,24,.08);font-size:12.5px;color:var(--text2);line-height:1.55}
 .dm-caveat b{color:var(--text)}
+.dm-prov-box{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--bg2);font-size:12px;color:var(--text2);display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+@media(max-width:520px){.dm-prov-box{grid-template-columns:1fr}}
+.dm-prov-box .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);display:block}
+.dm-prov-box a{color:var(--blue);text-decoration:none;font-weight:500}
+.dm-prov-box a:hover{text-decoration:underline}
+.dm-drawer-disc{font-size:11.5px;color:var(--text3);margin-top:10px;line-height:1.5}
+.dm-drawer-foot{padding:14px 20px;border-top:1px solid var(--border);background:var(--bg2);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
-.dm-prov{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:12px 18px;font-size:11.5px;color:var(--text3);font-family:var(--mono)}
-.dm-prov b{color:var(--text2);font-weight:500}
-.dm-prov a{color:var(--blue);text-decoration:none}
-.dm-prov a:hover{text-decoration:underline}
+/* Secondary blocks below screener */
+.dm-below{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:24px}
+@media(max-width:860px){.dm-below{grid-template-columns:1fr}}
+.dm-box{border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--bg1)}
+.dm-box-hd{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.dm-src-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.dm-src-pill{font-size:12px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text);text-decoration:none;transition:border-color .15s}
+.dm-src-pill:hover{border-color:var(--blue);color:var(--blue)}
+.dm-radar{margin-top:16px;border:1px solid var(--border);border-radius:14px;padding:14px 18px;background:var(--bg1)}
+.dm-radar summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.dm-note{font-size:11.5px;color:var(--text3);line-height:1.6;border-top:1px solid var(--border);margin-top:24px;padding:16px 0 56px}
 
-.dm-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 18px;background:var(--bg2);border-top:1px solid var(--border)}
-.dm-attr{font-size:11.5px;color:var(--text3);line-height:1.4;max-width:62ch}
-.dm-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-
-.dm-empty{text-align:center;border:1px dashed var(--border2);border-radius:16px;padding:38px 22px;color:var(--text3);background:var(--bg1)}
-.dm-empty .big{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--text);margin-bottom:6px}
-
-.dm-sources-box{margin-top:34px;border:1px solid var(--border);border-radius:16px;padding:20px;background:var(--bg1)}
-.dm-sources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-@media(max-width:860px){.dm-sources-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.dm-sources-grid{grid-template-columns:1fr}}
-.dm-src-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--bg2);text-decoration:none;display:block;transition:border-color .15s}
-.dm-src-item:hover{border-color:var(--blue)}
-.dm-src-item .n{font-size:13px;font-weight:600;color:var(--text)}
-.dm-src-item .r{font-size:11.5px;color:var(--text3);margin-top:2px;line-height:1.4}
-
-.dm-secondary{margin-top:22px;border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:var(--bg1);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.dm-radar{margin-top:22px;border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:var(--bg1)}
-.dm-radar summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center}
-.dm-note{font-size:12px;color:var(--text3);line-height:1.65;border-top:1px solid var(--border);margin-top:28px;padding:18px 0 60px}
-
-.dm-modal-bg{position:fixed;inset:0;background:rgba(8,17,28,.58);display:none;align-items:center;justify-content:center;z-index:450;padding:18px}
+/* Inquiry modal */
+.dm-modal-bg{position:fixed;inset:0;background:rgba(8,17,28,.62);display:none;align-items:center;justify-content:center;z-index:480;padding:18px}
 .dm-modal-bg.on{display:flex}
-.dm-modal{background:var(--bg1);border:1px solid var(--border2);border-radius:16px;max-width:500px;width:100%;padding:22px;box-shadow:var(--sh-lift);max-height:92vh;overflow-y:auto}
+.dm-modal{background:var(--bg1);border:1px solid var(--border2);border-radius:16px;max-width:490px;width:100%;padding:22px;box-shadow:var(--sh-lift);max-height:92vh;overflow-y:auto}
 .dm-modal h3{font-size:17px;color:var(--text);margin:0 0 4px}
 .dm-modal .sub{font-size:12.5px;color:var(--text2);margin:0 0 14px;line-height:1.5}
 .dm-fld{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
 .dm-fld label{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
 .dm-fld input,.dm-fld select,.dm-fld textarea{border:1px solid var(--border);border-radius:9px;background:var(--bg2);padding:9px 11px;font-family:var(--sans);font-size:13.5px;color:var(--text);outline:0}
-.dm-fld textarea{min-height:84px;resize:vertical}
+.dm-fld textarea{min-height:82px;resize:vertical}
 .dm-fld-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:500px){.dm-fld-row{grid-template-columns:1fr}}
 .dm-modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
@@ -136,87 +154,96 @@
 
 <main id="maincontent" class="dm-wrap">
   <section class="dm-hero">
-    <div class="dm-eyebrow"><span class="dm-live-dot"></span> Pegasus Infrastructure · Daily Deal Monitor · Updated <span id="dmAsOf">Today</span></div>
-    <h1 class="dm-h1">Infrastructure Deal Monitor</h1>
-    <p class="dm-sub">A daily industry workbench for verified, actionable infrastructure deals — <b>Equipment for Sale</b> (new, refurbished &amp; surplus), <b>Equipment Wanted</b>, <b>Powered Land</b> (MW, utility, gas, fiber, water), and <b>Projects &amp; Calls for Sites</b>. Every card states its source, publication date, last verification date, verification status, and honest due-diligence notes.</p>
+    <div class="dm-hero-left">
+      <div class="dm-eyebrow"><span class="dm-live-dot"></span> Pegasus Infrastructure · Daily Deal Monitor · Updated <span id="dmAsOf">Today</span></div>
+      <h1 class="dm-h1">Infrastructure Deal Monitor</h1>
+      <p class="dm-sub">Pick a category below to compare verified opportunities side by side. Click any row to open the full <b>Deal Dossier</b> with exact specifications, verification status, due-diligence caveats, and source links.</p>
+    </div>
     <div class="dm-cta">
-      <a class="btn btn-pri" href="#monitor">Browse Live Deals</a>
-      <a class="btn btn-ghost" href="/infrastructure-submit.html">Post Equipment, Land or Requirement</a>
-      <a class="btn btn-ghost" href="/directory/energy" style="font-size:12.5px">Company Profiles (Secondary) →</a>
-    </div>
-    <div class="dm-kpis" id="dmKpis">
-      <div class="dm-kpi"><div class="k">Active Opportunities</div><div class="v" id="kTotal">—</div><div class="s">Verified &amp; monitored</div></div>
-      <div class="dm-kpi"><div class="k">Owner-Verified</div><div class="v" id="kOwner">—</div><div class="s">Direct on Pegasus</div></div>
-      <div class="dm-kpi"><div class="k">Public Findings</div><div class="v" id="kPublic">—</div><div class="s">3rd-party sourced</div></div>
-      <div class="dm-kpi"><div class="k">Equipment Lots</div><div class="v" id="kEquip">—</div><div class="s">Sale &amp; wanted</div></div>
-      <div class="dm-kpi"><div class="k">Land &amp; Projects</div><div class="v" id="kLandProj">—</div><div class="s">MW sites &amp; RFPs</div></div>
+      <a class="btn btn-pri" href="/infrastructure-submit.html">+ Post Lot, Site or Request</a>
+      <a class="btn btn-ghost" href="/directory/energy">Company Directory</a>
     </div>
   </section>
 
-  <section class="dm-rules" aria-label="Provenance and inventory separation policy">
-    <div class="dm-rule owner">
-      <h3>Owner-Verified Listings <span class="dm-badge verified">Direct on Pegasus</span></h3>
-      <p>Equipment, powered land, capital mandates, and buyer requirements submitted directly by owners, principals, or authorized representatives and reviewed before publishing.</p>
-    </div>
-    <div class="dm-rule public">
-      <h3>Public Market Findings <span class="dm-badge caution">Third-Party · Not Pegasus Inventory</span></h3>
-      <p>Live public auctions, utility surplus lots, brokered powered-land listings, and consultant Calls for Sites. <b>Pegasus does not own or represent third-party inventory</b> — every finding links to its original source and flags unverified claims.</p>
-    </div>
-  </section>
+  <section class="dm-tiles" id="dmTiles" aria-label="Select deal category"></section>
 
-  <section id="monitor" aria-label="Live Deal Monitor">
-    <div class="dm-controls">
-      <div class="dm-tabs" id="dmTabs"></div>
-      <div class="dm-bar">
-        <div class="dm-seg" id="dmOriginSeg" role="group" aria-label="Filter by listing origin">
-          <button type="button" class="on" data-origin="all">All Origins</button>
-          <button type="button" data-origin="owner_verified">Owner-Verified</button>
-          <button type="button" data-origin="public_finding">Public Findings</button>
+  <section id="monitor" aria-label="Deal Screener">
+    <div class="dm-toolbar">
+      <div class="dm-tb-left">
+        <div class="dm-seg" id="dmOriginSeg" role="group" aria-label="Filter by origin">
+          <button type="button" class="on" data-origin="all">All (<span id="cAll">0</span>)</button>
+          <button type="button" data-origin="owner_verified">Owner-Verified (<span id="cOwner">0</span>)</button>
+          <button type="button" data-origin="public_finding">Public Findings (<span id="cPub">0</span>)</button>
         </div>
-        <div class="dm-filters-right">
-          <select id="dmStatusSel" class="dm-select" aria-label="Filter by verification status">
-            <option value="all">All verification states</option>
-            <option value="owner_verified">Owner-Verified</option>
-            <option value="verified_public">Verified Public Source</option>
-            <option value="needs_verification">Needs Due Diligence</option>
-          </select>
-          <input id="dmSearch" class="dm-search" type="search" placeholder="Filter MW, transformer, chiller, state, source…">
-        </div>
+        <button type="button" class="dm-select" id="dmShowAllTracks" style="cursor:pointer">Show All Categories</button>
+      </div>
+      <div class="dm-tb-right">
+        <select id="dmStatusSel" class="dm-select" aria-label="Filter by verification status">
+          <option value="all">All verification states</option>
+          <option value="owner_verified">Owner-Verified</option>
+          <option value="verified_public">Verified Public Source</option>
+          <option value="needs_verification">Needs Due Diligence</option>
+        </select>
+        <input id="dmSearch" class="dm-search" type="search" placeholder="Search MW, transformer, chiller, state, source…">
       </div>
     </div>
-
-    <div id="dmFeed"><div class="dm-empty"><div class="big">Loading verified deals…</div></div></div>
-  </section>
-
-  <section class="dm-sources-box" aria-label="Monitored industry channels">
-    <div class="dm-section-title">Monitored Industry Channels &amp; Recovery Networks</div>
-    <p style="font-size:13px;color:var(--text2);margin:6px 0 0;line-height:1.55">Public findings are sourced and cross-checked across industrial recovery associations, utility surplus exchanges, liquidation houses, and commercial brokerage feeds before being presented as verified opportunities.</p>
-    <div class="dm-sources-grid" id="dmSources"></div>
-  </section>
-
-  <section class="dm-secondary" aria-label="Supporting company profiles">
-    <div>
-      <div class="dm-section-title">Supporting Reference · Secondary to Live Deals</div>
-      <div style="font-size:14px;color:var(--text);font-weight:500;margin-top:4px">Energy, Data Center &amp; Power Equipment Company Profiles</div>
-      <div style="font-size:12.5px;color:var(--text2);margin-top:2px">Company profiles stay in the background — browse EPCs, reconditioners, utilities, and infrastructure investors only when supporting a live deal.</div>
+    <div class="dm-legend">
+      <div class="dm-legend-items">
+        <span class="dm-dot owner"><b>Owner-Verified</b> (direct on Pegasus)</span>
+        <span class="dm-dot public"><b>Public Market Finding</b> (3rd-party source · Not Pegasus Inventory)</span>
+      </div>
+      <span>Click any row to open full Deal Dossier →</span>
     </div>
-    <a class="btn btn-ghost" href="/directory/energy">Open Energy &amp; Infra Directory →</a>
+
+    <div class="dm-table-wrap" id="dmTableWrap">
+      <div class="dm-empty"><div class="big">Loading verified deals…</div></div>
+    </div>
+    <div class="dm-mobile-list" id="dmMobileList"></div>
+  </section>
+
+  <section class="dm-below">
+    <div class="dm-box">
+      <div class="dm-box-hd">Monitored Industry Channels &amp; Recovery Networks</div>
+      <div style="font-size:12.5px;color:var(--text2);line-height:1.5">Public findings are verified against original listings before being surfaced — third-party lots are never represented as Pegasus-owned inventory.</div>
+      <div class="dm-src-pills" id="dmSources"></div>
+    </div>
+    <div class="dm-box">
+      <div class="dm-box-hd">Supporting Company Profiles (Secondary)</div>
+      <div style="font-size:12.5px;color:var(--text2);line-height:1.5;margin-bottom:12px">Real deals come first. Use company profiles as supporting background on equipment suppliers, EPCs, and energy partners.</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <a class="btn btn-ghost" style="font-size:12px;justify-content:space-between" href="/u/jimmy-hayes">Jimmy Hayes · Data Power Supply (BTM Power · BESS · MDC) →</a>
+        <a class="btn btn-ghost" style="font-size:12px;justify-content:space-between" href="/directory/energy">Browse Energy &amp; Infra Directory →</a>
+      </div>
+    </div>
   </section>
 
   <details class="dm-radar">
     <summary><span>Infrastructure Market Radar — Macro Context &amp; Historical Signals</span><span style="font-family:var(--mono);font-size:10px;color:var(--text3)">EXPAND ▾</span></summary>
-    <p style="font-size:12.5px;color:var(--text2);margin:10px 0 0;line-height:1.55">Background macro reporting from public industry sources. Context only — never inventory available through Pegasus.</p>
-    <div id="infSignals" style="margin-top:12px"></div>
+    <p style="font-size:12px;color:var(--text2);margin:8px 0 0;line-height:1.5">Background public industry reporting. Macro context only — never inventory available through Pegasus.</p>
+    <div id="infSignals" style="margin-top:10px"></div>
   </details>
 
   <div class="dm-note">
-    <b>Provenance, attribution &amp; compliance.</b> Pegasus Capital Network operates this Deal Monitor as an information, discovery, and introduction workbench. <b>Public Market Findings are third-party listings and are never represented as Pegasus-owned inventory.</b> All specifications, megawatt figures, lot reserves, zoning entitlements, and delivery timelines on public findings originate from third-party notices and must be independently verified prior to commitment. Pegasus is not a broker-dealer, securities intermediary, real-estate broker, auctioneer, or energy broker; regulated transactions are executed solely through appropriately licensed parties under separate written agreement.
+    <b>Provenance, attribution &amp; compliance.</b> Pegasus Capital Network operates this Deal Monitor as an information, discovery, and introduction workbench. <b>Public Market Findings are third-party listings and are never represented as Pegasus-owned inventory.</b> Specifications, megawatt figures, auction reserves, zoning entitlements, and delivery timelines originate from third-party notices and must be independently verified prior to commitment. Pegasus is not a broker-dealer, securities intermediary, real-estate broker, auctioneer, or energy broker; regulated transactions are executed solely through appropriately licensed parties under separate written agreement.
   </div>
 </main>
 
+<!-- Slide-Over Deal Dossier Drawer -->
+<div class="dm-drawer-bg" id="dmDrawerBg">
+  <aside class="dm-drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+    <div class="dm-drawer-banner public" id="drBanner">
+      <span id="drBannerTxt">Public Market Finding · Not Pegasus Inventory</span>
+      <button type="button" class="dm-drawer-close" id="drClose" aria-label="Close dossier">✕</button>
+    </div>
+    <div class="dm-drawer-body" id="drBody"></div>
+    <div class="dm-drawer-foot" id="drFoot"></div>
+  </aside>
+</div>
+
+<!-- Inquiry / Verification Modal -->
 <div class="dm-modal-bg" id="dmModalBg">
   <div class="dm-modal" role="dialog" aria-modal="true" aria-labelledby="dmModalTitle">
-    <h3 id="dmModalTitle">Inquire / Request Verification</h3>
+    <h3 id="dmModalTitle">Request Verification / Inquire</h3>
     <p class="sub" id="dmModalSub"></p>
     <form id="dmInqForm">
       <input type="text" id="inqHp" name="website_hp" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0">
@@ -264,12 +291,11 @@ Pegasus.boot(async function(){
   document.body.insertAdjacentHTML('beforeend', Pegasus.footer());
   var esc = Pegasus.esc;
 
-  var TRACKS = [
-    { id: 'all', label: 'All Deals' },
-    { id: 'equipment_for_sale', label: 'Equipment for Sale' },
-    { id: 'equipment_wanted', label: 'Equipment Wanted' },
-    { id: 'powered_land', label: 'Powered Land' },
-    { id: 'projects_opportunities', label: 'Projects & Opportunities' }
+  var TRACK_TILES = [
+    { id: 'equipment_for_sale', name: 'Equipment for Sale', desc: 'New, refurbished & surplus transformers, inverters, chillers, switchgear' },
+    { id: 'equipment_wanted', name: 'Equipment Wanted', desc: 'Verified buyer configurations, quantities, budgets & needed-by dates' },
+    { id: 'powered_land', name: 'Powered Land', desc: 'Acres, MW capacity, utility status, gas, fiber, water & interconnection' },
+    { id: 'projects_opportunities', name: 'Projects & Opportunities', desc: 'Calls for Sites, operating/dev assets, closures & capital/JV mandates' }
   ];
   var TRACK_LABEL = {
     equipment_for_sale: 'Equipment for Sale',
@@ -279,29 +305,28 @@ Pegasus.boot(async function(){
   };
   var COND_LABEL = {
     new: 'New',
-    new_uninstalled: 'New · Never Installed',
+    new_uninstalled: 'New · Uninstalled',
     refurbished: 'Refurbished',
     surplus: 'Surplus',
     used: 'Used'
   };
   var POWER_LABEL = {
     energized: 'Energized',
-    reserved: 'Reserved (Signed Utility)',
+    reserved: 'Reserved (Signed)',
     contracted: 'Contracted',
     study_complete: 'Study Complete',
-    headroom_unconfirmed: 'Grid Headroom (Unconfirmed)',
+    headroom_unconfirmed: 'Headroom (Unconfirmed)',
     requested: 'Requested'
   };
   var STAGE_LABEL = {
     operating: 'Operating Asset',
     development: 'Development',
-    lease: 'Lease Opportunity',
-    cancelled: 'Cancelled / Closure Liquidation',
-    distressed: 'Distressed / ABC',
-    call_for_sites: 'Active Call for Sites / RFP',
-    capital_jv: 'Capital / JV Mandate'
+    lease: 'Lease',
+    cancelled: 'Closure / ABC',
+    distressed: 'Distressed',
+    call_for_sites: 'Call for Sites / RFP',
+    capital_jv: 'Capital / JV'
   };
-
   var LEGACY_CAT_MAP = {
     powered_land: 'powered_land',
     equipment_tech: 'equipment_for_sale',
@@ -312,10 +337,11 @@ Pegasus.boot(async function(){
   };
 
   var state = {
-    track: 'all',
+    track: 'equipment_for_sale',
     origin: 'all',
     status: 'all',
     q: '',
+    selectedSlug: null,
     deals: [],
     counts: { total: 0, owner_verified: 0, public_finding: 0, by_track: {} },
     sources: []
@@ -326,128 +352,68 @@ Pegasus.boot(async function(){
     var qt = sp.get('track');
     var qc = sp.get('cat');
     var qo = sp.get('origin');
-    if (qt && TRACK_LABEL[qt]) state.track = qt;
+    if (qt === 'all' || (qt && TRACK_LABEL[qt])) state.track = qt;
     else if (qc && LEGACY_CAT_MAP[qc]) state.track = LEGACY_CAT_MAP[qc];
     if (qo === 'owner_verified' || qo === 'public_finding') state.origin = qo;
   } catch (_) {}
 
-  function renderTabs() {
+  function shortText(v, max) {
+    var s = String(v || '').trim();
+    if (!s) return '—';
+    return s.length > max ? s.slice(0, max - 1) + '…' : s;
+  }
+
+  function statusPill(d) {
+    var o = d.origin_type === 'owner_verified'
+      ? '<span class="dm-pill owner">Owner-Verified</span>'
+      : '<span class="dm-pill public">Public Source</span>';
+    var v = d.verification_status === 'owner_verified'
+      ? ''
+      : (d.verification_status === 'verified_public'
+        ? '<span class="dm-pill verified">Verified</span>'
+        : '<span class="dm-pill caution">Check DD</span>');
+    return '<div style="display:flex;gap:5px;flex-wrap:wrap">' + o + v + '</div>';
+  }
+
+  function deadlineCell(d) {
+    if (d.deadline_at) return '<span class="dm-pill urgent">' + esc(d.deadline_at) + '</span>';
+    return '<span style="font-size:12px">' + esc(shortText(d.delivery_timeline, 44)) + '</span>';
+  }
+
+  function renderTiles() {
     var by = state.counts.by_track || {};
-    document.getElementById('dmTabs').innerHTML = TRACKS.map(function(t) {
-      var cnt = t.id === 'all' ? (state.counts.total || 0) : (by[t.id] || 0);
-      return '<button type="button" class="dm-tab' + (state.track === t.id ? ' on' : '') + '" data-track="' + t.id + '">' +
-        esc(t.label) + ' <span class="cnt">' + esc(cnt) + '</span></button>';
+    document.getElementById('dmTiles').innerHTML = TRACK_TILES.map(function(t) {
+      var cnt = by[t.id] || 0;
+      return '<button type="button" class="dm-tile' + (state.track === t.id ? ' on' : '') + '" data-track="' + t.id + '">' +
+        '<div class="dm-tile-top"><span class="dm-tile-name">' + esc(t.name) + '</span><span class="dm-tile-cnt">' + esc(cnt) + '</span></div>' +
+        '<div class="dm-tile-desc">' + esc(t.desc) + '</div>' +
+      '</button>';
     }).join('');
-    document.querySelectorAll('#dmTabs .dm-tab').forEach(function(btn) {
+    document.querySelectorAll('#dmTiles .dm-tile').forEach(function(btn) {
       btn.onclick = function() {
         state.track = btn.getAttribute('data-track');
-        renderTabs();
-        renderFeed();
+        renderTiles();
+        renderTable();
       };
     });
+    var allBtn = document.getElementById('dmShowAllTracks');
+    allBtn.style.background = state.track === 'all' ? 'var(--text)' : 'var(--bg2)';
+    allBtn.style.color = state.track === 'all' ? 'var(--bg)' : 'var(--text)';
+    allBtn.textContent = 'All Categories (' + (state.counts.total || 0) + ')';
   }
 
   function renderOriginSeg() {
+    document.getElementById('cAll').textContent = state.counts.total || 0;
+    document.getElementById('cOwner').textContent = state.counts.owner_verified || 0;
+    document.getElementById('cPub').textContent = state.counts.public_finding || 0;
     document.querySelectorAll('#dmOriginSeg button').forEach(function(btn) {
       btn.classList.toggle('on', btn.getAttribute('data-origin') === state.origin);
       btn.onclick = function() {
         state.origin = btn.getAttribute('data-origin');
         renderOriginSeg();
-        renderFeed();
+        renderTable();
       };
     });
-  }
-
-  function statusBadge(st) {
-    if (st === 'owner_verified') return '<span class="dm-badge verified">Owner-Verified</span>';
-    if (st === 'verified_public') return '<span class="dm-badge verified">Verified Public</span>';
-    return '<span class="dm-badge caution">Needs Due Diligence</span>';
-  }
-
-  function buildSpecs(d) {
-    var items = [];
-    if (d.deal_track === 'equipment_for_sale' || d.deal_track === 'equipment_wanted') {
-      if (d.equipment_condition) items.push({ k: 'Condition', v: COND_LABEL[d.equipment_condition] || d.equipment_condition });
-      if (d.quantity) items.push({ k: 'Quantity', v: d.quantity });
-      if (d.price_label) items.push({ k: d.deal_track === 'equipment_wanted' ? 'Budget' : 'Price / Terms', v: d.price_label });
-      if (d.warehouse_location) items.push({ k: 'Warehouse / Yard', v: d.warehouse_location });
-      if (d.delivery_timeline) items.push({ k: d.deal_track === 'equipment_wanted' ? 'Required Timeline' : 'Lead Time / Removal', v: d.delivery_timeline });
-      if (d.power_capacity_label) items.push({ k: 'Rating / Capacity', v: d.power_capacity_label });
-      if (d.model_specs) items.push({ k: d.deal_track === 'equipment_wanted' ? 'Required Configuration' : 'Model & Specifications', v: d.model_specs, wide: true });
-    } else if (d.deal_track === 'powered_land') {
-      if (d.acreage != null) items.push({ k: 'Acreage', v: Number(d.acreage).toLocaleString() + ' acres' });
-      if (d.power_capacity_label || d.mw_capacity) items.push({ k: 'Power Capacity', v: d.power_capacity_label || (d.mw_capacity + ' MW') });
-      if (d.power_status) items.push({ k: 'Power Status', v: POWER_LABEL[d.power_status] || d.power_status });
-      if (d.price_label) items.push({ k: 'Price / Terms', v: d.price_label });
-      if (d.utility_provider) items.push({ k: 'Utility / ISO', v: d.utility_provider });
-      if (d.zoning) items.push({ k: 'Zoning / Entitlement', v: d.zoning });
-      if (d.gas_availability) items.push({ k: 'Gas', v: d.gas_availability });
-      if (d.fiber_availability) items.push({ k: 'Fiber', v: d.fiber_availability });
-      if (d.water_availability) items.push({ k: 'Water', v: d.water_availability });
-      if (d.delivery_timeline) items.push({ k: 'Interconnection / Delivery', v: d.delivery_timeline, wide: true });
-    } else {
-      if (d.project_stage) items.push({ k: 'Stage / Type', v: STAGE_LABEL[d.project_stage] || d.project_stage });
-      if (d.power_capacity_label || d.mw_capacity) items.push({ k: 'Power / Capacity', v: d.power_capacity_label || (d.mw_capacity + ' MW') });
-      if (d.power_status) items.push({ k: 'Power Status', v: POWER_LABEL[d.power_status] || d.power_status });
-      if (d.price_label) items.push({ k: 'Terms / Structure', v: d.price_label });
-      if (d.delivery_timeline) items.push({ k: 'Target Timeline', v: d.delivery_timeline });
-      if (d.zoning) items.push({ k: 'Zoning / Permitting', v: d.zoning });
-      if (d.capital_or_supplier_need) items.push({ k: 'Requirement / Need', v: d.capital_or_supplier_need, wide: true });
-      if (d.model_specs) items.push({ k: 'Key Assets Included', v: d.model_specs, wide: true });
-    }
-    return items;
-  }
-
-  function renderCard(d) {
-    var isOwner = d.origin_type === 'owner_verified';
-    var specs = buildSpecs(d);
-    var loc = [d.location, d.market].filter(Boolean).join(' · ');
-    var contactBits = [d.contact_name, d.contact_org, d.contact_phone].filter(Boolean).join(' · ');
-    var srcHtml = d.source_url
-      ? '<a href="' + esc(d.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.source_name) + ' ↗</a>'
-      : '<b>' + esc(d.source_name || 'Unknown') + '</b>';
-
-    return '<article class="dm-card ' + (isOwner ? 'origin-owner' : 'origin-public') + '">' +
-      '<div class="dm-card-strip">' +
-        '<span class="dm-origin-pill ' + (isOwner ? 'owner' : 'public') + '">' +
-          (isOwner ? 'Owner-Verified · Direct on Pegasus' : 'Public Market Finding · Not Pegasus Inventory') +
-        '</span>' +
-        '<div class="dm-badges">' +
-          '<span class="dm-badge track">' + esc(TRACK_LABEL[d.deal_track] || d.deal_track) + '</span>' +
-          statusBadge(d.verification_status) +
-          (d.deadline_at ? '<span class="dm-badge urgent">Deadline: ' + esc(d.deadline_at) + '</span>' : '') +
-        '</div>' +
-      '</div>' +
-      '<div class="dm-card-body">' +
-        '<div class="dm-card-head"><div>' +
-          '<h3>' + esc(d.title) + '</h3>' +
-          (loc ? '<div class="dm-loc">' + esc(loc) + '</div>' : '') +
-        '</div></div>' +
-        (d.summary ? '<div class="dm-sum">' + esc(d.summary) + '</div>' : '') +
-        (specs.length ? '<div class="dm-specs">' + specs.map(function(s) {
-          return '<div class="dm-spec' + (s.wide ? ' wide' : '') + '"><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v) + '</div></div>';
-        }).join('') + '</div>' : '') +
-        (d.verification_notes ? '<div class="dm-caveat"><b>Verification &amp; Due-Diligence Note:</b> ' + esc(d.verification_notes) + '</div>' : '') +
-        '<div class="dm-prov">' +
-          '<span>Source: ' + srcHtml + (d.source_channel ? ' (' + esc(d.source_channel) + ')' : '') + '</span>' +
-          '<span>Published: <b>' + esc(d.published_at || '—') + '</b></span>' +
-          '<span>Last Verified: <b>' + esc(d.last_verified_at || '—') + '</b></span>' +
-          (contactBits ? '<span>Contact: <b>' + esc(contactBits) + '</b></span>' : '') +
-          (d.supporting_company_slug ? '<span>Company: <a href="/business/' + esc(d.supporting_company_slug) + '">Profile ↗</a></span>' : '') +
-        '</div>' +
-      '</div>' +
-      '<div class="dm-card-foot">' +
-        '<div class="dm-attr">' + esc(d.ownership_disclaimer || '') + '</div>' +
-        '<div class="dm-acts">' +
-          (isOwner && d.legacy_listing_slug
-            ? '<a class="btn btn-ghost" style="font-size:12px;padding:7px 13px" href="/infrastructure/listing/' + esc(d.legacy_listing_slug) + '">View Listing</a>'
-            : (d.source_url ? '<a class="btn btn-ghost" style="font-size:12px;padding:7px 13px" href="' + esc(d.source_url) + '" target="_blank" rel="noopener noreferrer">Original Source ↗</a>' : '')) +
-          '<button type="button" class="btn btn-pri" style="font-size:12px;padding:7px 13px" data-inq-slug="' + esc(d.slug || '') + '">' +
-            (isOwner ? 'Inquire via Pegasus' : 'Request Verification / Match') +
-          '</button>' +
-        '</div>' +
-      '</div>' +
-    '</article>';
   }
 
   function filteredDeals() {
@@ -467,53 +433,222 @@ Pegasus.boot(async function(){
     });
   }
 
-  function renderFeed() {
-    var host = document.getElementById('dmFeed');
+  function tableHeadersFor(track) {
+    if (track === 'equipment_for_sale') return ['Equipment / Lot', 'Condition', 'Qty', 'Price / Terms', 'Location', 'Timeline / Close', 'Origin & Status', ''];
+    if (track === 'equipment_wanted') return ['Required Equipment', 'Condition', 'Qty', 'Budget', 'Location', 'Needed By', 'Origin & Status', ''];
+    if (track === 'powered_land') return ['Site / Market', 'Power (MW)', 'Power Status', 'Acres', 'Utility / Terms', 'Energization', 'Origin & Status', ''];
+    if (track === 'projects_opportunities') return ['Project / Mandate', 'Type', 'Capacity', 'Location', 'Deadline / Target', 'Origin & Status', ''];
+    return ['Opportunity', 'Category', 'Key Spec / Capacity', 'Location', 'Deadline / Terms', 'Origin & Status', ''];
+  }
+
+  function tableRowCells(d, track) {
+    var titleCell = '<span class="dm-row-title">' + esc(d.title) + '</span><span class="dm-row-sub">Source: ' + esc(d.source_name) + ' · Verified ' + esc(d.last_verified_at || '—') + '</span>';
+    if (track === 'equipment_for_sale' || track === 'equipment_wanted') {
+      return [
+        titleCell,
+        '<span class="dm-cell-strong">' + esc(COND_LABEL[d.equipment_condition] || d.equipment_condition || '—') + '</span>',
+        esc(shortText(d.quantity, 28)),
+        esc(shortText(d.price_label, 38)),
+        esc(shortText(d.warehouse_location || d.location, 28)),
+        deadlineCell(d),
+        statusPill(d),
+        '<span class="dm-row-btn">Inspect →</span>'
+      ];
+    }
+    if (track === 'powered_land') {
+      return [
+        titleCell,
+        '<span class="dm-cell-strong">' + esc(shortText(d.power_capacity_label || (d.mw_capacity ? d.mw_capacity + ' MW' : '—'), 36)) + '</span>',
+        '<span class="dm-pill' + (d.power_status === 'headroom_unconfirmed' ? ' caution' : '') + '">' + esc(POWER_LABEL[d.power_status] || d.power_status || '—') + '</span>',
+        d.acreage != null ? '<span class="dm-cell-strong">' + esc(Number(d.acreage).toLocaleString()) + ' ac</span>' : '—',
+        esc(shortText(d.utility_provider || d.price_label, 34)),
+        esc(shortText(d.delivery_timeline, 36)),
+        statusPill(d),
+        '<span class="dm-row-btn">Inspect →</span>'
+      ];
+    }
+    if (track === 'projects_opportunities') {
+      return [
+        titleCell,
+        '<span class="dm-pill track">' + esc(STAGE_LABEL[d.project_stage] || d.project_stage || 'Project') + '</span>',
+        '<span class="dm-cell-strong">' + esc(shortText(d.power_capacity_label || (d.mw_capacity ? d.mw_capacity + ' MW' : '—'), 30)) + '</span>',
+        esc(shortText(d.location, 28)),
+        deadlineCell(d),
+        statusPill(d),
+        '<span class="dm-row-btn">Inspect →</span>'
+      ];
+    }
+    var keySpec = d.power_capacity_label || (d.mw_capacity ? d.mw_capacity + ' MW' : '') || (d.quantity ? (COND_LABEL[d.equipment_condition] || '') + ' · ' + d.quantity : '') || shortText(d.price_label, 32);
+    return [
+      titleCell,
+      '<span class="dm-pill track">' + esc(TRACK_LABEL[d.deal_track] || d.deal_track) + '</span>',
+      '<span class="dm-cell-strong">' + esc(shortText(keySpec, 34)) + '</span>',
+      esc(shortText(d.location, 26)),
+      deadlineCell(d),
+      statusPill(d),
+      '<span class="dm-row-btn">Inspect →</span>'
+    ];
+  }
+
+  function renderTable() {
+    var wrap = document.getElementById('dmTableWrap');
+    var mob = document.getElementById('dmMobileList');
     var list = filteredDeals();
+
     if (!list.length) {
       var isWanted = state.track === 'equipment_wanted';
-      host.innerHTML = '<div class="dm-empty">' +
-        '<div class="big">' + (isWanted ? 'No verified Equipment Wanted requests published yet' : 'No matching deals for these filters') + '</div>' +
-        '<div style="font-size:13px;max-width:56ch;margin:0 auto 16px;line-height:1.55">' +
+      var emptyHtml = '<div class="dm-empty">' +
+        '<div class="big">' + (isWanted ? 'No verified Equipment Wanted requests yet' : 'No deals match these filters') + '</div>' +
+        '<div style="font-size:13px;max-width:54ch;margin:0 auto 16px;line-height:1.5">' +
           (isWanted
-            ? 'We only publish real, verified buyer configurations — nothing is invented. Need transformers, switchgear, generators, UPS, or cooling capacity? Post your exact configuration, quantity, budget, and timeline.'
-            : 'Adjust your track, origin, or search filters, or submit a verified asset or buyer requirement.') +
+            ? 'We only list real, verified buyer specs — nothing is invented. Need transformers, switchgear, turbines, generators, BESS, or chillers? Post your exact spec, quantity, budget, and timeline.'
+            : 'Try switching categories, clearing search, or posting a verified requirement.') +
         '</div>' +
-        '<a class="btn btn-pri" href="/infrastructure-submit.html' + (state.track !== 'all' ? '?track=' + encodeURIComponent(state.track) : '') + '">Post a Verified Requirement or Lot</a>' +
+        '<a class="btn btn-pri" href="/infrastructure-submit.html' + (state.track !== 'all' ? '?track=' + encodeURIComponent(state.track) : '') + '">+ Post Verified Lot or Requirement</a>' +
       '</div>';
+      wrap.innerHTML = emptyHtml;
+      mob.innerHTML = emptyHtml;
       return;
     }
 
-    var owners = list.filter(function(d) { return d.origin_type === 'owner_verified'; });
-    var publics = list.filter(function(d) { return d.origin_type !== 'owner_verified'; });
-    var html = '';
+    var headers = tableHeadersFor(state.track);
+    var thead = '<thead><tr>' + headers.map(function(h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>';
+    var tbody = '<tbody>' + list.map(function(d) {
+      var cls = (d.origin_type === 'owner_verified' ? 'origin-owner' : 'origin-public') + (state.selectedSlug === d.slug ? ' sel' : '');
+      var cells = tableRowCells(d, state.track);
+      return '<tr class="' + cls + '" data-slug="' + esc(d.slug || '') + '">' + cells.map(function(c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody>';
+    wrap.innerHTML = '<table class="dm-table">' + thead + tbody + '</table>';
 
-    if (owners.length) {
-      html += '<div class="dm-section-hd">' +
-        '<div class="dm-section-title">Owner-Verified Listings (' + owners.length + ')</div>' +
-        '<div class="dm-section-sub">Confirmed directly by owners / principals on Pegasus</div>' +
-      '</div><div class="dm-grid">' + owners.map(renderCard).join('') + '</div>';
-    }
-    if (publics.length) {
-      html += '<div class="dm-section-hd">' +
-        '<div class="dm-section-title">Public Market Findings (' + publics.length + ')</div>' +
-        '<div class="dm-section-sub">Third-party public listings &amp; auctions — NOT Pegasus-owned inventory</div>' +
-      '</div><div class="dm-grid">' + publics.map(renderCard).join('') + '</div>';
-    }
+    mob.innerHTML = list.map(function(d) {
+      var cls = d.origin_type === 'owner_verified' ? 'origin-owner' : 'origin-public';
+      var f1 = d.power_capacity_label || (d.equipment_condition ? (COND_LABEL[d.equipment_condition] + (d.quantity ? ' · ' + d.quantity : '')) : (STAGE_LABEL[d.project_stage] || ''));
+      return '<div class="dm-m-row ' + cls + '" data-slug="' + esc(d.slug || '') + '">' +
+        '<div class="dm-m-meta">' + statusPill(d) + (d.deadline_at ? '<span class="dm-pill urgent">' + esc(d.deadline_at) + '</span>' : '') + '</div>' +
+        '<div class="dm-row-title">' + esc(d.title) + '</div>' +
+        '<div class="dm-m-facts">' + (f1 ? '<span><b>' + esc(shortText(f1, 44)) + '</b></span>' : '') + (d.location ? '<span>' + esc(d.location) + '</span>' : '') + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--text3)"><span>' + esc(d.source_name) + '</span><span class="dm-row-btn">Open Dossier →</span></div>' +
+      '</div>';
+    }).join('');
 
-    host.innerHTML = html;
-    host.querySelectorAll('[data-inq-slug]').forEach(function(btn) {
-      btn.onclick = function() {
-        var slug = btn.getAttribute('data-inq-slug');
+    function wireClick(el) {
+      el.onclick = function() {
+        var slug = el.getAttribute('data-slug');
         var deal = state.deals.filter(function(x) { return x.slug === slug; })[0];
-        if (deal) openModal(deal);
+        if (deal) openDrawer(deal);
       };
-    });
+    }
+    wrap.querySelectorAll('tbody tr').forEach(wireClick);
+    mob.querySelectorAll('.dm-m-row').forEach(wireClick);
   }
 
-  // Inquiry / verification modal
-  var modalBg = document.getElementById('dmModalBg');
+  function buildDossierSpecs(d) {
+    var rows = [];
+    if (d.deal_track === 'equipment_for_sale' || d.deal_track === 'equipment_wanted') {
+      if (d.equipment_condition) rows.push({ k: 'Condition', v: COND_LABEL[d.equipment_condition] || d.equipment_condition });
+      if (d.quantity) rows.push({ k: 'Quantity', v: d.quantity });
+      if (d.price_label) rows.push({ k: d.deal_track === 'equipment_wanted' ? 'Budget' : 'Price / Auction Terms', v: d.price_label });
+      if (d.warehouse_location) rows.push({ k: 'Warehouse / Yard', v: d.warehouse_location });
+      if (d.delivery_timeline) rows.push({ k: d.deal_track === 'equipment_wanted' ? 'Needed-By Timeline' : 'Lead Time / Removal', v: d.delivery_timeline });
+      if (d.power_capacity_label) rows.push({ k: 'Rating / Capacity', v: d.power_capacity_label });
+      if (d.model_specs) rows.push({ k: d.deal_track === 'equipment_wanted' ? 'Required Configuration' : 'Model & Specifications', v: d.model_specs, wide: true });
+    } else if (d.deal_track === 'powered_land') {
+      if (d.acreage != null) rows.push({ k: 'Land Area', v: Number(d.acreage).toLocaleString() + ' acres' });
+      if (d.power_capacity_label || d.mw_capacity) rows.push({ k: 'Power Capacity', v: d.power_capacity_label || (d.mw_capacity + ' MW') });
+      if (d.power_status) rows.push({ k: 'Power Status', v: POWER_LABEL[d.power_status] || d.power_status });
+      if (d.price_label) rows.push({ k: 'Price / Lease Terms', v: d.price_label });
+      if (d.utility_provider) rows.push({ k: 'Utility / ISO', v: d.utility_provider });
+      if (d.zoning) rows.push({ k: 'Zoning & Entitlement', v: d.zoning });
+      if (d.gas_availability) rows.push({ k: 'Gas', v: d.gas_availability });
+      if (d.fiber_availability) rows.push({ k: 'Fiber', v: d.fiber_availability });
+      if (d.water_availability) rows.push({ k: 'Water', v: d.water_availability });
+      if (d.delivery_timeline) rows.push({ k: 'Interconnection / Delivery', v: d.delivery_timeline, wide: true });
+    } else {
+      if (d.project_stage) rows.push({ k: 'Stage / Type', v: STAGE_LABEL[d.project_stage] || d.project_stage });
+      if (d.power_capacity_label || d.mw_capacity) rows.push({ k: 'Power / Capacity', v: d.power_capacity_label || (d.mw_capacity + ' MW') });
+      if (d.power_status) rows.push({ k: 'Power Status', v: POWER_LABEL[d.power_status] || d.power_status });
+      if (d.price_label) rows.push({ k: 'Terms / Structure', v: d.price_label });
+      if (d.delivery_timeline) rows.push({ k: 'Target Timeline', v: d.delivery_timeline });
+      if (d.zoning) rows.push({ k: 'Zoning / Permitting', v: d.zoning });
+      if (d.capital_or_supplier_need) rows.push({ k: 'Requirement / Need', v: d.capital_or_supplier_need, wide: true });
+      if (d.model_specs) rows.push({ k: 'Key Assets Included', v: d.model_specs, wide: true });
+    }
+    return rows;
+  }
+
+  var drawerBg = document.getElementById('dmDrawerBg');
   var activeDeal = null;
+
+  function openDrawer(d) {
+    activeDeal = d;
+    state.selectedSlug = d.slug;
+    renderTable();
+
+    var isOwner = d.origin_type === 'owner_verified';
+    var banner = document.getElementById('drBanner');
+    banner.className = 'dm-drawer-banner ' + (isOwner ? 'owner' : 'public');
+    document.getElementById('drBannerTxt').textContent = isOwner
+      ? 'Owner-Verified Listing · Direct on Pegasus'
+      : 'Public Market Finding · Third-Party Source (Not Pegasus Inventory)';
+
+    var specs = buildDossierSpecs(d);
+    var loc = [d.location, d.market].filter(Boolean).join(' · ');
+    var contactStr = [d.contact_name, d.contact_org, d.contact_phone].filter(Boolean).join(' · ') || 'Via Pegasus Inquiry';
+    var srcLink = d.source_url
+      ? '<a href="' + esc(d.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.source_name) + ' ↗</a>'
+      : esc(d.source_name || '—');
+
+    document.getElementById('drBody').innerHTML =
+      '<div class="dm-drawer-badges">' +
+        '<span class="dm-pill track">' + esc(TRACK_LABEL[d.deal_track] || d.deal_track) + '</span>' +
+        (d.verification_status === 'owner_verified' ? '<span class="dm-pill owner">Owner-Verified</span>' : (d.verification_status === 'verified_public' ? '<span class="dm-pill verified">Verified Public Source</span>' : '<span class="dm-pill caution">Needs Due Diligence</span>')) +
+        (d.deadline_at ? '<span class="dm-pill urgent">Deadline: ' + esc(d.deadline_at) + '</span>' : '') +
+      '</div>' +
+      '<h2 id="drTitle">' + esc(d.title) + '</h2>' +
+      (loc ? '<div class="dm-drawer-loc">' + esc(loc) + '</div>' : '') +
+      (specs.length ? '<div class="dm-drawer-sec">Structured Specifications</div><div class="dm-spec-grid">' + specs.map(function(s) {
+        return '<div class="dm-spec-cell' + (s.wide ? ' wide' : '') + '"><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v) + '</div></div>';
+      }).join('') + '</div>' : '') +
+      (d.summary ? '<div class="dm-drawer-sec">Overview</div><div class="dm-drawer-sum">' + esc(d.summary) + '</div>' : '') +
+      (d.verification_notes ? '<div class="dm-drawer-sec">Verification &amp; What to Check Before Acting</div><div class="dm-caveat"><b>Due-Diligence Note:</b> ' + esc(d.verification_notes) + '</div>' : '') +
+      '<div class="dm-drawer-sec">Provenance, Dates &amp; Contact</div>' +
+      '<div class="dm-prov-box">' +
+        '<div><span class="k">Source</span>' + srcLink + '</div>' +
+        '<div><span class="k">Channel</span>' + esc(d.source_channel || '—') + '</div>' +
+        '<div><span class="k">Published</span>' + esc(d.published_at || '—') + '</div>' +
+        '<div><span class="k">Last Verified</span>' + esc(d.last_verified_at || '—') + '</div>' +
+        '<div style="grid-column:1/-1"><span class="k">Contact</span>' + esc(contactStr) + '</div>' +
+      '</div>' +
+      '<div class="dm-drawer-disc">' + esc(d.ownership_disclaimer || '') + '</div>';
+
+    document.getElementById('drFoot').innerHTML =
+      (isOwner && d.legacy_listing_slug
+        ? '<a class="btn btn-ghost" href="/infrastructure/listing/' + esc(d.legacy_listing_slug) + '">Open Full Listing Page ↗</a>'
+        : (d.source_url ? '<a class="btn btn-ghost" href="' + esc(d.source_url) + '" target="_blank" rel="noopener noreferrer">Open Original Source ↗</a>' : '')) +
+      '<button type="button" class="btn btn-pri" id="drInqBtn">' + (isOwner ? 'Inquire via Pegasus' : 'Request Verification / Submit Match') + '</button>';
+
+    document.getElementById('drInqBtn').onclick = function() { openModal(d); };
+    drawerBg.classList.add('on');
+    try { history.replaceState(null, '', '#deal=' + encodeURIComponent(d.slug || '')); } catch (_) {}
+  }
+
+  function closeDrawer() {
+    drawerBg.classList.remove('on');
+    state.selectedSlug = null;
+    renderTable();
+    try { if (location.hash.indexOf('#deal=') === 0) history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+  }
+  document.getElementById('drClose').onclick = closeDrawer;
+  drawerBg.onclick = function(e) { if (e.target === drawerBg) closeDrawer(); };
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      if (modalBg.classList.contains('on')) modalBg.classList.remove('on');
+      else if (drawerBg.classList.contains('on')) closeDrawer();
+    }
+  });
+
+  // Inquiry modal
+  var modalBg = document.getElementById('dmModalBg');
   function openModal(deal) {
     activeDeal = deal;
     var isOwner = deal.origin_type === 'owner_verified';
@@ -564,16 +699,21 @@ Pegasus.boot(async function(){
     btn.disabled = false; btn.textContent = 'Send request';
   });
 
+  document.getElementById('dmShowAllTracks').onclick = function() {
+    state.track = 'all';
+    renderTiles();
+    renderTable();
+  };
   document.getElementById('dmStatusSel').onchange = function() {
     state.status = this.value;
-    renderFeed();
+    renderTable();
   };
   document.getElementById('dmSearch').oninput = function() {
     state.q = this.value;
-    renderFeed();
+    renderTable();
   };
 
-  // Prefill inquiry email/name if signed in
+  // Prefill user email if signed in
   var sb = null;
   try { sb = await window.PegSB.ready; } catch (_) { sb = null; }
   if (sb) {
@@ -587,36 +727,39 @@ Pegasus.boot(async function(){
     } catch (_) {}
   }
 
-  // Load Deal Monitor feed from API
-  async function loadMonitor() {
-    try {
-      var res = await fetch('/api/infrastructure-monitor?limit=150');
-      var data = await res.json();
-      if (!res.ok || !data.ok) throw new Error('feed');
+  // Load Deal Monitor API
+  try {
+    var res = await fetch('/api/infrastructure-monitor?limit=150');
+    var data = await res.json();
+    if (res.ok && data && data.ok) {
       state.deals = data.deals || [];
       state.counts = data.counts || state.counts;
       state.sources = data.sources_monitored || [];
       if (data.as_of) document.getElementById('dmAsOf').textContent = data.as_of;
-
-      var by = state.counts.by_track || {};
-      document.getElementById('kTotal').textContent = state.counts.total || 0;
-      document.getElementById('kOwner').textContent = state.counts.owner_verified || 0;
-      document.getElementById('kPublic').textContent = state.counts.public_finding || 0;
-      document.getElementById('kEquip').textContent = (by.equipment_for_sale || 0) + (by.equipment_wanted || 0);
-      document.getElementById('kLandProj').textContent = (by.powered_land || 0) + (by.projects_opportunities || 0);
-
       document.getElementById('dmSources').innerHTML = state.sources.map(function(s) {
-        return '<a class="dm-src-item" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' +
-          '<div class="n">' + esc(s.name) + ' ↗</div><div class="r">' + esc(s.role) + '</div></a>';
+        return '<a class="dm-src-pill" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(s.role) + '">' + esc(s.name) + ' ↗</a>';
       }).join('');
-    } catch (_) {
-      state.deals = [];
     }
-    renderTabs();
-    renderOriginSeg();
-    renderFeed();
+  } catch (_) {
+    state.deals = [];
   }
-  await loadMonitor();
+
+  renderTiles();
+  renderOriginSeg();
+  renderTable();
+
+  // Deep link to specific dossier (#deal=slug)
+  try {
+    if (location.hash && location.hash.indexOf('#deal=') === 0) {
+      var ds = decodeURIComponent(location.hash.slice(6));
+      var found = state.deals.filter(function(x) { return x.slug === ds; })[0];
+      if (found) {
+        state.track = found.deal_track;
+        renderTiles();
+        openDrawer(found);
+      }
+    }
+  } catch (_) {}
 
   // Secondary Macro Signals (kept collapsed in Market Radar)
   if (sb) {
@@ -629,7 +772,7 @@ Pegasus.boot(async function(){
           var t = s.source_url
             ? '<a href="' + esc(s.source_url) + '" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none">' + esc(s.title) + ' ↗</a>'
             : esc(s.title);
-          return '<div style="border-top:1px solid var(--border);padding:10px 0"><div style="font-size:13px;color:var(--text);font-weight:500">' + t + '</div>' +
+          return '<div style="border-top:1px solid var(--border);padding:9px 0"><div style="font-size:13px;color:var(--text);font-weight:500">' + t + '</div>' +
             (s.summary ? '<div style="font-size:12px;color:var(--text2);line-height:1.5;margin-top:2px">' + esc(s.summary) + '</div>' : '') +
             '<div style="font-size:10.5px;color:var(--text3);font-family:var(--mono);margin-top:3px">Public macro signal' + (meta ? ' · ' + esc(meta) : '') + '</div></div>';
         }).join('');
