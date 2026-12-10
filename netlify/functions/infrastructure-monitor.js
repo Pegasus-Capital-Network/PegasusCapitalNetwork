@@ -566,6 +566,109 @@ export default async function handler(req) {
       });
     }
 
+    if (action === 'subscribe_alerts') {
+      if (cleanStr(body.website_hp, 40)) return json(200, { ok: true });
+      const email = cleanEmail(body.email);
+      if (!email) return json(400, { ok: false, error: 'Enter a valid email address.' });
+      const rawTracks = Array.isArray(body.tracks) ? body.tracks : [];
+      const tracks = rawTracks.filter((t) => VALID_TRACKS.has(t));
+      const trackList = tracks.length ? tracks.join(', ') : 'all_tracks';
+      const name = cleanStr(body.name, 100) || email.split('@')[0];
+      const company = cleanStr(body.company, 120) || null;
+
+      await sbFetch('infra_deal_inquiries', {
+        method: 'POST',
+        body: {
+          deal_slug: 'weekly-deal-alert',
+          deal_title: `Weekly Infrastructure Deal Brief (${trackList})`,
+          origin_type: 'public_finding',
+          inquiry_type: 'inquire',
+          requester_name: name,
+          requester_email: email,
+          requester_company: company,
+          message: `Subscribed to Weekly Infrastructure Deal Brief. Tracks: ${trackList}`,
+        },
+      });
+
+      await sendResend({
+        to: ADMIN_EMAIL,
+        replyTo: email,
+        subject: `[Pegasus Infrastructure Alert Subscriber] ${email} (${trackList})`,
+        html:
+          `<h2 style="margin:0 0 10px;font-family:sans-serif">New Weekly Infrastructure Deal Brief Subscriber</h2>` +
+          `<p style="font-family:sans-serif;font-size:14px"><b>Email:</b> ${escHtml(email)}${company ? ' · <b>Company:</b> ' + escHtml(company) : ''}<br>` +
+          `<b>Selected tracks:</b> ${escHtml(trackList)}</p>`,
+      });
+
+      await sendResend({
+        to: email,
+        subject: 'Confirmed: Weekly Infrastructure Deal Brief — Pegasus Capital Network',
+        html:
+          `<p style="font-family:sans-serif;font-size:14px">You're subscribed to the <b>Pegasus Weekly Infrastructure Deal Brief</b>.</p>` +
+          `<p style="font-family:sans-serif;font-size:14px">Every week we send verified equipment lots (transformers, switchgear, chillers, BESS/inverters), powered-land sites (MW & utility status), and active Calls for Sites — keeping owner-verified listings strictly separate from third-party public findings.</p>` +
+          `<p style="font-family:sans-serif;font-size:13px"><a href="${ORIGIN}/infrastructure">Open the live Deal Monitor →</a></p>`,
+      });
+
+      return json(200, {
+        ok: true,
+        message: 'Subscribed! You will receive our Weekly Infrastructure Deal Brief.',
+      });
+    }
+
+    if (action === 'partner_inquiry') {
+      if (cleanStr(body.website_hp, 40)) return json(200, { ok: true });
+      const requester_name = cleanStr(body.name, 100);
+      const requester_email = cleanEmail(body.email);
+      const organization = cleanStr(body.organization, 140);
+      const event_name = cleanStr(body.event_name, 180);
+      const event_dates = cleanStr(body.event_dates, 120);
+      const message = cleanStr(body.message, 2000);
+      if (requester_name.length < 2) return json(400, { ok: false, error: 'Enter your name.' });
+      if (!requester_email) return json(400, { ok: false, error: 'Enter a valid email address.' });
+      if (!organization && !event_name) return json(400, { ok: false, error: 'Enter your organization or conference name.' });
+
+      const deal_title = `Media / Conference Partnership: ${event_name || organization}`;
+      await sbFetch('infra_deal_inquiries', {
+        method: 'POST',
+        body: {
+          deal_slug: 'media-partnership',
+          deal_title,
+          origin_type: 'owner_verified',
+          inquiry_type: 'inquire',
+          requester_name,
+          requester_email,
+          requester_company: organization || null,
+          message: [event_name ? `Event: ${event_name}` : '', event_dates ? `Dates/Location: ${event_dates}` : '', message].filter(Boolean).join('\n'),
+        },
+      });
+
+      await sendResend({
+        to: ADMIN_EMAIL,
+        replyTo: requester_email,
+        subject: `[Pegasus Media Kit Inquiry] ${event_name || organization}`,
+        html:
+          `<h2 style="margin:0 0 10px;font-family:sans-serif">New Media / Conference Partnership Inquiry</h2>` +
+          `<p style="font-family:sans-serif;font-size:14px"><b>Contact:</b> ${escHtml(requester_name)} (${escHtml(organization || '—')}) · ${escHtml(requester_email)}<br>` +
+          `<b>Event / Campaign:</b> ${escHtml(event_name || '—')}<br>` +
+          `<b>Dates / Location:</b> ${escHtml(event_dates || '—')}</p>` +
+          (message ? `<div style="font-family:sans-serif;font-size:14px;padding:12px;background:#f5f7fa;border-radius:8px;white-space:pre-wrap">${escHtml(message)}</div>` : ''),
+      });
+
+      await sendResend({
+        to: requester_email,
+        subject: `Received: Partnership Inquiry — Pegasus Capital Network`,
+        html:
+          `<p style="font-family:sans-serif;font-size:14px">Hi ${escHtml(requester_name)},</p>` +
+          `<p style="font-family:sans-serif;font-size:14px">Thank you for reaching out about a Media / Community Partnership with <b>Pegasus Capital Network</b>. Anatoliy Kanevsky's partnerships desk will reply directly within 1 business day.</p>` +
+          `<p style="font-family:sans-serif;font-size:13px"><a href="${ORIGIN}/media-kit">View Pegasus Media Kit →</a></p>`,
+      });
+
+      return json(200, {
+        ok: true,
+        message: 'Partnership inquiry sent! Our partnerships desk will respond within 1 business day.',
+      });
+    }
+
     return json(400, { ok: false, error: 'Unsupported action.' });
   }
 

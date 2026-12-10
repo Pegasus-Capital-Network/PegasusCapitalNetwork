@@ -148,6 +148,32 @@
 @media(max-width:500px){.dm-fld-row{grid-template-columns:1fr}}
 .dm-modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .dm-err{font-size:12.5px;color:#c0392b;min-height:16px;margin-top:4px}
+
+/* Weekly Deal Alert Bar */
+.dm-alert-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin:0 0 14px;border:1px solid rgba(44,104,196,.28);border-radius:14px;background:linear-gradient(135deg,rgba(44,104,196,.06),rgba(15,37,64,.03))}
+.dm-alert-copy{display:flex;flex-direction:column;gap:2px}
+.dm-alert-copy b{font-size:13.5px;color:var(--text)}
+.dm-alert-copy span{font-size:12px;color:var(--text2)}
+.dm-alert-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dm-alert-tracks{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--text2)}
+.dm-alert-tracks label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.dm-alert-form input[type="email"]{border:1px solid var(--border);border-radius:9px;background:var(--bg1);color:var(--text);padding:7px 11px;font-size:12.5px;min-width:210px;outline:0}
+.dm-alert-form input[type="email"]:focus{border-color:var(--blue)}
+.dm-alert-msg{font-size:12px;color:#0d7a4f;font-weight:500}
+
+/* Reverse Match Checker */
+.dm-matcher{display:none;margin:0 0 16px;border:1px solid var(--border2);border-radius:14px;padding:16px 18px;background:var(--bg1)}
+.dm-matcher.on{display:block}
+.dm-match-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.dm-match-head h3{margin:0;font-size:15px;color:var(--text)}
+.dm-match-controls{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:8px;align-items:end}
+@media(max-width:760px){.dm-match-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.dm-match-controls{grid-template-columns:1fr}}
+.dm-match-results{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.dm-match-hit{border:1px solid var(--border);border-left:3px solid #1f9d55;border-radius:10px;padding:11px 13px;background:var(--bg2);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.dm-match-hit.gap{border-left-color:#d99018}
+.dm-match-hit b{font-size:13px;color:var(--text);display:block}
+.dm-match-hit span{font-size:12px;color:var(--text2);line-height:1.45;display:block;margin-top:2px}
 </style>
 <script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script>
 </head><body>
@@ -161,11 +187,61 @@
     </div>
     <div class="dm-cta">
       <a class="btn btn-pri" href="/infrastructure-submit.html">+ Post Lot, Site or Request</a>
+      <button type="button" class="btn btn-ghost" id="dmToggleMatch">Check Live Buyer Matches</button>
       <a class="btn btn-ghost" href="/directory/energy">Company Directory</a>
     </div>
   </section>
 
   <section class="dm-tiles" id="dmTiles" aria-label="Select deal category"></section>
+
+  <!-- Reverse Match Checker ("Have land or equipment? Check live buyer mandates") -->
+  <section class="dm-matcher" id="dmMatcher" aria-label="Reverse Deal Match Checker">
+    <div class="dm-match-head">
+      <div>
+        <h3>Reverse Deal Match Checker — Do we have live buyers or mandates for your asset?</h3>
+        <div style="font-size:12px;color:var(--text3);margin-top:2px">Enter what you control (powered land MW or power/cooling equipment) to compare instantly against active Calls for Sites and buyer mandates.</div>
+      </div>
+      <button type="button" class="dm-drawer-close" id="dmCloseMatch" aria-label="Close matcher">✕</button>
+    </div>
+    <div class="dm-match-controls">
+      <div class="dm-fld" style="margin:0">
+        <label for="rmType">What you have</label>
+        <select id="rmType">
+          <option value="land">Powered Land / Data-Center Site</option>
+          <option value="equipment">Power / Cooling Equipment Lot</option>
+        </select>
+      </div>
+      <div class="dm-fld" style="margin:0">
+        <label for="rmSpec" id="rmSpecLbl">Available Power (MW)</label>
+        <input id="rmSpec" placeholder="e.g. 80">
+      </div>
+      <div class="dm-fld" style="margin:0">
+        <label for="rmRegion">State / Region &amp; Year</label>
+        <input id="rmRegion" placeholder="e.g. Texas · 2027">
+      </div>
+      <button type="button" class="btn btn-pri" id="rmRunBtn" style="height:39px">Check Matches</button>
+    </div>
+    <div class="dm-match-results" id="rmResults"></div>
+  </section>
+
+  <!-- Weekly Deal Alert Bar -->
+  <section class="dm-alert-bar" aria-label="Weekly Infrastructure Deal Brief signup">
+    <div class="dm-alert-copy">
+      <b>Weekly Infrastructure Deal Brief</b>
+      <span>1 concise email/week with verified MW sites, transformers, chillers, BESS &amp; Calls for Sites — zero spam.</span>
+    </div>
+    <form class="dm-alert-form" id="dmAlertForm">
+      <input type="text" id="alHp" name="website_hp" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0">
+      <div class="dm-alert-tracks">
+        <label><input type="checkbox" name="alTrack" value="equipment_for_sale" checked> Equipment</label>
+        <label><input type="checkbox" name="alTrack" value="powered_land" checked> Powered Land</label>
+        <label><input type="checkbox" name="alTrack" value="projects_opportunities" checked> Projects/RFPs</label>
+      </div>
+      <input type="email" id="alEmail" required placeholder="Work email for weekly brief…" maxlength="160">
+      <button type="submit" class="btn btn-pri" id="alBtn" style="font-size:12.5px;padding:7px 14px">Subscribe Free</button>
+      <span class="dm-alert-msg" id="alMsg"></span>
+    </form>
+  </section>
 
   <section id="monitor" aria-label="Deal Screener">
     <div class="dm-toolbar">
@@ -622,14 +698,67 @@ Pegasus.boot(async function(){
       '<div class="dm-drawer-disc">' + esc(d.ownership_disclaimer || '') + '</div>';
 
     document.getElementById('drFoot').innerHTML =
+      '<button type="button" class="btn btn-ghost" id="drPdfBtn">Export Deal Brief (PDF)</button>' +
       (isOwner && d.legacy_listing_slug
         ? '<a class="btn btn-ghost" href="/infrastructure/listing/' + esc(d.legacy_listing_slug) + '">Open Full Listing Page ↗</a>'
         : (d.source_url ? '<a class="btn btn-ghost" href="' + esc(d.source_url) + '" target="_blank" rel="noopener noreferrer">Open Original Source ↗</a>' : '')) +
       '<button type="button" class="btn btn-pri" id="drInqBtn">' + (isOwner ? 'Inquire via Pegasus' : 'Request Verification / Submit Match') + '</button>';
 
+    document.getElementById('drPdfBtn').onclick = function() { exportDealBriefPdf(d, specs); };
     document.getElementById('drInqBtn').onclick = function() { openModal(d); };
     drawerBg.classList.add('on');
     try { history.replaceState(null, '', '#deal=' + encodeURIComponent(d.slug || '')); } catch (_) {}
+  }
+
+  function exportDealBriefPdf(d, specs) {
+    var isOwner = d.origin_type === 'owner_verified';
+    var loc = [d.location, d.market].filter(Boolean).join(' · ');
+    var contactStr = [d.contact_name, d.contact_org, d.contact_phone].filter(Boolean).join(' · ') || 'Via Pegasus Inquiry';
+    var pageUrl = 'https://pegasuscapitalnetwork.com/infrastructure#deal=' + encodeURIComponent(d.slug || '');
+    var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(d.title) + ' — Pegasus Deal Brief</title>' +
+      '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#0f2036;margin:32px auto;max-width:780px;line-height:1.5;font-size:13px}' +
+      '.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f2540;padding-bottom:12px;margin-bottom:16px}' +
+      '.brand{font-size:18px;font-weight:700;letter-spacing:.02em;color:#0f2540}.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#1b4f8a}' +
+      '.date{font-size:11px;color:#475569;text-align:right}' +
+      '.banner{padding:8px 12px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}' +
+      '.banner.owner{background:#e7f7ef;color:#0d7a4f;border:1px solid #a7e3c5}' +
+      '.banner.public{background:#fef6e6;color:#9a6208;border:1px solid #f2d08b}' +
+      'h1{font-size:21px;line-height:1.22;margin:0 0 4px;color:#0b1626}.loc{font-size:13px;color:#475569;margin-bottom:16px}' +
+      '.sec{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin:16px 0 8px}' +
+      '.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cell{border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;background:#f8fafc}.cell.wide{grid-column:1/-1}' +
+      '.cell .k{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#64748b}.cell .v{font-size:12.5px;font-weight:600;color:#0f2036;margin-top:2px}' +
+      '.caveat{padding:10px 12px;border-radius:6px;background:#fef6e6;border:1px solid #f2d08b;font-size:12px;color:#334155}' +
+      '.prov{border:1px solid #cbd5e1;border-radius:6px;padding:10px 12px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}' +
+      '.foot{margin-top:18px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:10.5px;color:#64748b;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}' +
+      '@media print{body{margin:0}}</style></head><body>' +
+      '<div class="hd"><div class="brand">PEGASUS CAPITAL NETWORK<small>Infrastructure Deal Monitor · 1-Page Deal Brief</small></div>' +
+      '<div class="date">Generated: ' + esc(new Date().toISOString().slice(0, 10)) + '<br>Last Verified: ' + esc(d.last_verified_at || '—') + '</div></div>' +
+      '<div class="banner ' + (isOwner ? 'owner' : 'public') + '">' +
+        (isOwner ? 'Owner-Verified Listing · Direct on Pegasus Capital Network' : 'Public Market Finding · Third-Party Source (Not Pegasus-Owned Inventory)') +
+      '</div>' +
+      '<h1>' + esc(d.title) + '</h1>' +
+      (loc ? '<div class="loc">' + esc(loc) + ' · ' + esc(TRACK_LABEL[d.deal_track] || d.deal_track) + (d.deadline_at ? ' · Deadline: ' + esc(d.deadline_at) : '') + '</div>' : '') +
+      (specs.length ? '<div class="sec">Key Specifications</div><div class="grid">' + specs.map(function(s) {
+        return '<div class="cell' + (s.wide ? ' wide' : '') + '"><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v) + '</div></div>';
+      }).join('') + '</div>' : '') +
+      (d.summary ? '<div class="sec">Overview</div><div>' + esc(d.summary) + '</div>' : '') +
+      (d.verification_notes ? '<div class="sec">Verification &amp; Due-Diligence Notes</div><div class="caveat">' + esc(d.verification_notes) + '</div>' : '') +
+      '<div class="sec">Provenance &amp; Contact</div><div class="prov">' +
+        '<div><b>Source:</b> ' + esc(d.source_name || '—') + '</div>' +
+        '<div><b>Channel:</b> ' + esc(d.source_channel || '—') + '</div>' +
+        '<div><b>Published:</b> ' + esc(d.published_at || '—') + '</div>' +
+        '<div><b>Last Verified:</b> ' + esc(d.last_verified_at || '—') + '</div>' +
+        '<div style="grid-column:1/-1"><b>Contact:</b> ' + esc(contactStr) + '</div>' +
+        (d.source_url ? '<div style="grid-column:1/-1"><b>Original Source URL:</b> ' + esc(d.source_url) + '</div>' : '') +
+      '</div>' +
+      '<div class="foot"><span>' + esc(d.ownership_disclaimer || '') + ' Pegasus is an information and introduction platform, not a broker-dealer or auctioneer.</span><span>Live link: ' + esc(pageUrl) + '</span></div>' +
+      '</body></html>';
+    var w = window.open('', '_blank', 'width=880,height=920');
+    if (!w) { if (Pegasus.toast) Pegasus.toast('Allow pop-ups to export the PDF Deal Brief.'); return; }
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+    setTimeout(function() { try { w.focus(); w.print(); } catch (_) {} }, 250);
   }
 
   function closeDrawer() {
@@ -711,6 +840,127 @@ Pegasus.boot(async function(){
   document.getElementById('dmSearch').oninput = function() {
     state.q = this.value;
     renderTable();
+  };
+
+  // Weekly Deal Brief Alert subscription
+  var alForm = document.getElementById('dmAlertForm');
+  if (alForm) {
+    alForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      var btn = document.getElementById('alBtn');
+      var msg = document.getElementById('alMsg');
+      msg.textContent = ''; msg.style.color = '#0d7a4f';
+      var tracks = [];
+      alForm.querySelectorAll('input[name="alTrack"]:checked').forEach(function(cb) { tracks.push(cb.value); });
+      btn.disabled = true; btn.textContent = 'Saving…';
+      try {
+        var r = await fetch('/api/infrastructure-monitor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'subscribe_alerts',
+            website_hp: document.getElementById('alHp').value,
+            email: document.getElementById('alEmail').value,
+            tracks: tracks
+          })
+        });
+        var d = await r.json();
+        if (!r.ok || !d.ok) throw new Error((d && d.error) || 'Could not subscribe');
+        msg.textContent = 'Subscribed!';
+        document.getElementById('alEmail').value = '';
+        if (Pegasus.toast) Pegasus.toast(d.message || 'Subscribed to Weekly Deal Brief.');
+      } catch (ex) {
+        msg.style.color = '#c0392b';
+        msg.textContent = (ex && ex.message) || 'Error — try again';
+      }
+      btn.disabled = false; btn.textContent = 'Subscribe Free';
+    });
+  }
+
+  // Reverse Match Checker ("Have land or equipment? Check live buyer mandates")
+  var matcherEl = document.getElementById('dmMatcher');
+  var rmType = document.getElementById('rmType');
+  var rmSpec = document.getElementById('rmSpec');
+  var rmSpecLbl = document.getElementById('rmSpecLbl');
+  document.getElementById('dmToggleMatch').onclick = function() {
+    matcherEl.classList.toggle('on');
+    if (matcherEl.classList.contains('on')) matcherEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  document.getElementById('dmCloseMatch').onclick = function() { matcherEl.classList.remove('on'); };
+  rmType.onchange = function() {
+    if (this.value === 'land') {
+      rmSpecLbl.textContent = 'Available Power (MW)';
+      rmSpec.placeholder = 'e.g. 80';
+    } else {
+      rmSpecLbl.textContent = 'Equipment Type / Rating';
+      rmSpec.placeholder = 'e.g. 5 MVA transformer, chiller, inverter';
+    }
+  };
+  document.getElementById('rmRunBtn').onclick = function() {
+    var mode = rmType.value;
+    var spec = (rmSpec.value || '').trim();
+    var region = (document.getElementById('rmRegion').value || '').trim();
+    var host = document.getElementById('rmResults');
+    var matches = [];
+
+    if (mode === 'land') {
+      var mw = parseFloat(spec.replace(/[^0-9.]/g, '')) || 0;
+      state.deals.forEach(function(d) {
+        if (d.deal_track !== 'projects_opportunities') return;
+        if (d.project_stage !== 'call_for_sites' && d.project_stage !== 'capital_jv') return;
+        var reqMw = Number(d.mw_capacity || 0);
+        if (d.project_stage === 'call_for_sites' && reqMw > 0) {
+          if (mw >= reqMw) {
+            matches.push({ deal: d, strong: true, note: 'Size match (' + mw + ' MW meets ' + reqMw + '+ MW mandate). Verify signed utility reservation & entitlement before submission.' });
+          } else if (mw > 0 && mw >= reqMw * 0.5) {
+            matches.push({ deal: d, strong: false, note: 'Below ' + reqMw + ' MW threshold (' + mw + ' MW entered) — confirm expansion path before submitting.' });
+          }
+        } else {
+          matches.push({ deal: d, strong: true, note: 'Active Pegasus capital / buyer mandate accepting powered-land & data-center sites (5–100+ MW).' });
+        }
+      });
+    } else {
+      state.deals.forEach(function(d) {
+        if (d.deal_track === 'equipment_wanted') {
+          matches.push({ deal: d, strong: true, note: 'Live Equipment Wanted request matching power/cooling procurement.' });
+        } else if (d.origin_type === 'owner_verified' && d.deal_track === 'projects_opportunities') {
+          matches.push({ deal: d, strong: false, note: 'Active infrastructure capital / JV partner on Pegasus — submit your equipment lot so buyers & EPCs can see it.' });
+        }
+      });
+    }
+
+    if (!matches.length) {
+      host.innerHTML = '<div class="dm-match-hit gap"><div><b>No exact live buyer mandate matched yet</b>' +
+        '<span>Submit your ' + esc(mode === 'land' ? 'powered-land site' : 'equipment lot') + ' (' + esc([spec, region].filter(Boolean).join(' · ') || 'specs') + ') so verified buyers &amp; EPCs on Pegasus can review it directly.</span></div>' +
+        '<a class="btn btn-pri" style="font-size:12px;padding:7px 13px" href="/infrastructure-submit.html?track=' + (mode === 'land' ? 'powered_land' : 'equipment_for_sale') + '">Post for Verification →</a></div>';
+      return;
+    }
+
+    host.innerHTML = matches.map(function(m) {
+      return '<div class="dm-match-hit' + (m.strong ? '' : ' gap') + '"><div><b>' + esc(m.deal.title) + (m.deal.deadline_at ? ' · Deadline: ' + esc(m.deal.deadline_at) : '') + '</b>' +
+        '<span>' + esc(m.note) + '</span></div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+          '<button type="button" class="btn btn-ghost" style="font-size:12px;padding:6px 11px" data-rm-open="' + esc(m.deal.slug) + '">Inspect Dossier</button>' +
+          '<button type="button" class="btn btn-pri" style="font-size:12px;padding:6px 11px" data-rm-sub="' + esc(m.deal.slug) + '">Submit Match →</button>' +
+        '</div></div>';
+    }).join('');
+
+    host.querySelectorAll('[data-rm-open]').forEach(function(b) {
+      b.onclick = function() {
+        var found = state.deals.filter(function(x) { return x.slug === b.getAttribute('data-rm-open'); })[0];
+        if (found) openDrawer(found);
+      };
+    });
+    host.querySelectorAll('[data-rm-sub]').forEach(function(b) {
+      b.onclick = function() {
+        var found = state.deals.filter(function(x) { return x.slug === b.getAttribute('data-rm-sub'); })[0];
+        if (found) {
+          openModal(found);
+          document.getElementById('inqType').value = 'submit_match';
+          document.getElementById('inqMsg').value = 'Matching asset: ' + (mode === 'land' ? 'Powered Land' : 'Equipment Lot') + ' — ' + [spec ? (mode === 'land' ? spec + ' MW' : spec) : '', region].filter(Boolean).join(', ');
+        }
+      };
+    });
   };
 
   // Prefill user email if signed in
