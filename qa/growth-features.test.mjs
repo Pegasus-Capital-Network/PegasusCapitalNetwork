@@ -614,13 +614,18 @@ test('Infrastructure Deal Monitor: schema security, provenance separation, API &
   // UI inline script syntax & key Deal Monitor contracts
   const infHtml = assertInlineScriptsParse('infrastructure.html');
   assert.ok(infHtml.includes('/api/infrastructure-monitor'));
+  assert.ok(infHtml.includes('id="dmTiles"'));
+  assert.ok(infHtml.includes('id="dmTableWrap"'));
+  assert.ok(infHtml.includes('id="dmDrawerBg"'));
+  assert.ok(infHtml.includes('function openDrawer'));
   assert.ok(infHtml.includes('Equipment for Sale'));
   assert.ok(infHtml.includes('Equipment Wanted'));
   assert.ok(infHtml.includes('Powered Land'));
-  assert.ok(infHtml.includes('Projects &amp; Opportunities') || infHtml.includes('Projects & Opportunities'));
-  assert.ok(infHtml.includes('Public Market Findings'));
+  assert.ok(infHtml.includes('Projects & Opportunities'));
+  assert.ok(infHtml.includes('Public Market Finding'));
   assert.ok(infHtml.includes('Owner-Verified'));
   assert.ok(infHtml.includes('Not Pegasus Inventory'));
+  assert.ok(infHtml.includes('/business/data-power-supply'));
   assert.ok(!infHtml.includes('console.log('));
 
   const subHtml = assertInlineScriptsParse('infrastructure-submit.html');
