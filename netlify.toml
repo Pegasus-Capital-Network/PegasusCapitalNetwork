@@ -925,6 +925,12 @@
 [functions."announce-social"]
   schedule = "*/15 * * * *"
 
+# Daily Feed Curator (9:00 AM PT / 17:00 UTC): publishes 1 verified
+# Infrastructure Deal Monitor highlight + 1 fresh AI Startup Watch post to
+# Network Feed (/feed) with strict deduplication and provenance attribution.
+[functions."daily-feed-curator"]
+  schedule = "0 17 * * *"
+
 # ════════════════════════════════════════════════════════════════════════════
 # IA CLEANUP (2026-10) — collapse duplicate pages to one canonical each.
 # force=true so these win over the legacy .html files still on disk.
