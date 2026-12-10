@@ -650,3 +650,64 @@ test('Infrastructure Deal Monitor: schema security, provenance separation, API &
   const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
   assert.ok(toml.includes('from = "/api/infrastructure-monitor"'));
 });
+
+test('Daily Feed Curator: RSS parsing, AI startup scoring, dedup key preservation, and attribution formatting', async () => {
+  const cur = await import('../netlify/functions/daily-feed-curator.js');
+
+  assert.notEqual(
+    cur.normalizeKey('https://pegasuscapitalnetwork.com/infrastructure#deal=deal-a'),
+    cur.normalizeKey('https://pegasuscapitalnetwork.com/infrastructure#deal=deal-b')
+  );
+
+  const xml = `
+    <rss><channel>
+      <item>
+        <title><![CDATA[Former X product chief launches AI startup Foil with $12M seed]]></title>
+        <link>https://techcrunch.com/2026/12/09/foil-ai-startup/</link>
+        <description><![CDATA[<p>Foil builds <b>trust infrastructure</b> for enterprise AI &amp; agents.</p>]]></description>
+        <pubDate>Wed, 09 Dec 2026 15:00:00 +0000</pubDate>
+      </item>
+      <item>
+        <title>Podcast: Casual chat about phones</title>
+        <link>https://techcrunch.com/2026/12/09/podcast-phones/</link>
+        <description>General podcast episode.</description>
+        <pubDate>Wed, 09 Dec 2026 14:00:00 +0000</pubDate>
+      </item>
+    </channel></rss>`;
+  const items = cur.parseRssItems(xml, 'TechCrunch AI');
+  assert.equal(items.length, 2);
+  assert.equal(items[0].published_at, '2026-12-09');
+  assert.ok(!items[0].summary.includes('<b>'));
+  assert.ok(items[0].summary.includes('AI & agents'));
+
+  const picked = cur.pickFreshAiStartup(items, new Set(), new Set());
+  assert.equal(picked.link, 'https://techcrunch.com/2026/12/09/foil-ai-startup/');
+
+  const pickedAgain = cur.pickFreshAiStartup(items, new Set([cur.normalizeKey(picked.link)]), new Set());
+  assert.equal(pickedAgain, null);
+
+  const dealPost = cur.formatInfraDealPost({
+    slug: 'svdisposition-auction-905-evapco-dynapower-ny',
+    deal_track: 'equipment_for_sale',
+    origin_type: 'public_finding',
+    title: 'Live Auction #905: Evapco + Dynapower',
+    location: 'Guilderland, NY',
+    quantity: '6 towers + 49 inverters',
+    deadline_at: '2026-12-10 10:00 PT',
+    source_name: 'Silicon Valley Disposition',
+    last_verified_at: '2026-12-09T19:00:00-08:00',
+  });
+  assert.equal(dealPost.signal_type, 'deal');
+  assert.equal(dealPost.link_url, 'https://pegasuscapitalnetwork.com/infrastructure#deal=svdisposition-auction-905-evapco-dynapower-ny');
+  assert.match(dealPost.content, /NOT Pegasus-owned inventory/i);
+  assert.match(dealPost.content, /Silicon Valley Disposition/);
+
+  const aiPost = cur.formatAiStartupPost(picked);
+  assert.equal(aiPost.signal_type, 'market_view');
+  assert.match(aiPost.title, /^AI Startup Watch:/);
+  assert.ok(aiPost.content.includes('/ai-directory.html'));
+
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  assert.ok(toml.includes('[functions."daily-feed-curator"]'));
+  assert.ok(toml.includes('schedule = "0 17 * * *"'));
+});
