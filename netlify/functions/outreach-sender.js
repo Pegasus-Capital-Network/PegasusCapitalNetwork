@@ -131,6 +131,7 @@ function fmtUsdLong(n){
 // carry the token), so site analytics (migration 101) can attribute visits.
 // Founding offer (migration 104) & live page views — refreshed once per run.
 let PERK_SPOTS = 0;
+let INSPECTOR_SPOTS = 50;
 let VIEW_COUNTS = new Map();
 let LIVE_DEALS_COUNT = 0;
 function perkLine(spots){
@@ -208,8 +209,38 @@ function buildRealtorEmail(r){
     "You are receiving this one-time note because you're listed in the Pegasus real estate directory. We will not follow up unless you reply.\n"+ADDRESS+"\nUnsubscribe: "+unsub;
   return { subject, text, unsub };
 }
+// Independent Construction Draw Inspector invite (Founding Inspector #1–#50).
+function buildInspectorEmail(r, opts){
+  const m = r.metadata || {};
+  const f = m.mailbox === "direct" && firstName(r) ? firstName(r) : "";
+  const co = r.company || "your team";
+  const st = String(r.state || m.state_code || "").trim();
+  const area = st && st !== "US" ? " in " + st : "";
+  const domain = m.source_domain || String(r.email.split("@")[1] || "");
+  const unsub = ORIGIN + "/unsubscribe?t=" + r.token;
+  const spots = opts && opts.inspectorSpots != null ? Number(opts.inspectorSpots) : INSPECTOR_SPOTS;
+  const listUrl = utm(ORIGIN + "/inspections", r) + "#list";
+  const spotTxt = spots > 0 ? " (" + spots + " of 50 Founding spots remaining)" : "";
+  const subject = r.company
+    ? r.company + " — Founding Inspector listing on Pegasus Capital Network"
+    : "Founding Inspector listing on Pegasus Capital Network";
+  const text =
+    (f ? "Hi " + f + "," : "Hello,") + "\n\n" +
+    "We just launched Construction Inspections & Draw Management on Pegasus Capital Network (pegasuscapitalnetwork.com) — a direct directory where private, fix-and-flip, and ground-up construction lenders find independent draw inspectors by ZIP code.\n\n" +
+    "Because " + co + " handles construction draw and progress inspections" + area + ", we'd like to invite you to claim a free Founding Inspector listing" + spotTxt + ":\n" +
+    "  - Priority placement when lenders and developers search your ZIP code and radius.\n" +
+    "  - Zero referral fees or per-draw cuts — lenders send draw requests straight to your inbox.\n" +
+    "  - Built for independent, conflict-free inspectors with transparent pricing and fast photo turnaround.\n\n" +
+    "Publish your coverage ZIP, per-draw fee, and turnaround in 2 minutes:\n" + listUrl + "\n\n" +
+    "Pegasus Capital Network connects 2,900+ lending, real estate, and construction firms across the U.S.\n\n" +
+    "Best regards,\nPegasus Capital Network\n\n" +
+    "You are receiving this one-time note because this address is published on " + domain + " as a business contact. We will not follow up unless you reply.\n" +
+    ADDRESS + "\nUnsubscribe: " + unsub;
+  return { subject, text, unsub };
+}
 function buildEmail(r, opts){
   const m = r.metadata||{};
+  if(m.kind==="inspector") return buildInspectorEmail(r, opts);
   if(m.kind==="realtor" && m.agent_slug) return buildRealtorEmail(r);
   const slug = m.presence_slug || "";
   const page = slug ? utm(ORIGIN+"/business/"+slug, r) : null;
@@ -272,6 +303,7 @@ exports.handler = async () => {
   try{
     const s = await loadSettings();
     try{ const n = await sb("/rest/v1/rpc/founding_perk_spots_left", { method:"POST", body:"{}" }); PERK_SPOTS = Number(n)||0; }catch(_){ PERK_SPOTS = 0; }
+    try{ const n = await sb("/rest/v1/rpc/founding_inspector_spots_left", { method:"POST", body:"{}" }); INSPECTOR_SPOTS = Number(n)||0; }catch(_){ INSPECTOR_SPOTS = 0; }
     try{ LIVE_DEALS_COUNT = await count("/rest/v1/financing_requests?select=id&status=eq.open"); }catch(_){ LIVE_DEALS_COUNT = 0; }
     VIEW_COUNTS = new Map();
     if(!s || !s.source){ out.reason="no settings"; return done(out); }
