@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Construction Inspections &amp; Draw Management — Find Inspectors by ZIP | Pegasus</title>
+<meta name="description" content="Find independent, conflict-free construction draw and rehab progress inspectors by ZIP code. Compare per-draw fees, 24–48h report turnaround, and request inspections directly with zero referral fees.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://pegasuscapitalnetwork.com/inspections">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pegasus Capital Network">
+<meta property="og:title" content="Construction Inspections &amp; Draw Management | Pegasus Capital Network">
+<meta property="og:description" content="Connect directly with independent construction draw inspectors by ZIP code — transparent fees, same/next-day photo reports, zero referral fees.">
+<meta property="og:url" content="https://pegasuscapitalnetwork.com/inspections">
+<meta property="og:image" content="https://pegasuscapitalnetwork.com/assets/brand/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/pegasus.css">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#08111C">
+<script src="/js/i18n.js?v=20261021e"></script>
+<script src="/js/ticker.js?v=20261021b" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pegasus Construction Inspections & Draw Management",
+  "url": "https://pegasuscapitalnetwork.com/inspections",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Directory of independent construction draw and rehab progress inspectors searchable by U.S. ZIP code, per-draw fee, and report turnaround."
+}
+</script>
+<style>
+.ci-wrap{max-width:1120px;margin:28px auto 84px;padding:0 20px}
+.ci-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.ci-eyebrow{font-size:10px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.ci-h1{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.12;color:var(--text);margin:0 0 10px}
+.ci-lead{font-size:15px;color:var(--text2);line-height:1.65;max-width:66ch;margin:0}
+.ci-hero-act{display:flex;gap:10px;flex-wrap:wrap}
+.ci-search{background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:22px}
+.ci-sgrid{display:grid;grid-template-columns:1.1fr .8fr .85fr 1.25fr 1fr auto;gap:12px;align-items:end}
+@media(max-width:960px){.ci-sgrid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:580px){.ci-sgrid{grid-template-columns:1fr}}
+.ci-f{display:flex;flex-direction:column}
+.ci-l{font-size:11px;color:var(--text3);margin:0 0 5px;font-weight:500}
+.ci-in,.ci-sel,.ci-ta{width:100%;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:13.5px;font-family:var(--sans);box-sizing:border-box}
+.ci-ta{min-height:84px;resize:vertical;line-height:1.5}
+.ci-in:focus,.ci-sel:focus,.ci-ta:focus{outline:none;border-color:var(--blue)}
+.ci-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.ci-bar-t{font-size:14px;color:var(--text2)}
+.ci-bar-t b{color:var(--text)}
+.ci-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:36px}
+@media(max-width:780px){.ci-grid{grid-template-columns:1fr}}
+.ci-card{background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.ci-ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ci-cname{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--text);margin:0 0 3px;line-height:1.2}
+.ci-cco{font-size:13px;color:var(--text3)}
+.ci-dist{font-size:11px;font-family:var(--mono);color:var(--blue);background:var(--blue-dim);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.ci-pills{display:flex;flex-wrap:wrap;gap:6px}
+.ci-pill{font-size:11px;font-family:var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text2);background:var(--bg2)}
+.ci-pill.gold{color:#b5892b;border-color:rgba(196,162,90,.42);background:rgba(196,162,90,.12)}
+.ci-pill.green{color:var(--green);border-color:rgba(12,143,92,.35);background:rgba(12,143,92,.09)}
+.ci-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ci-m{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:9px 11px}
+.ci-m b{display:block;font-family:var(--mono);font-size:14.5px;color:var(--text)}
+.ci-m span{display:block;font-size:10.5px;color:var(--text3);margin-top:2px}
+.ci-bio{font-size:13.5px;color:var(--text2);line-height:1.58;margin:0}
+.ci-meta{font-size:12px;color:var(--text3);line-height:1.5}
+.ci-cfoot{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ci-empty{background:var(--bg1);border:1px dashed var(--border);border-radius:16px;padding:30px 24px;text-align:center;margin-bottom:36px}
+.ci-empty h3{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--text);margin:0 0 8px}
+.ci-empty p{font-size:13.5px;color:var(--text2);max-width:56ch;margin:0 auto 18px;line-height:1.6}
+.ci-list-card{background:var(--bg1);border:1px solid var(--border);border-radius:18px;padding:28px 26px;margin-top:16px}
+.ci-founding{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#b5892b;background:rgba(196,162,90,.11);border:1px solid rgba(196,162,90,.35);border-radius:999px;padding:5px 13px;margin-bottom:12px}
+.ci-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:14px}
+@media(max-width:640px){.ci-fgrid{grid-template-columns:1fr}}
+.ci-f.full{grid-column:1/-1}
+.ci-chks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+@media(max-width:680px){.ci-chks{grid-template-columns:1fr 1fr}}
+.ci-chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text2);background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:8px 10px;cursor:pointer}
+.ci-chk input{accent-color:var(--blue);width:15px;height:15px;flex:none}
+.ci-pledge{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text2);background:rgba(12,143,92,.07);border:1px solid rgba(12,143,92,.28);border-radius:10px;padding:12px 14px;cursor:pointer;line-height:1.5}
+.ci-pledge input{margin-top:3px;accent-color:var(--green);width:16px;height:16px;flex:none}
+.ci-hp{position:absolute;left:-9999px;opacity:0;pointer-events:none;height:0;width:0}
+.ci-msg{font-size:13px;margin-top:10px;line-height:1.5}
+.ci-msg.err{color:var(--red)}
+.ci-msg.ok{color:var(--green);background:rgba(12,143,92,.08);border:1px solid rgba(12,143,92,.25);padding:12px 14px;border-radius:10px}
+.ci-modal-bg{position:fixed;inset:0;background:rgba(4,10,20,.72);backdrop-filter:blur(4px);z-index:9995;display:none;align-items:center;justify-content:center;padding:18px}
+.ci-modal-bg.open{display:flex}
+.ci-modal{background:var(--bg1);border:1px solid var(--border);border-radius:18px;max-width:600px;width:100%;max-height:92vh;overflow:auto;padding:24px}
+.ci-mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.ci-mhead h3{font-family:var(--serif);font-weight:400;font-size:23px;color:var(--text);margin:0}
+.ci-mx{background:none;border:0;color:var(--text3);font-size:22px;cursor:pointer;line-height:1;padding:2px 6px}
+.ci-disc{margin-top:34px;padding-top:18px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text4);line-height:1.65}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main class="ci-wrap">
+  <header class="ci-hero">
+    <div>
+      <div class="ci-eyebrow">Construction Inspections &amp; Draw Management · Zero Referral Fees</div>
+      <h1 class="ci-h1">Independent Draw Inspectors by ZIP Code</h1>
+      <p class="ci-lead">Find vetted, conflict-free construction and rehab draw inspectors directly — transparent per-draw fees, 24–48h photo reports, and zero middleman markup. Independent inspector? List your coverage area free.</p>
+    </div>
+    <div class="ci-hero-act">
+      <button type="button" class="btn btn-pri" id="ci-open-req">Request an Inspection →</button>
+      <a class="btn btn-ghost" href="#list">List as an Inspector</a>
+    </div>
+  </header>
+
+  <form class="ci-search" id="ci-search-form" role="search" aria-label="Search construction inspectors">
+    <div class="ci-sgrid">
+      <div class="ci-f"><label class="ci-l" for="q-zip">Property ZIP code</label><input class="ci-in" id="q-zip" inputmode="numeric" maxlength="5" placeholder="e.g. 90277"></div>
+      <div class="ci-f"><label class="ci-l" for="q-rad">Radius</label><select class="ci-sel" id="q-rad"><option value="25">25 miles</option><option value="50" selected>50 miles</option><option value="100">100 miles</option><option value="200">200 miles</option></select></div>
+      <div class="ci-f"><label class="ci-l" for="q-state">State</label><select class="ci-sel" id="q-state"><option value="">All states</option></select></div>
+      <div class="ci-f"><label class="ci-l" for="q-spec">Specialization</label><select class="ci-sel" id="q-spec">
+        <option value="">All inspection types</option>
+        <option value="fix_flip_draws">Fix &amp; Flip Draws</option>
+        <option value="ground_up">Ground-Up Construction</option>
+        <option value="rehab_progress">Rehab &amp; Progress Photos</option>
+        <option value="commercial_multifamily">Commercial / Multifamily</option>
+        <option value="plan_cost_review">Plan &amp; Cost Review</option>
+        <option value="feasibility">Feasibility &amp; Budget Audit</option>
+      </select></div>
+      <div class="ci-f"><label class="ci-l" for="q-turn">Turnaround</label><select class="ci-sel" id="q-turn"><option value="">Any turnaround</option><option value="24">24h (Same / Next Day)</option><option value="48">Up to 48 hours</option><option value="72">Up to 72 hours</option></select></div>
+      <button type="submit" class="btn btn-pri" style="min-height:42px;justify-content:center">Search</button>
+    </div>
+  </form>
+
+  <div class="ci-bar">
+    <div class="ci-bar-t" id="ci-status">Loading independent inspectors…</div>
+    <button type="button" class="btn btn-ghost" id="ci-reset" style="display:none;padding:6px 12px;font-size:12px">Clear filters</button>
+  </div>
+
+  <section id="ci-results" aria-live="polite"></section>
+
+  <section class="ci-list-card" id="list" aria-labelledby="list-h2">
+    <div class="ci-founding" id="ci-founding-pill">★ Founding Inspector Program — First 50 inspectors listed free with priority placement</div>
+    <h2 id="list-h2" style="font-family:var(--serif);font-weight:300;font-size:28px;margin:0 0 6px;color:var(--text)">List Your Independent Inspector Profile</h2>
+    <p style="font-size:14px;color:var(--text2);line-height:1.6;max-width:68ch;margin:0 0 14px">Publish your coverage ZIP, per-draw fee, report turnaround, and experience in 2 minutes. Lenders and developers on Pegasus send draw requests straight to your inbox — zero referral fees, zero platform cuts.</p>
+
+    <form id="ci-list-form" novalidate>
+      <input class="ci-hp" name="website_hp" tabindex="-1" autocomplete="off">
+      <div class="ci-fgrid">
+        <div class="ci-f"><label class="ci-l" for="li-name">Your full name *</label><input class="ci-in" id="li-name" required maxlength="100" placeholder="e.g. JR Roberts"></div>
+        <div class="ci-f"><label class="ci-l" for="li-email">Email for inspection requests * (kept private)</label><input class="ci-in" id="li-email" type="email" required maxlength="160" placeholder="you@domain.com"></div>
+        <div class="ci-f"><label class="ci-l" for="li-co">Company / DBA (optional)</label><input class="ci-in" id="li-co" maxlength="120" placeholder="e.g. South Bay Draw Inspections"></div>
+        <div class="ci-f"><label class="ci-l" for="li-phone">Phone number (optional)</label><input class="ci-in" id="li-phone" type="tel" maxlength="32" placeholder="(310) 555-0199"></div>
+        <div class="ci-f"><label class="ci-l" for="li-zip">Base 5-digit ZIP code *</label><input class="ci-in" id="li-zip" required inputmode="numeric" maxlength="5" placeholder="e.g. 90277"></div>
+        <div class="ci-f"><label class="ci-l" for="li-rad">Local coverage radius (miles)</label><input class="ci-in" id="li-rad" type="number" min="5" max="500" value="35"></div>
+        <div class="ci-f"><label class="ci-l" for="li-area">Service area description</label><input class="ci-in" id="li-area" maxlength="160" placeholder="e.g. South Bay &amp; Greater Los Angeles"></div>
+        <div class="ci-f"><label class="ci-l" for="li-states">Additional states covered (optional, 2-letter)</label><input class="ci-in" id="li-states" maxlength="60" placeholder="e.g. CA, NV, AZ"></div>
+        <div class="ci-f"><label class="ci-l" for="li-fee">Standard fee per local draw ($ USD)</label><input class="ci-in" id="li-fee" type="number" min="25" max="25000" placeholder="e.g. 175"></div>
+        <div class="ci-f"><label class="ci-l" for="li-feenote">Fee notes (optional)</label><input class="ci-in" id="li-feenote" maxlength="180" placeholder="e.g. Locally; +$50 beyond 35 mi"></div>
+        <div class="ci-f"><label class="ci-l" for="li-turn">Photo report turnaround</label><select class="ci-sel" id="li-turn">
+          <option value="24" selected>24 hours (Same day or next day)</option>
+          <option value="48">48 hours</option>
+          <option value="72">72 hours</option>
+          <option value="120">3–5 business days</option>
+        </select></div>
+        <div class="ci-f"><label class="ci-l" for="li-yrs">Years of construction / inspection experience</label><input class="ci-in" id="li-yrs" type="number" min="0" max="70" placeholder="e.g. 5"></div>
+        <div class="ci-f"><label class="ci-l" for="li-cred">Credentials / licenses (optional)</label><input class="ci-in" id="li-cred" maxlength="180" placeholder="e.g. Project Mgmt, ICC, InterNACHI, GC, PE"></div>
+        <div class="ci-f"><label class="ci-l" for="li-sample">Sample report PDF or website URL (optional)</label><input class="ci-in" id="li-sample" type="url" maxlength="300" placeholder="https://..."></div>
+
+        <div class="ci-f full">
+          <label class="ci-l">Specializations</label>
+          <div class="ci-chks" id="li-specs">
+            <label class="ci-chk"><input type="checkbox" value="fix_flip_draws" checked> Fix &amp; Flip Draws</label>
+            <label class="ci-chk"><input type="checkbox" value="rehab_progress" checked> Rehab &amp; Progress Photos</label>
+            <label class="ci-chk"><input type="checkbox" value="ground_up"> Ground-Up Construction</label>
+            <label class="ci-chk"><input type="checkbox" value="commercial_multifamily"> Commercial / Multifamily</label>
+            <label class="ci-chk"><input type="checkbox" value="plan_cost_review"> Plan &amp; Cost Review</label>
+            <label class="ci-chk"><input type="checkbox" value="feasibility"> Feasibility &amp; Budget Audit</label>
+          </div>
+        </div>
+
+        <div class="ci-f full"><label class="ci-l" for="li-bio">Experience &amp; reporting summary</label><textarea class="ci-ta" id="li-bio" maxlength="360" placeholder="Describe your background (e.g. fix-and-flip project management, draw statements, itemized scope verification, timestamped photos)."></textarea></div>
+
+        <div class="ci-f full" style="display:flex;gap:14px;flex-wrap:wrap">
+          <label class="ci-chk" style="flex:1;min-width:190px"><input type="checkbox" id="li-7d"> Available 7 days a week</label>
+          <label class="ci-chk" style="flex:1;min-width:190px"><input type="checkbox" id="li-eo"> E&amp;O / General Liability insured</label>
+          <label class="ci-chk" style="flex:1;min-width:190px"><input type="checkbox" id="li-pubphone"> Show phone number publicly</label>
+        </div>
+
+        <div class="ci-f full">
+          <label class="ci-pledge">
+            <input type="checkbox" id="li-pledge" checked>
+            <span><b>Independent / Conflict-Free Pledge:</b> I do not perform repairs or contracting work on properties I inspect, and I do not originate or broker loans on deals I inspect.</span>
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px">
+        <button type="submit" class="btn btn-pri" id="li-submit">Publish Inspector Profile →</button>
+        <span style="font-size:12px;color:var(--text3)">Free forever · Zero referral fees · Live immediately</span>
+      </div>
+      <div id="li-msg" class="ci-msg"></div>
+    </form>
+  </section>
+
+  <p class="ci-disc">Pegasus Capital Network is an independent marketplace connecting lenders, developers, and third-party construction inspectors. Pegasus does not perform inspections, certify construction completion, verify insurance policies, or charge referral or draw fees. Lenders and developers engage inspectors directly under their own terms.</p>
+</main>
+
+<!-- Request Inspection Modal -->
+<div class="ci-modal-bg" id="ci-modal-bg" role="dialog" aria-modal="true" aria-labelledby="ci-m-title">
+  <div class="ci-modal">
+    <div class="ci-mhead">
+      <div>
+        <div class="ci-eyebrow" style="margin-bottom:4px">Direct Inspection Request</div>
+        <h3 id="ci-m-title">Request a Draw Inspection</h3>
+      </div>
+      <button type="button" class="ci-mx" id="ci-m-close" aria-label="Close">×</button>
+    </div>
+    <p id="ci-m-sub" style="font-size:13px;color:var(--text2);line-height:1.5;margin:0 0 14px"></p>
+    <form id="ci-req-form" novalidate>
+      <input class="ci-hp" name="website_hp" tabindex="-1" autocomplete="off">
+      <input type="hidden" id="rq-inspector-id">
+      <input type="hidden" id="rq-dealroom-id">
+      <div class="ci-fgrid" style="margin-top:0">
+        <div class="ci-f"><label class="ci-l" for="rq-name">Your name *</label><input class="ci-in" id="rq-name" required maxlength="100" placeholder="Full name"></div>
+        <div class="ci-f"><label class="ci-l" for="rq-email">Your email *</label><input class="ci-in" id="rq-email" type="email" required maxlength="160" placeholder="you@lender.com"></div>
+        <div class="ci-f"><label class="ci-l" for="rq-co">Company / Lending Firm</label><input class="ci-in" id="rq-co" maxlength="120" placeholder="Firm name"></div>
+        <div class="ci-f"><label class="ci-l" for="rq-phone">Phone (optional)</label><input class="ci-in" id="rq-phone" type="tel" maxlength="32" placeholder="(555) 123-4567"></div>
+        <div class="ci-f"><label class="ci-l" for="rq-role">Your role</label><select class="ci-sel" id="rq-role"><option value="lender">Lender / Draw Desk</option><option value="developer">Developer / Sponsor</option><option value="broker">Mortgage Broker</option><option value="investor">Investor</option><option value="borrower">Borrower</option></select></div>
+        <div class="ci-f"><label class="ci-l" for="rq-zip">Property ZIP code *</label><input class="ci-in" id="rq-zip" required inputmode="numeric" maxlength="5" placeholder="e.g. 90277"></div>
+        <div class="ci-f"><label class="ci-l" for="rq-type">Inspection type</label><select class="ci-sel" id="rq-type">
+          <option value="fix_flip_draws">Fix &amp; Flip Draw</option>
+          <option value="rehab_progress">Rehab Progress Photos</option>
+          <option value="ground_up">Ground-Up Construction</option>
+          <option value="commercial_multifamily">Commercial / Multifamily</option>
+          <option value="plan_cost_review">Plan &amp; Cost Review</option>
+          <option value="feasibility">Feasibility &amp; Budget Audit</option>
+        </select></div>
+        <div class="ci-f"><label class="ci-l" for="rq-date">Target visit date</label><input class="ci-in" id="rq-date" type="date"></div>
+        <div class="ci-f"><label class="ci-l" for="rq-draw">Draw # / Stage (optional)</label><input class="ci-in" id="rq-draw" maxlength="60" placeholder="e.g. Draw #2 of 5"></div>
+        <div class="ci-f"><label class="ci-l" for="rq-addr">Property address (private)</label><input class="ci-in" id="rq-addr" maxlength="200" placeholder="Shared only with inspector"></div>
+        <div class="ci-f full"><label class="ci-l" for="rq-notes">Scope / access instructions</label><textarea class="ci-ta" id="rq-notes" maxlength="1000" placeholder="Line items to verify, lockbox/site contact notes, or preferred report format."></textarea></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap">
+        <button type="submit" class="btn btn-pri" id="rq-submit">Send Inspection Request →</button>
+        <button type="button" class="btn btn-ghost" id="rq-cancel">Cancel</button>
+      </div>
+      <div id="rq-msg" class="ci-msg"></div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/pegasus-config.js?v=20261021a"></script>
+<script src="/js/pegasus-supabase.js"></script>
+<script src="/js/pegasus-entitlements.js"></script>
+<script src="/js/pegasus-data.js"></script>
+<script src="/js/pegasus-content.js"></script>
+<script src="/js/pegasus-match.js"></script>
+<script src="/js/pegasus-store.js"></script>
+<script src="/js/pegasus-api.js"></script>
+<script src="/js/pegasus-forms.js"></script>
+<script src="/js/pegasus-auth.js?v=20261208a"></script>
+<script src="/js/pegasus-core.js?v=20261203g"></script>
+<script src="/js/pegasus-pages.js"></script>
+<script>
+(function(){
+  if (window.Pegasus && typeof Pegasus.mountPublic === 'function') {
+    Pegasus.boot(function(){ Pegasus.mountPublic(''); });
+  }
+  var STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+  var SPEC_LABELS = {
+    fix_flip_draws: 'Fix & Flip Draws',
+    ground_up: 'Ground-Up Construction',
+    rehab_progress: 'Rehab & Progress',
+    commercial_multifamily: 'Commercial / Multifamily',
+    plan_cost_review: 'Plan & Cost Review',
+    feasibility: 'Feasibility Audit'
+  };
+  var stateSel = document.getElementById('q-state');
+  STATES.forEach(function(st){
+    var o = document.createElement('option'); o.value = st; o.textContent = st; stateSel.appendChild(o);
+  });
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+  async function authHeaders(){
+    var h = { 'Content-Type': 'application/json' };
+    try{
+      var s = window.PegAuth ? await PegAuth.getSession() : null;
+      if (s && s.access_token) h.Authorization = 'Bearer ' + s.access_token;
+    }catch(_){}
+    return h;
+  }
+
+  var LAST_LIST = [];
+  function renderResults(data){
+    var box = document.getElementById('ci-results');
+    var stEl = document.getElementById('ci-status');
+    var fPill = document.getElementById('ci-founding-pill');
+    if (fPill && typeof data.founding_spots_left === 'number') {
+      fPill.textContent = data.founding_spots_left > 0
+        ? ('★ Founding Inspector Program — ' + data.founding_spots_left + ' of 50 priority spots left · Free forever')
+        : '★ Independent Inspector Directory · Free listing, zero referral fees';
+    }
+    var list = Array.isArray(data.inspectors) ? data.inspectors : [];
+    LAST_LIST = list;
+    var q = data.query || {};
+    var where = q.zip
+      ? ((q.city && q.state ? (q.city + ', ' + q.state + ' ') : '') + 'ZIP ' + q.zip)
+      : (q.state ? ('state ' + q.state) : 'all U.S. markets');
+
+    if (stEl) {
+      stEl.innerHTML = list.length
+        ? ('Showing <b>' + list.length + '</b> independent inspector' + (list.length===1?'':'s') + (data.fallback_used ? (' covering <b>' + esc(q.state) + '</b> (expanded beyond ' + esc(q.radius) + ' mi of ' + esc(q.zip) + ')') : (' for <b>' + esc(where) + '</b>')))
+        : ('No listed inspectors yet for <b>' + esc(where) + '</b>.');
+    }
+
+    if (!list.length) {
+      box.innerHTML = '<div class="ci-empty">'
+        + '<h3>No inspectors listed in ' + esc(where) + ' yet</h3>'
+        + '<p>Post your draw inspection request anyway — we route it to independent inspectors onboarding in your market, or list your own inspection practice below as a Founding Inspector.</p>'
+        + '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+          + '<button type="button" class="btn btn-pri" id="ci-empty-req">Post an Inspection Request →</button>'
+          + '<a class="btn btn-ghost" href="#list">Become a Founding Inspector</a>'
+        + '</div></div>';
+      var b = document.getElementById('ci-empty-req');
+      if (b) b.onclick = function(){ openModal(null); };
+      return;
+    }
+
+    box.innerHTML = '<div class="ci-grid">' + list.map(function(ins, idx){
+      var fBadge = ins.founding_no ? '<span class="ci-pill gold">★ Founding #' + (ins.founding_no<10?'0':'') + esc(ins.founding_no) + '</span>' : '';
+      var vBadge = ins.verified_experience ? '<span class="ci-pill green">✓ Verified Experience</span>' : '';
+      var indBadge = ins.independent_pledge ? '<span class="ci-pill green">✓ Independent / Conflict-Free</span>' : '';
+      var eoBadge = ins.eo_insured ? '<span class="ci-pill">E&amp;O Insured</span>' : '';
+      var d7Badge = ins.available_7_days ? '<span class="ci-pill">7 Days / Wk</span>' : '';
+      var distHtml = ins.distance_miles != null ? '<span class="ci-dist">' + esc(ins.distance_miles) + ' mi away</span>' : '<span class="ci-dist">' + esc(ins.state) + '</span>';
+      var specs = (Array.isArray(ins.specialties) ? ins.specialties : []).map(function(s){
+        return '<span class="ci-pill">' + esc(SPEC_LABELS[s] || s) + '</span>';
+      }).join('');
+      var feeStr = ins.fee_per_draw_usd ? ('$' + Number(ins.fee_per_draw_usd).toLocaleString('en-US')) : 'Per quote';
+      var turnStr = ins.turnaround_hours === 24 ? '24h (Same/Next Day)' : (ins.turnaround_hours + 'h report');
+      var expStr = ins.years_experience ? (ins.years_experience + '+ yrs') : (ins.inspections_completed ? (ins.inspections_completed + ' draws') : 'Experienced');
+      var areaStr = ins.service_area || (ins.city + ', ' + ins.state);
+      return '<article class="ci-card">'
+        + '<div class="ci-ctop"><div><h3 class="ci-cname">' + esc(ins.full_name) + '</h3>'
+        + '<div class="ci-cco">' + esc(ins.company_name ? (ins.company_name + ' · ') : '') + esc(areaStr) + ' (' + esc(ins.radius_miles) + ' mi from ' + esc(ins.base_zip) + ')</div></div>' + distHtml + '</div>'
+        + '<div class="ci-pills">' + fBadge + vBadge + indBadge + eoBadge + d7Badge + '</div>'
+        + '<div class="ci-metrics">'
+          + '<div class="ci-m"><b>' + esc(feeStr) + '</b><span>Per local draw</span></div>'
+          + '<div class="ci-m"><b>' + esc(turnStr) + '</b><span>Photo report</span></div>'
+          + '<div class="ci-m"><b>' + esc(expStr) + '</b><span>Field experience</span></div>'
+        + '</div>'
+        + (ins.headline ? '<p class="ci-bio">' + esc(ins.headline) + '</p>' : '')
+        + (specs ? '<div class="ci-pills">' + specs + '</div>' : '')
+        + ((ins.credentials || ins.fee_notes || ins.public_phone) ? '<div class="ci-meta">'
+          + [ins.credentials ? ('Credentials: ' + esc(ins.credentials)) : '', ins.fee_notes ? ('Pricing: ' + esc(ins.fee_notes)) : '', ins.public_phone ? ('Phone: ' + esc(ins.public_phone)) : ''].filter(Boolean).join(' · ')
+          + '</div>' : '')
+        + '<div class="ci-cfoot">'
+          + '<div style="display:flex;gap:12px;font-size:12px">'
+            + (ins.sample_report_url ? '<a style="color:var(--blue)" href="' + esc(ins.sample_report_url) + '" target="_blank" rel="noopener">Sample report ↗</a>' : '')
+            + (ins.website_url ? '<a style="color:var(--blue)" href="' + esc(ins.website_url) + '" target="_blank" rel="noopener">Website ↗</a>' : '')
+          + '</div>'
+          + '<button type="button" class="btn btn-pri ci-req-btn" data-idx="' + idx + '">Request Inspection →</button>'
+        + '</div>'
+      + '</article>';
+    }).join('') + '</div>';
+
+    box.querySelectorAll('.ci-req-btn').forEach(function(btn){
+      btn.onclick = function(){ openModal(LAST_LIST[Number(btn.getAttribute('data-idx'))] || null); };
+    });
+  }
+
+  async function runSearch(){
+    var zip = (document.getElementById('q-zip').value || '').replace(/[^0-9]/g, '').slice(0,5);
+    var rad = document.getElementById('q-rad').value;
+    var st = document.getElementById('q-state').value;
+    var spec = document.getElementById('q-spec').value;
+    var turn = document.getElementById('q-turn').value;
+    var hasFilter = !!(zip || st || spec || turn);
+    document.getElementById('ci-reset').style.display = hasFilter ? 'inline-flex' : 'none';
+    var qs = new URLSearchParams();
+    if (zip) qs.set('zip', zip);
+    if (rad) qs.set('radius', rad);
+    if (st) qs.set('state', st);
+    if (spec) qs.set('specialty', spec);
+    if (turn) qs.set('turnaround', turn);
+    var stEl = document.getElementById('ci-status');
+    if (stEl) stEl.textContent = 'Searching independent inspectors…';
+    try{
+      var res = await fetch('/.netlify/functions/inspection-api?' + qs.toString());
+      var data = await res.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || 'Search unavailable');
+      renderResults(data);
+    }catch(e){
+      if (stEl) stEl.textContent = 'Could not load inspectors right now. Please try again shortly.';
+    }
+  }
+
+  document.getElementById('ci-search-form').addEventListener('submit', function(e){ e.preventDefault(); runSearch(); });
+  document.getElementById('ci-reset').onclick = function(){
+    document.getElementById('q-zip').value = '';
+    document.getElementById('q-state').value = '';
+    document.getElementById('q-spec').value = '';
+    document.getElementById('q-turn').value = '';
+    runSearch();
+  };
+
+  // Request Inspection Modal
+  var modalBg = document.getElementById('ci-modal-bg');
+  function openModal(ins){
+    document.getElementById('rq-inspector-id').value = ins ? ins.id : '';
+    document.getElementById('ci-m-title').textContent = ins ? ('Request Inspection from ' + ins.full_name) : 'Request a Draw Inspection';
+    document.getElementById('ci-m-sub').textContent = ins
+      ? ('Your request goes directly to ' + ins.full_name + (ins.fee_per_draw_usd ? (' ($' + ins.fee_per_draw_usd + '/draw · ' + ins.turnaround_hours + 'h turnaround)') : '') + '. They reply straight to your email — zero referral fees.')
+      : 'Enter the property ZIP and project details. We route your request to up to 3 independent local inspectors covering your ZIP code.';
+    var curZip = (document.getElementById('q-zip').value || '').replace(/[^0-9]/g,'').slice(0,5);
+    if (curZip && !document.getElementById('rq-zip').value) document.getElementById('rq-zip').value = curZip;
+    document.getElementById('rq-msg').textContent = '';
+    document.getElementById('rq-msg').className = 'ci-msg';
+    modalBg.classList.add('open');
+  }
+  function closeModal(){ modalBg.classList.remove('open'); }
+  document.getElementById('ci-open-req').onclick = function(){ openModal(null); };
+  document.getElementById('ci-m-close').onclick = closeModal;
+  document.getElementById('rq-cancel').onclick = closeModal;
+  modalBg.addEventListener('click', function(e){ if (e.target === modalBg) closeModal(); });
+
+  document.getElementById('ci-req-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var btn = document.getElementById('rq-submit');
+    var msg = document.getElementById('rq-msg');
+    msg.className = 'ci-msg'; msg.textContent = '';
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try{
+      var payload = {
+        action: 'request_inspection',
+        website_hp: (this.querySelector('[name="website_hp"]')||{}).value || '',
+        inspector_id: document.getElementById('rq-inspector-id').value || null,
+        deal_room_id: document.getElementById('rq-dealroom-id').value || null,
+        requester_name: document.getElementById('rq-name').value,
+        requester_email: document.getElementById('rq-email').value,
+        requester_company: document.getElementById('rq-co').value,
+        requester_phone: document.getElementById('rq-phone').value,
+        requester_role: document.getElementById('rq-role').value,
+        property_zip: document.getElementById('rq-zip').value,
+        inspection_type: document.getElementById('rq-type').value,
+        target_date: document.getElementById('rq-date').value,
+        draw_number: document.getElementById('rq-draw').value,
+        property_address: document.getElementById('rq-addr').value,
+        notes: document.getElementById('rq-notes').value
+      };
+      var res = await fetch('/.netlify/functions/inspection-api', {
+        method: 'POST', headers: await authHeaders(), body: JSON.stringify(payload)
+      });
+      var data = await res.json();
+      if (!res.ok || !data.ok) throw new Error((data && data.error) || 'Could not submit request');
+      msg.className = 'ci-msg ok';
+      msg.textContent = data.notified_count > 0
+        ? ('✓ Sent directly to ' + data.notified_names.join(', ') + '. Check your email for confirmation — inspectors reply directly to you.')
+        : '✓ Request saved! We are matching local inspectors covering ZIP ' + payload.property_zip + ' and sent a confirmation to your email.';
+      this.reset();
+    }catch(err){
+      msg.className = 'ci-msg err';
+      msg.textContent = (err && err.message) || 'Could not send request.';
+    }finally{
+      btn.disabled = false; btn.textContent = 'Send Inspection Request →';
+    }
+  });
+
+  // List Inspector Form
+  document.getElementById('ci-list-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var btn = document.getElementById('li-submit');
+    var msg = document.getElementById('li-msg');
+    msg.className = 'ci-msg'; msg.textContent = '';
+    var specs = [];
+    document.querySelectorAll('#li-specs input:checked').forEach(function(cb){ specs.push(cb.value); });
+    btn.disabled = true; btn.textContent = 'Publishing…';
+    try{
+      var payload = {
+        action: 'list_inspector',
+        website_hp: (this.querySelector('[name="website_hp"]')||{}).value || '',
+        full_name: document.getElementById('li-name').value,
+        contact_email: document.getElementById('li-email').value,
+        company_name: document.getElementById('li-co').value,
+        contact_phone: document.getElementById('li-phone').value,
+        base_zip: document.getElementById('li-zip').value,
+        radius_miles: document.getElementById('li-rad').value,
+        service_area: document.getElementById('li-area').value,
+        service_states: document.getElementById('li-states').value,
+        fee_per_draw_usd: document.getElementById('li-fee').value,
+        fee_notes: document.getElementById('li-feenote').value,
+        turnaround_hours: document.getElementById('li-turn').value,
+        years_experience: document.getElementById('li-yrs').value,
+        credentials: document.getElementById('li-cred').value,
+        sample_report_url: document.getElementById('li-sample').value,
+        headline: document.getElementById('li-bio').value,
+        specialties: specs,
+        available_7_days: document.getElementById('li-7d').checked,
+        eo_insured: document.getElementById('li-eo').checked,
+        show_phone_publicly: document.getElementById('li-pubphone').checked,
+        independent_pledge: document.getElementById('li-pledge').checked
+      };
+      var res = await fetch('/.netlify/functions/inspection-api', {
+        method: 'POST', headers: await authHeaders(), body: JSON.stringify(payload)
+      });
+      var data = await res.json();
+      if (!res.ok || !data.ok) throw new Error((data && data.error) || 'Could not publish profile');
+      var fStr = data.founding_no ? (' as Founding Inspector #' + (data.founding_no<10?'0':'') + data.founding_no) : '';
+      msg.className = 'ci-msg ok';
+      msg.textContent = '✓ Your inspector profile is now live' + fStr + '! Lenders searching ZIP ' + payload.base_zip + ' can find you right away.';
+      document.getElementById('q-zip').value = String(payload.base_zip || '').slice(0,5);
+      runSearch();
+    }catch(err){
+      msg.className = 'ci-msg err';
+      msg.textContent = (err && err.message) || 'Could not publish profile.';
+    }finally{
+      btn.disabled = false; btn.textContent = 'Publish Inspector Profile →';
+    }
+  });
+
+  // Initial URL params (?zip=, ?state=, ?deal_room=)
+  try{
+    var initQs = new URLSearchParams(location.search || '');
+    var iz = (initQs.get('zip') || '').replace(/[^0-9]/g,'').slice(0,5);
+    var ist = (initQs.get('state') || '').toUpperCase();
+    var idr = (initQs.get('deal_room') || '').trim();
+    if (iz) document.getElementById('q-zip').value = iz;
+    if (STATES.indexOf(ist) !== -1) document.getElementById('q-state').value = ist;
+    if (idr) document.getElementById('rq-dealroom-id').value = idr;
+  }catch(_){}
+  runSearch();
+})();
+</script>
+</body>
+</html>

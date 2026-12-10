@@ -391,6 +391,7 @@
         + '<a class="lc-cta-btn" id="lc-match-cta" href="' + esc(scenarioUrl) + '">Match this deal with active lenders →</a>'
         + '<div class="lc-links">'
           + '<a href="' + esc(m.loanUrl) + '">' + esc(m.loanLabel) + ' →</a>'
+          + ((activeTab === 'fix-and-flip' || activeTab === 'construction') ? '<a href="/inspections">Find draw inspector by ZIP →</a>' : '')
           + '<a href="/lenders">Explore lender directory →</a>'
         + '</div>'
       + '</div>';
