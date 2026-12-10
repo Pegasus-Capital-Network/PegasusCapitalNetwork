@@ -447,6 +447,11 @@
   status = 200
 
 [[redirects]]
+  from = "/api/infrastructure-monitor"
+  to = "/.netlify/functions/infrastructure-monitor"
+  status = 200
+
+[[redirects]]
   from = "/infrastructure"
   to = "/infrastructure.html"
   status = 200

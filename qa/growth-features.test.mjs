@@ -527,3 +527,110 @@ test('Construction Inspections & Draw Management: SQL security, API validation, 
   assert.match(insMail.text, /\/inspections\?.*#list/);
   assert.match(insMail.text, /Unsubscribe:/);
 });
+
+test('Infrastructure Deal Monitor: schema security, provenance separation, API & UI contracts', async () => {
+  const sql = fs.readFileSync(path.join(ROOT, 'supabase', '121_infrastructure_deal_monitor.sql'), 'utf8');
+  assert.ok(sql.includes('create table if not exists public.infra_deal_monitor'));
+  assert.ok(sql.includes('create table if not exists public.infra_deal_inquiries'));
+  assert.ok(sql.includes('enable row level security'));
+  assert.ok(sql.includes('infra_dm_touch_updated_at'), 'must define dedicated updated_at trigger');
+  assert.ok(!/execute\s+(function|procedure)\s+public\.touch_updated_at/i.test(sql), 'must not depend on missing public.touch_updated_at()');
+  assert.ok(sql.includes("'equipment_for_sale'"));
+  assert.ok(sql.includes("'equipment_wanted'"));
+  assert.ok(sql.includes("'powered_land'"));
+  assert.ok(sql.includes("'projects_opportunities'"));
+  assert.ok(sql.includes("'owner_verified', 'public_finding'"));
+  assert.ok(sql.includes('create or replace view public.infra_deal_monitor_public'));
+  // Ensure view does not expose private contact_email
+  const viewSql = sql.slice(sql.indexOf('create or replace view public.infra_deal_monitor_public'));
+  const viewSelect = viewSql.slice(0, viewSql.indexOf('from public.infra_deal_monitor'));
+  assert.ok(!viewSelect.includes('contact_email'), 'public view must not select contact_email');
+
+  const api = await import('../netlify/functions/infrastructure-monitor.js');
+
+  // Strict PII stripping & provenance disclaimer
+  const pubCard = api.stripPrivateDealFields({
+    id: '11111111-1111-1111-1111-111111111111',
+    slug: 'use-004',
+    deal_track: 'equipment_for_sale',
+    origin_type: 'public_finding',
+    verification_status: 'verified_public',
+    title: '(3) New 5 MVA Transformers',
+    source_name: 'Utility Surplus Exchange',
+    source_url: 'https://utilitysurplusexchange.com/buyers-list/15-mva-substation-transformer-6/',
+    contact_email: 'secret@example.com',
+    created_by_user_id: 'uid-secret',
+  });
+  assert.equal('contact_email' in pubCard, false, 'contact_email must be stripped');
+  assert.equal('created_by_user_id' in pubCard, false, 'created_by_user_id must be stripped');
+  assert.match(pubCard.ownership_disclaimer, /NOT Pegasus-owned inventory/i);
+  assert.match(pubCard.ownership_disclaimer, /Utility Surplus Exchange/);
+
+  const ownerCard = api.mapLegacyListingToMonitorDeal({
+    id: '22222222-2222-2222-2222-222222222222',
+    slug: 'owner-powered-land',
+    category: 'powered_land',
+    title: '40 MW Powered Land',
+    mw_capacity: 40,
+    contact_email: 'owner@example.com',
+    created_at: '2026-12-07T01:53:41Z',
+  });
+  assert.equal(ownerCard.origin_type, 'owner_verified');
+  assert.equal(ownerCard.verification_status, 'owner_verified');
+  assert.equal(ownerCard.deal_track, 'powered_land');
+  assert.equal('contact_email' in ownerCard, false);
+  assert.match(ownerCard.ownership_disclaimer, /Owner-verified/i);
+
+  // Sanitization & anti-spam & no auto-publish
+  assert.equal(api.sanitizeInquiryInput({ website_hp: 'bot' }).error, 'spam_detected');
+  assert.ok(api.sanitizeInquiryInput({ deal_title: 'X', requester_name: 'A', requester_email: 'bad' }).error);
+  const okInq = api.sanitizeInquiryInput({
+    deal_title: 'Grand Tower Energy Center',
+    requester_name: 'Anatoliy',
+    requester_email: 'buyer@example.com',
+    inquiry_type: 'request_verification',
+    message: 'Need utility reservation confirmation.',
+  });
+  assert.ok(okInq.data && !okInq.error);
+  assert.equal(okInq.data.inquiry_type, 'request_verification');
+
+  const okSub = api.sanitizeOwnerDealInput({
+    deal_track: 'equipment_wanted',
+    origin_type: 'owner_verified',
+    title: 'Seeking 2x 25 MVA 138kV Transformers for Texas Site',
+    model_specs: '138kV/13.8kV ONAN/ONAF',
+    quantity: '2 units',
+    price_label: '$2.4M budget',
+    contact_name: 'Jordan Lee',
+    contact_email: 'jordan@example.com',
+  });
+  assert.ok(okSub.data && !okSub.error);
+  assert.equal(okSub.data.is_active, false, 'submissions must never auto-publish');
+  assert.equal(okSub.data.verification_status, 'needs_verification');
+
+  const putRes = await api.default(new Request('https://pegasuscapitalnetwork.com/api/infrastructure-monitor', { method: 'PUT' }));
+  assert.equal(putRes.status, 405);
+
+  // UI inline script syntax & key Deal Monitor contracts
+  const infHtml = assertInlineScriptsParse('infrastructure.html');
+  assert.ok(infHtml.includes('/api/infrastructure-monitor'));
+  assert.ok(infHtml.includes('Equipment for Sale'));
+  assert.ok(infHtml.includes('Equipment Wanted'));
+  assert.ok(infHtml.includes('Powered Land'));
+  assert.ok(infHtml.includes('Projects &amp; Opportunities') || infHtml.includes('Projects & Opportunities'));
+  assert.ok(infHtml.includes('Public Market Findings'));
+  assert.ok(infHtml.includes('Owner-Verified'));
+  assert.ok(infHtml.includes('Not Pegasus Inventory'));
+  assert.ok(!infHtml.includes('console.log('));
+
+  const subHtml = assertInlineScriptsParse('infrastructure-submit.html');
+  assert.ok(subHtml.includes('/api/infrastructure-monitor'));
+  assert.ok(subHtml.includes('equipment_for_sale'));
+  assert.ok(subHtml.includes('equipment_wanted'));
+  assert.ok(subHtml.includes('powered_land'));
+  assert.ok(subHtml.includes('projects_opportunities'));
+  assert.ok(!subHtml.includes('console.log('));
+
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  assert.ok(toml.includes('from = "/api/infrastructure-monitor"'));
+});

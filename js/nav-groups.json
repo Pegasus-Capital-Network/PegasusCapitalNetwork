@@ -47,13 +47,12 @@
   [
     "Infrastructure",
     [
-      ["AI Infrastructure & Energy", "/infrastructure", "Data centers, power, land, capital"],
-      ["Data Centers", "/infrastructure?cat=data_centers", "Buy, lease, develop"],
-      ["Powered Land", "/infrastructure?cat=powered_land", "MW capacity & interconnection"],
-      ["Power & Energy", "/infrastructure?cat=power_energy", "Generation, grid, storage"],
-      ["Buyers & Sellers", "/infrastructure?cat=buyers_sellers", "Requirements & mandates"],
-      ["Capital & JV", "/infrastructure?cat=capital_jv", "Project finance & partnerships"],
-      ["Submit an asset", "/infrastructure-submit.html", "List or post a requirement"]
+      ["Deal Monitor", "/infrastructure", "Daily verified equipment, land & projects"],
+      ["Equipment for Sale", "/infrastructure?track=equipment_for_sale", "New, refurbished & surplus lots"],
+      ["Equipment Wanted", "/infrastructure?track=equipment_wanted", "Verified buyer specs & budgets"],
+      ["Powered Land", "/infrastructure?track=powered_land", "MW capacity, utility, gas, fiber & water"],
+      ["Projects & Opportunities", "/infrastructure?track=projects_opportunities", "Calls for sites, closures, dev & JV"],
+      ["Submit Deal / Lot", "/infrastructure-submit.html", "Post an asset, requirement or tip"]
     ]
   ],
   [
