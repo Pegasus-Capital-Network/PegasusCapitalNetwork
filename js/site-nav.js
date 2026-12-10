@@ -13,6 +13,12 @@
   if (window.PegasusSiteNav && window.PegasusSiteNav.mounted) return;
 
   var GROUPS=[
+    ['Media',[
+      ['Network Feed','/feed','Daily deals, AI startups & member updates'],
+      ['Pegasus News','/news','YouTube briefings on capital, CRE & AI'],
+      ['Events & Expos','/feed?type=event','Upcoming U.S. conferences & live expos'],
+      ['Media & Partner Kit','/media-kit','Conferences, media & partnerships']
+    ]],
     ['Capital',[
       ['Lender Directory','/lenders','Ranked by real lending'],
       ['Find a Lender','/find-a-lender','Match by state & amount'],
@@ -57,7 +63,6 @@
       ['Family Offices','/private-network.html#register','Introduce your mandate']
     ]],
     ['Learn',[
-      ['Pegasus News','/news','Market, capital & AI briefings'],
       ['How It Works','/how-it-works.html','The system explained'],
       ['Capital Academy','/capital-academy.html','Finance fundamentals'],
       ['FAQ','/faq.html','Common questions'],
@@ -133,7 +138,7 @@
     return '<nav class="pub-nav" aria-label="Main">'+
       '<a class="brand" href="/"><img class="brand-mark" src="/assets/brand/pegasus-mark.png" alt="Pegasus"><span>Pegasus</span></a>'+
       '<form class="pub-search" role="search" action="/search" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" name="q" placeholder="Search companies, lenders, people\u2026" autocomplete="off" aria-label="Search Pegasus"></form>'+
-      '<div class="pub-links"><a href="/feed"'+feedOn+'>Feed</a>'+GROUPS.map(group).join('')+'</div>'+
+      '<div class="pub-links">'+GROUPS.map(group).join('')+'</div>'+
       '<div class="nav-cta">'+cta+'</div>'+
       '<button class="mob-menu-btn" type="button" aria-label="Menu" data-psn-open><span></span><span></span><span></span></button>'+
       '</nav>'+
@@ -141,7 +146,7 @@
       '<div class="mob-drawer" role="dialog" aria-label="Menu">'+
         '<div class="mob-drawer-head"><img src="/assets/brand/pegasus-wordmark.png" alt="Pegasus" style="height:24px"><button class="mob-drawer-close" type="button" aria-label="Close menu" data-psn-close>\u2715</button></div>'+
         '<div class="mob-drawer-nav"><form class="mob-search" role="search" action="/search" method="get"><input type="search" name="q" placeholder="Search companies, lenders, people\u2026" autocomplete="off" aria-label="Search Pegasus"></form>'+
-        '<a href="/feed"><b>Network Feed</b></a>'+GROUPS.map(function(g){return '<div class="mob-sec">'+esc(g[0])+'</div>'+g[1].map(function(i){return '<a href="'+esc(i[1])+'">'+esc(i[0])+'</a>';}).join('');}).join('')+'</div>'+
+        GROUPS.map(function(g){return '<div class="mob-sec">'+esc(g[0])+'</div>'+g[1].map(function(i){return '<a href="'+esc(i[1])+'">'+esc(i[0])+'</a>';}).join('');}).join('')+'</div>'+
         '<div class="mob-drawer-foot">'+foot+'</div>'+
       '</div>';
   }

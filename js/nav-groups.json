@@ -1,5 +1,14 @@
 [
   [
+    "Media",
+    [
+      ["Network Feed", "/feed", "Daily deals, AI startups & member updates"],
+      ["Pegasus News", "/news", "YouTube briefings on capital, CRE & AI"],
+      ["Events & Expos", "/feed?type=event", "Upcoming U.S. conferences & live expos"],
+      ["Media & Partner Kit", "/media-kit", "Conferences, media & partnerships"]
+    ]
+  ],
+  [
     "Capital",
     [
       ["Lender Directory", "/lenders", "Ranked by real lending"],
@@ -60,7 +69,6 @@
   [
     "Learn",
     [
-      ["Pegasus News", "/news", "Market, capital & AI briefings"],
       ["How It Works", "/how-it-works.html", "The system explained"],
       ["Capital Academy", "/capital-academy.html", "Finance fundamentals"],
       ["FAQ", "/faq.html", "Common questions"],

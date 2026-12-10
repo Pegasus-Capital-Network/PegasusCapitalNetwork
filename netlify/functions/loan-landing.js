@@ -201,7 +201,7 @@ function head(title,desc,canonical,jsonld){
   '.ll-bench-foot{font-size:10.5px;color:var(--text4);margin-top:12px;line-height:1.5}'+
   '.ll-foot{border-top:1px solid var(--border);margin-top:40px;padding:22px 0 50px;font-size:11.5px;color:var(--text4);line-height:1.6}'+
   '.ll-foot a{color:var(--text3)}'+
-  '</style><script src="/js/site-nav.js?v=20261209a" defer></script></head><body>';
+  '</style><script src="/js/site-nav.js?v=20261209c" defer></script></head><body>';
 }
 function topbar(){return '<div id="pegSiteNav"></div><div class="ll-wrap"><div class="ll-top"><a class="ll-logo" href="/">Pegasus Capital Network</a><a class="ll-cta" href="/scenario-intake.html">Submit a scenario</a></div></div>';}
 function footer(){return '<div class="ll-wrap"><div class="ll-foot">Pegasus Capital Network is a membership marketplace that connects borrowers, brokers and private lenders. It is not a lender and charges no referral or success fees; lenders quote each file directly and an appetite match is a signal, not an approval or an offer of credit. Lender information is compiled from public sources. &nbsp;·&nbsp; <a href="/scenario-intake.html">Submit a scenario</a> &nbsp;·&nbsp; <a href="/lenders">Lender directory</a> &nbsp;·&nbsp; <a href="/disclosures.html">Disclosures</a><br>&copy; Pegasus Capital Network · Los Angeles, CA</div></div></body></html>';}

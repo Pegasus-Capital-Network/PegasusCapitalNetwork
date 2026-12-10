@@ -65,7 +65,7 @@ function page(title,desc,canonical,body){
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+esc(canonical)+'">'+
     '<meta property="og:type" content="website"><meta property="og:site_name" content="Pegasus Capital Network"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+esc(canonical)+'">'+
-    '<script src="/js/site-nav.js?v=20261209a" defer></script><link rel="stylesheet" href="/css/pegasus.css"><link rel="icon" href="/assets/brand/favicon.ico"><style>'+CSS+'</style></head><body>'+
+    '<script src="/js/site-nav.js?v=20261209c" defer></script><link rel="stylesheet" href="/css/pegasus.css"><link rel="icon" href="/assets/brand/favicon.ico"><style>'+CSS+'</style></head><body>'+
     '<div id="pegSiteNav"></div>'+body+
     '<footer style="text-align:center;padding:28px;color:var(--text3);border-top:1px solid var(--border);font-size:13px"><a href="/" style="color:inherit">Pegasus Capital Network</a> · <a href="/deals" style="color:inherit">Live deals</a> · <a href="/find-a-lender" style="color:inherit">Find a lender</a> · <a href="/feed" style="color:inherit">Network feed</a></footer>'+
     dialog()+'</body></html>';

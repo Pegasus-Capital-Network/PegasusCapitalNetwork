@@ -632,11 +632,13 @@ test('Infrastructure Deal Monitor: schema security, provenance separation, API &
   const pdSrc = fs.readFileSync(path.join(ROOT, 'netlify', 'functions', 'public-directory.js'), 'utf8');
   assert.ok(pdSrc.includes('if(p.section_slug) return p.section_slug===activeSection;'), 'featured house listings must be scoped to their matching section');
 
-  // Streamlined 6-group top navigation (Capital owns Lenders, no duplicate Industries menu)
+  // Streamlined 7-group top navigation (Media leads with Feed/News/Events/Media Kit; Capital owns Lenders)
   const navGroups = JSON.parse(fs.readFileSync(path.join(ROOT, 'js', 'nav-groups.json'), 'utf8'));
   const topNames = navGroups.map((g) => g[0]);
-  assert.deepEqual(topNames, ['Capital', 'Directory', 'Infrastructure', 'AI', 'Private', 'Learn']);
-  const capitalLinks = navGroups[0][1].map((x) => x[1]);
+  assert.deepEqual(topNames, ['Media', 'Capital', 'Directory', 'Infrastructure', 'AI', 'Private', 'Learn']);
+  const mediaLinks = navGroups[0][1].map((x) => x[1]);
+  assert.ok(mediaLinks.includes('/feed') && mediaLinks.includes('/news') && mediaLinks.includes('/media-kit'));
+  const capitalLinks = navGroups[1][1].map((x) => x[1]);
   assert.ok(capitalLinks.includes('/lenders') && capitalLinks.includes('/find-a-lender') && capitalLinks.includes('/calculators'));
 
   const subHtml = assertInlineScriptsParse('infrastructure-submit.html');
