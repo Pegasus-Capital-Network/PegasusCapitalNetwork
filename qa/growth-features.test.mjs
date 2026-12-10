@@ -507,4 +507,23 @@ test('Construction Inspections & Draw Management: SQL security, API validation, 
   assert.ok(toml.includes('from = "/inspections"'));
   const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   assert.ok(sm.includes('https://pegasuscapitalnetwork.com/inspections'));
+
+  // Inspector outreach template test
+  const outMod = await import('../netlify/functions/outreach-sender.js');
+  const buildEmail = outMod._buildEmail || (outMod.default && outMod.default._buildEmail);
+  const insMail = buildEmail(
+    {
+      token: 'tok-ins-1',
+      email: 'service@uniteddrawinspections.com',
+      company: 'United Draw Inspections',
+      state: 'CA',
+      source: 'inspector_2026_12',
+      metadata: { kind: 'inspector', source_domain: 'uniteddrawinspections.com' },
+    },
+    { inspectorSpots: 49 }
+  );
+  assert.match(insMail.subject, /United Draw Inspections — Founding Inspector listing/);
+  assert.match(insMail.text, /49 of 50 Founding spots remaining/);
+  assert.match(insMail.text, /\/inspections\?.*#list/);
+  assert.match(insMail.text, /Unsubscribe:/);
 });
