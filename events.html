@@ -87,6 +87,10 @@
 .ev-foot-left{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ev-btn-cal{padding:7px 12px;border-radius:9px;border:1px solid var(--border2);background:var(--bg1);color:var(--text);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;transition:border-color .15s}
 .ev-btn-cal:hover{border-color:var(--blue);color:var(--blue)}
+.ev-share-menu{position:fixed;z-index:500;background:var(--bg1);border:1px solid var(--border2);border-radius:12px;box-shadow:0 14px 36px rgba(8,17,28,.22);padding:6px;min-width:195px}
+.ev-share-menu a,.ev-share-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 11px;border:0;background:none;border-radius:8px;font:inherit;font-size:13px;color:var(--text);text-decoration:none;cursor:pointer;text-align:left}
+.ev-share-menu a:hover,.ev-share-menu button:hover{background:var(--bg2)}
+.ev-share-menu span.ic{width:18px;text-align:center;font-weight:700;color:var(--blue)}
 
 .ev-empty{grid-column:1/-1;text-align:center;border:1px dashed var(--border2);border-radius:16px;padding:48px 24px;color:var(--text3);background:var(--bg1)}
 .ev-empty .big{font-family:var(--serif);font-size:22px;color:var(--text);margin-bottom:6px}
@@ -298,12 +302,69 @@ Pegasus.boot(async function(){
       };
     });
     grid.querySelectorAll('[data-share]').forEach(function(b) {
-      b.onclick = async function() {
-        var url = 'https://pegasuscapitalnetwork.com/feed/post/' + encodeURIComponent(b.getAttribute('data-share'));
-        try { await navigator.clipboard.writeText(url); if (Pegasus.toast) Pegasus.toast('✓', 'var(--green-dim)', 'Event link copied', url.replace(/^https?:\/\//, '')); }
-        catch (_) { prompt('Copy event link:', url); }
+      b.onclick = function(evt) {
+        evt.stopPropagation();
+        var id = b.getAttribute('data-share');
+        var ev = state.events.filter(function(x) { return x.id === id; })[0];
+        var title = (ev && ev.title) || 'Pegasus Capital Network Event';
+        var url = 'https://pegasuscapitalnetwork.com/feed/post/' + encodeURIComponent(id);
+        openEventShareMenu(b, url, title);
       };
     });
+  }
+
+  function openEventShareMenu(btn, url, title) {
+    var prev = document.getElementById('evShareMenu');
+    if (prev) {
+      var same = prev.getAttribute('data-for') === url;
+      prev.remove();
+      if (same) return;
+    }
+    var u = encodeURIComponent(url), t = encodeURIComponent(title);
+    var m = document.createElement('div');
+    m.id = 'evShareMenu';
+    m.className = 'ev-share-menu';
+    m.setAttribute('data-for', url);
+    m.innerHTML =
+      '<button type="button" data-copy><span class="ic">⧉</span>Copy event link</button>' +
+      '<a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '"><span class="ic">in</span>Share on LinkedIn</a>' +
+      '<a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encodeURIComponent(title + ' — ' + url) + '"><span class="ic">✆</span>Share on WhatsApp</a>' +
+      '<a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '"><span class="ic">f</span>Share on Facebook</a>' +
+      '<a href="mailto:?subject=' + t + '&body=' + encodeURIComponent(title + '\n\n' + url) + '"><span class="ic">✉</span>Send via Email</a>';
+    document.body.appendChild(m);
+
+    var r = btn.getBoundingClientRect();
+    var mh = m.offsetHeight || 190;
+    var mw = m.offsetWidth || 200;
+    var top = (r.bottom + 6 + mh > window.innerHeight) ? Math.max(8, r.top - mh - 6) : (r.bottom + 6);
+    var left = Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8));
+    m.style.top = top + 'px';
+    m.style.left = left + 'px';
+
+    m.querySelector('[data-copy]').onclick = async function() {
+      var orig = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = '✓ Link copied!';
+        btn.style.color = '#0d7a4f';
+        btn.style.borderColor = '#1f9d55';
+        setTimeout(function() { btn.textContent = orig; btn.style.color = ''; btn.style.borderColor = ''; }, 2400);
+      } catch (_) {
+        prompt('Copy event link:', url);
+      }
+      m.remove();
+    };
+    m.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() { setTimeout(function() { m.remove(); }, 50); });
+    });
+    setTimeout(function() {
+      document.addEventListener('click', function off(e) {
+        if (!m.contains(e.target) && e.target !== btn) {
+          m.remove();
+          document.removeEventListener('click', off);
+        }
+      });
+    }, 0);
   }
 
   document.querySelectorAll('#evPills .ev-pill').forEach(function(btn) {
