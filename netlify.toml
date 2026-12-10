@@ -167,6 +167,12 @@
   to = "/news.html"
   status = 200
 
+# Public Construction Inspections & Draw Management directory.
+[[redirects]]
+  from = "/inspections"
+  to = "/inspections.html"
+  status = 200
+
 # People surface retired — the network is lenders, borrowers and financial
 # institutions, not a public "people" roster. All /people URLs 301 to the
 # business/institution directory so old links and bookmarks never 404.

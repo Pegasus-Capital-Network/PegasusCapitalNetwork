@@ -16,6 +16,7 @@
     "Industries",
     [
       ["Construction & Development", "/businesses/construction", "Developers, contractors, architects, engineers"],
+      ["Construction Inspections", "/inspections", "Independent draw inspectors by ZIP"],
       ["Energy & Power", "/businesses/energy", "Developers, utilities, EPC, equipment, data centers"],
       ["Business Succession & M&A", "/businesses/business", "Brokers, acquirers, succession advisors"],
       ["Franchise & Multi-Unit", "/businesses/franchise", "Brands, operators, franchise finance"],

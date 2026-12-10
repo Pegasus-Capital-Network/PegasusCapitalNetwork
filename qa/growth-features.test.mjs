@@ -451,3 +451,60 @@ test('Growth 3b: YouTube Pegasus News Atom parser, /news page, and homepage puls
   const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   assert.ok(sm.includes('https://pegasuscapitalnetwork.com/news'));
 });
+
+test('Construction Inspections & Draw Management: SQL security, API validation, and UI contracts', async () => {
+  const sql = fs.readFileSync(path.join(ROOT, 'supabase', '120_construction_inspections.sql'), 'utf8');
+  assert.match(sql, /create or replace function public\.inspections_touch_updated_at/i);
+  assert.match(sql, /alter table public\.construction_inspectors enable row level security/i);
+  assert.match(sql, /alter table public\.inspection_requests enable row level security/i);
+  assert.match(sql, /revoke all on public\.construction_inspectors from anon, authenticated/i);
+  assert.match(sql, /revoke all on public\.inspection_requests from anon, authenticated/i);
+  assert.match(sql, /create or replace function public\.search_construction_inspectors/i);
+  const returnsBlock = sql.match(/create or replace function public\.search_construction_inspectors[\s\S]*?returns table\s*\(([\s\S]*?)\)/i);
+  assert.ok(returnsBlock && !returnsBlock[1].includes('contact_email'), 'public search RPC must never return private contact_email');
+
+  const api = await import('../netlify/functions/inspection-api.js');
+  // Haversine sanity: Redondo Beach 90277 -> Beverly Hills 90210 is ~16 miles
+  const dist = api.haversineMiles(33.83, -118.38, 34.09, -118.41);
+  assert.ok(dist > 14 && dist < 22, `unexpected distance ${dist}`);
+
+  // Honeypot rejection
+  assert.equal(api.sanitizeInspectorInput({ website_hp: 'bot.com', full_name: 'Bot', contact_email: 'b@b.com', base_zip: '90277' }).error, 'spam_detected');
+  assert.equal(api.sanitizeRequestInput({ website_hp: 'bot.com', requester_name: 'Bot', requester_email: 'b@b.com', property_zip: '90277' }).error, 'spam_detected');
+
+  // Valid inspector profile (modeled after JR Roberts real use-case)
+  const ins = api.sanitizeInspectorInput({
+    full_name: 'JR Roberts',
+    contact_email: 'jr@example.com',
+    base_zip: '90277',
+    service_area: 'South Bay & Greater Los Angeles',
+    fee_per_draw_usd: '175',
+    turnaround_hours: '24',
+    available_7_days: true,
+    independent_pledge: true,
+    specialties: ['fix_flip_draws', 'rehab_progress'],
+  });
+  assert.ok(ins.data && !ins.error);
+  assert.equal(ins.data.fee_per_draw_usd, 175);
+  assert.equal(ins.data.turnaround_hours, 24);
+  assert.equal(ins.data.available_7_days, true);
+  assert.equal(ins.data.independent_pledge, true);
+
+  // XSS escaping helper
+  assert.equal(api.escHtml('<script>"x"</script>'), '&lt;script&gt;&quot;x&quot;&lt;/script&gt;');
+
+  // Method not allowed on PUT
+  const putRes = await api.default(new Request('https://pegasuscapitalnetwork.com/.netlify/functions/inspection-api', { method: 'PUT' }));
+  assert.equal(putRes.status, 405);
+
+  const html = assertInlineScriptsParse('inspections.html');
+  assert.ok(html.includes('/.netlify/functions/inspection-api'));
+  assert.ok(html.includes('Independent / Conflict-Free Pledge'));
+  assert.ok(html.includes('id="ci-list-form"'));
+  assert.ok(html.includes('id="ci-req-form"'));
+
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  assert.ok(toml.includes('from = "/inspections"'));
+  const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  assert.ok(sm.includes('https://pegasuscapitalnetwork.com/inspections'));
+});
