@@ -711,3 +711,38 @@ test('Daily Feed Curator: RSS parsing, AI startup scoring, dedup key preservatio
   assert.ok(toml.includes('[functions."daily-feed-curator"]'));
   assert.ok(toml.includes('schedule = "0 17 * * *"'));
 });
+
+test('Growth Power Pack: styled Meta consent, live Media Kit, Deal Alerts, Reverse Matcher & PDF Deal Brief', () => {
+  // 1. Styled Meta consent banner with Accept/Decline + localStorage persistence + cache bust
+  const metaJs = fs.readFileSync(path.join(ROOT, 'js', 'meta-homepage.js'), 'utf8');
+  new Function(metaJs);
+  assert.ok(metaJs.includes("makeBtn('Accept', true"));
+  assert.ok(metaJs.includes("makeBtn('Decline', false"));
+  assert.ok(metaJs.includes('pegasus.meta_consent'));
+  assert.ok(!metaJs.includes('console.log('));
+  const idxHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(idxHtml.includes('/js/meta-homepage.js?v=20261209b'));
+
+  // 2. Live Media & Conference Partner Kit (/media-kit)
+  const mkHtml = assertInlineScriptsParse('partner-media-kit.html');
+  assert.ok(mkHtml.includes('Media &amp; Conference Partnerships'));
+  assert.ok(mkHtml.includes("action: 'partner_inquiry'"));
+  assert.ok(mkHtml.includes('id="mkPrintBtn"'));
+  assert.ok(!mkHtml.includes('console.log('));
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  assert.ok(toml.includes('from = "/media-kit"'));
+
+  // 3. Infrastructure Deal Monitor upgrades: Weekly Deal Alert, Reverse Matcher, PDF Deal Brief
+  const infHtml = assertInlineScriptsParse('infrastructure.html');
+  assert.ok(infHtml.includes('id="dmAlertForm"'));
+  assert.ok(infHtml.includes("action: 'subscribe_alerts'"));
+  assert.ok(infHtml.includes('id="dmMatcher"'));
+  assert.ok(infHtml.includes('id="rmRunBtn"'));
+  assert.ok(infHtml.includes('function exportDealBriefPdf'));
+  assert.ok(infHtml.includes('Export Deal Brief (PDF)'));
+
+  // 4. API handles subscribe_alerts & partner_inquiry cleanly
+  const apiSrc = fs.readFileSync(path.join(ROOT, 'netlify', 'functions', 'infrastructure-monitor.js'), 'utf8');
+  assert.ok(apiSrc.includes("action === 'subscribe_alerts'"));
+  assert.ok(apiSrc.includes("action === 'partner_inquiry'"));
+});
