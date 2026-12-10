@@ -143,6 +143,7 @@
     ]],
     ['Learn',[
       ['Pegasus News','/news','Market, capital & AI briefings'],
+      ['Media & Partner Kit','/media-kit','Conferences, media & partnerships'],
       ['How It Works','/how-it-works.html','The system explained'],
       ['Capital Academy','/capital-academy.html','Finance fundamentals'],
       ['FAQ','/faq.html','Common questions'],
@@ -402,7 +403,7 @@
         ${col('Industries',[['Construction & Development','/businesses/construction'],['Energy & Power','/businesses/energy'],['Business Succession & M&A','/businesses/business'],['Franchise & Multi-Unit','/businesses/franchise'],['International Business','/businesses/international']])}
         ${col('Capital',[['Find a Lender','/find-a-lender'],['Get Financing','/get-financing.html'],['Invest in Loans','/pegasus-direct-lending.html'],['Financing Requests','/deal-requests']])}
         ${col('AI',[['AI Directory','/ai-directory.html'],['Seeking Capital','/seeking-capital'],['Capital Providers','/capital-providers'],['Needs Board','/ai-needs.html']])}
-        ${col('Private & Company',[['Private Network','/private-network.html'],['How It Works','/how-it-works.html'],['About','/about.html'],['Contact','/contact.html'],['FAQ','/faq.html'],['Trust & Safety','/trust-and-safety.html']])}
+        ${col('Private & Company',[['Private Network','/private-network.html'],['Media & Partner Kit','/media-kit'],['How It Works','/how-it-works.html'],['About','/about.html'],['Contact','/contact.html'],['FAQ','/faq.html'],['Trust & Safety','/trust-and-safety.html']])}
       </div>
       <div class="footer-legal">Pegasus Capital Network is a membership marketplace platform operated by Pegasus Lenders Group LLC. Pegasus is not a mortgage lender, mortgage loan originator (MLO), broker-dealer, real estate broker, or registered investment advisor. All connections made through the Pegasus platform are member-directed. Users must consult licensed professionals for all financial and legal decisions. \u00A9 2026 Pegasus Lenders Group LLC. &nbsp;·&nbsp; <a href="/privacy.html" style="color:var(--text3)">Privacy</a> &nbsp;·&nbsp; <a href="/terms.html" style="color:var(--text3)">Terms</a> &nbsp;·&nbsp; <a href="/disclosures.html" style="color:var(--text3)">Disclosures</a></div></footer>`;
   }
