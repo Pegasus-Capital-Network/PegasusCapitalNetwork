@@ -101,7 +101,7 @@
     ['Media',[
       ['Network Feed','/feed','Daily deals, AI startups & member updates'],
       ['Pegasus News','/news','YouTube briefings on capital, CRE & AI'],
-      ['Events & Expos','/feed?type=event','Upcoming U.S. conferences & live expos'],
+      ['Events & Expos','/events','Upcoming U.S. conferences & live expos'],
       ['Media & Partner Kit','/media-kit','Conferences, media & partnerships']
     ]],
     ['Capital',[

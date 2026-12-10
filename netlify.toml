@@ -264,13 +264,16 @@
   status = 200
   force = true
 
-# Events surface retired — not relevant to a lender/borrower/institution
-# network. Events live in the Network Feed: /events 301s to the feed's event filter.
+# Events & Expos Showcase (dedicated visual gallery page, replacing legacy /feed redirect).
 [[redirects]]
   from = "/events"
-  to = "/feed?type=event"
-  status = 301
-  force = true
+  to = "/events.html"
+  status = 200
+
+[[redirects]]
+  from = "/events-expos"
+  to = "/events.html"
+  status = 200
 
 # HMDA 2025 lender rankings (SEO) + embeddable ranked-lender badge. The function
 # routes from the original path; the query params only serve direct calls.
