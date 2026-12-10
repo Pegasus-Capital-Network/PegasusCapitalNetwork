@@ -308,13 +308,18 @@ async function loadPlacements(){
     return Array.isArray(rows)?rows.filter(r=>r&&Array.isArray(r.surfaces)&&r.surfaces.includes("directory")):[];
   }catch(_){return [];}
 }
-// Featured (house) placements show on every business page; Sponsored ones and
-// the founding-offer Featured perks (migration 104) only where relevant
-// (matching section / category / state), perks in random order so they share
-// the slots fairly.
+// Featured (house) placements show on the main /businesses directory AND within
+// their own matching industry section (e.g. mortgage in Capital, brokerage in
+// Real Estate) — never leaking into unrelated industries like M&A or Energy.
+// Sponsored ones and founding-offer Featured perks (migration 104) also only
+// show where relevant (matching section / category / state).
 function placementsFor(list,activeSection,activeSub,activeState){
   const out=list.filter(p=>{
-    if(p.kind==="featured"&&!p.perk) return true;
+    if(p.kind==="featured"&&!p.perk){
+      if(activeSection==="all") return true;
+      if(p.section_slug) return p.section_slug===activeSection;
+      return true;
+    }
     if(activeSection!=="all"&&p.section_slug!==activeSection) return false;
     if(activeSub&&p.cat_slug!==activeSub) return false;
     if(activeState){const sts=Array.isArray(p.states)?p.states:[];if(!(sts.includes(activeState)||p.state_code===activeState)) return false;}
