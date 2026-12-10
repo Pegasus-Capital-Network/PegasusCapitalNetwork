@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head>
-<title>Submit an asset or requirement — AI Infrastructure &amp; Energy — Pegasus</title>
+<title>Post Equipment, Powered Land or Opportunity — Pegasus Infrastructure Deal Monitor</title>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="robots" content="noindex,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7,25 +7,28 @@
 <link rel="stylesheet" href="/css/pegasus.css?v=dealroom-entitlements-20260524-1529">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><meta name="theme-color" content="#08111C">
 <style>
-.sb-wrap{max-width:720px;margin:36px auto 90px;padding:0 20px}
-.sb-h1{font-family:var(--serif);font-weight:300;font-size:30px;color:var(--text);margin:0 0 4px}
-.sb-sub{font-size:13.5px;color:var(--text2);margin-bottom:8px;line-height:1.6}
-.sb-note{font-size:12px;color:var(--text3);background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:11px 13px;line-height:1.55;margin:14px 0 22px}
+.sb-wrap{max-width:760px;margin:34px auto 90px;padding:0 20px}
+.sb-back{font-size:12.5px;color:var(--text3);text-decoration:none;display:inline-block;margin-bottom:10px}
+.sb-back:hover{color:var(--blue)}
+.sb-h1{font-family:var(--serif);font-weight:300;font-size:32px;color:var(--text);margin:0 0 6px}
+.sb-sub{font-size:14px;color:var(--text2);margin-bottom:8px;line-height:1.6}
+.sb-note{font-size:12px;color:var(--text3);background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;line-height:1.55;margin:14px 0 22px}
 .sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:560px){.sb-grid{grid-template-columns:1fr}}
 .fld{display:flex;flex-direction:column;gap:6px}
 .fld.full{grid-column:1/-1}
-.fld label{font-size:11px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
+.fld label{font-size:10.5px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
 .fld input,.fld select,.fld textarea{border:1px solid var(--border);border-radius:10px;background:var(--bg2);padding:10px 12px;font-family:var(--sans);font-size:14px;color:var(--text);outline:0}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue)}
-.fld textarea{min-height:86px;resize:vertical}
+.fld textarea{min-height:84px;resize:vertical}
 .fld .hint{font-size:11px;color:var(--text3)}
-.sb-sec{font-size:11px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:26px 0 2px;grid-column:1/-1}
-.sb-check{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text2)}
-.sb-actions{display:flex;gap:10px;align-items:center;margin-top:24px}
+.sb-sec{font-size:10.5px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:20px 0 2px;grid-column:1/-1;border-top:1px solid var(--border);padding-top:14px}
+.sb-track-block{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.sb-track-block{grid-template-columns:1fr}}
+.sb-actions{display:flex;gap:10px;align-items:center;margin-top:22px}
 .sb-err{color:#c0392b;font-size:13px;margin-top:10px;min-height:16px}
-.sb-ok{text-align:center;border:1px solid var(--border);border-radius:16px;padding:40px 24px}
-.sb-ok .big{font-family:var(--serif);font-weight:300;font-size:24px;color:var(--text);margin-bottom:10px}
+.sb-ok{text-align:center;border:1px solid var(--border);border-radius:16px;padding:40px 24px;background:var(--bg1)}
+.sb-ok .big{font-family:var(--serif);font-weight:300;font-size:25px;color:var(--text);margin-bottom:10px}
 </style>
 <script src="/js/i18n.js?v=20261021e"></script><script src="/js/ticker.js?v=20261021b" defer></script>
 </head><body>
@@ -46,111 +49,194 @@
 <script>
 Pegasus.boot(async function(){
   Pegasus.mountPublic('');
-  var esc=Pegasus.esc, root=document.getElementById('sbRoot');
   document.body.insertAdjacentHTML('beforeend', Pegasus.footer());
-  var c=null; try{ c=await window.PegSB.ready; }catch(e){ c=null; }
-  var uid=null; if(c){ try{ var u=await c.auth.getUser(); uid=u&&u.data&&u.data.user&&u.data.user.id; }catch(e){} }
-  if(!uid){
-    try{ localStorage.setItem('pegasus.redirectAfterAuth','/infrastructure-submit.html'); }catch(_){}
-    root.innerHTML='<div class="sb-ok"><div class="big">Sign in to submit</div><div style="font-size:13.5px;color:var(--text2);margin-bottom:18px">Browsing is open to everyone. Submitting an asset or requirement takes a free Pegasus profile so listers and buyers are accountable.</div><a class="btn btn-pri" href="/signin.html?next='+encodeURIComponent('/infrastructure-submit.html')+'">Sign in</a> <a class="btn btn-ghost" href="/signup.html?next='+encodeURIComponent('/infrastructure-submit.html')+'">Create free profile</a></div>';
-    return;
+  var esc = Pegasus.esc, root = document.getElementById('sbRoot');
+  var sb = null; try { sb = await window.PegSB.ready; } catch (_) { sb = null; }
+
+  // Preserve legacy edit flow (?id=) for existing owner infra_listings in dashboard.html
+  var editId = null;
+  var initialTrack = 'equipment_for_sale';
+  try {
+    var sp = new URLSearchParams(location.search);
+    editId = sp.get('id');
+    var qt = sp.get('track');
+    if (qt && ['equipment_for_sale','equipment_wanted','powered_land','projects_opportunities'].indexOf(qt) > -1) {
+      initialTrack = qt;
+    }
+  } catch (_) {}
+
+  var userEmail = '', userName = '';
+  if (sb) {
+    try {
+      var u = await sb.auth.getUser();
+      if (u && u.data && u.data.user) {
+        userEmail = u.data.user.email || '';
+        userName = (u.data.user.user_metadata && (u.data.user.user_metadata.full_name || u.data.user.user_metadata.name)) || '';
+      }
+    } catch (_) {}
   }
 
-  var opt=function(v,l){ return '<option value="'+v+'">'+l+'</option>'; };
-  root.innerHTML=
-   '<h1 class="sb-h1">Submit an asset or requirement</h1>'+
-   '<div class="sb-sub">Data centers, powered land, power &amp; energy, equipment, or capital / JV. Submissions are reviewed before they publish — verified listings only.</div>'+
-   '<div class="sb-note">Only share what you are authorised to disclose. Keep confidential documents off this form; attach a link to a data room if you have one. Pegasus provides a platform and introductions — it is not a broker-dealer, securities intermediary or energy broker, and nothing here is an offer or commitment. Regulated activity is handled by licensed parties under separate agreement.</div>'+
-   '<form id="sbForm"><div class="sb-grid">'+
-     '<div class="fld full"><label>Category *</label><select id="f_category" required><option value="">Choose…</option>'+
-        opt('data_centers','Data Centers')+opt('powered_land','Powered Land')+opt('power_energy','Power &amp; Energy')+opt('buyers_sellers','Buyers &amp; Sellers')+opt('equipment_tech','Equipment &amp; Technology')+opt('capital_jv','Capital &amp; JV')+'</select></div>'+
-     '<div class="fld"><label>Transaction type</label><input id="f_txn" maxlength="60" placeholder="e.g. For sale, Lease, Acquisition, Requirement, JV"></div>'+
-     '<div class="fld"><label>Your role</label><select id="f_role"><option value="">—</option>'+opt('seller','Seller / owner')+opt('buyer','Buyer')+opt('tenant','Tenant')+opt('developer','Developer')+opt('investor','Investor')+opt('representative','Representative / broker')+opt('partner','Partner')+'</select></div>'+
-     '<div class="fld full"><label>Title *</label><input id="f_title" maxlength="160" required placeholder="e.g. 40 MW powered land, interconnection approved — Central Texas"></div>'+
-     '<div class="fld full"><label>Summary</label><textarea id="f_summary" maxlength="1200" placeholder="What it is, status, what you are looking for. No confidential details."></textarea></div>'+
-     '<div class="fld"><label>Location</label><input id="f_location" maxlength="120" placeholder="City / county, state"></div>'+
-     '<div class="fld"><label>Geographic market</label><input id="f_market" maxlength="120" placeholder="e.g. ERCOT, PJM, Northern Virginia"></div>'+
+  function opt(v, l) { return '<option value="' + v + '">' + l + '</option>'; }
 
-     '<div class="sb-sec">Power &amp; capacity</div>'+
-     '<div class="fld"><label>Utility capacity (MW)</label><input id="f_mw" inputmode="decimal" placeholder="e.g. 40"></div>'+
-     '<div class="fld"><label>IT load (MW)</label><input id="f_it" inputmode="decimal" placeholder="e.g. 32"></div>'+
-     '<div class="fld"><label>Power connection status</label><select id="f_power"><option value="">—</option>'+opt('claimed','Claimed')+opt('requested','Requested')+opt('contracted','Contracted')+opt('energized','Energized')+'</select><span class="hint">Distinguish claimed vs. requested vs. contracted vs. energized.</span></div>'+
-     '<div class="fld"><label>Expected power delivery</label><input id="f_delivery" maxlength="60" placeholder="e.g. Q3 2026 / Energized"></div>'+
+  root.innerHTML =
+    '<a class="sb-back" href="/infrastructure">← Back to Infrastructure Deal Monitor</a>' +
+    '<h1 class="sb-h1">Submit to the Deal Monitor</h1>' +
+    '<div class="sb-sub">Post a real equipment lot, verified buyer requirement, powered-land site, or infrastructure project — or report a public market finding with its original source link.</div>' +
+    '<div class="sb-note"><b>Strict provenance policy:</b> Nothing publishes automatically. Owner-direct submissions are verified before carrying the <b>Owner-Verified</b> badge; third-party public findings are always attributed to their original source and are never presented as Pegasus-owned inventory.</div>' +
+    '<form id="dmSubForm">' +
+      '<input type="text" id="f_hp" name="website_hp" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0">' +
+      '<div class="sb-grid">' +
+        '<div class="fld"><label for="f_track">Deal Track *</label><select id="f_track" required>' +
+          opt('equipment_for_sale', 'Equipment for Sale (New / Refurbished / Surplus)') +
+          opt('equipment_wanted', 'Equipment Wanted (Real Buyer Request)') +
+          opt('powered_land', 'Powered Land (MW, Utility, Gas, Fiber, Water)') +
+          opt('projects_opportunities', 'Projects & Opportunities (Operating / Dev / Closure / RFP / JV)') +
+        '</select></div>' +
+        '<div class="fld"><label for="f_origin">Submission Origin *</label><select id="f_origin" required>' +
+          opt('owner_verified', 'Owner / Principal / Authorized Mandate') +
+          opt('public_finding', 'Public Market Finding / Third-Party Tip') +
+        '</select></div>' +
+        '<div class="fld full"><label for="f_title">Headline *</label><input id="f_title" required maxlength="200" placeholder="e.g. (4) New 5 MVA 69kV Substation Transformers — In Stock Texas"></div>' +
+        '<div class="fld"><label for="f_location">Location / Warehouse *</label><input id="f_location" maxlength="160" placeholder="City, State (or Yard / Region)"></div>' +
+        '<div class="fld"><label for="f_market">ISO / Region</label><input id="f_market" maxlength="120" placeholder="e.g. ERCOT, PJM, MISO, Nationwide US"></div>' +
+        '<div class="fld full"><label for="f_summary">Summary &amp; Key Facts</label><textarea id="f_summary" maxlength="1400" placeholder="Concrete specs, status, caveats, and what is confirmed vs pending."></textarea></div>' +
 
-     '<div class="sb-sec">Site / asset</div>'+
-     '<div class="fld"><label>Land acreage</label><input id="f_acre" inputmode="decimal" placeholder="e.g. 120"></div>'+
-     '<div class="fld"><label>Building sq ft</label><input id="f_sqft" inputmode="decimal" placeholder="e.g. 250000"></div>'+
-     '<div class="fld"><label>Development / operating status</label><input id="f_dev" maxlength="60" placeholder="e.g. Operating, Shovel-ready, Land, Planned"></div>'+
-     '<div class="fld"><label>Supporting evidence (link)</label><input id="f_evidence" maxlength="400" placeholder="Public doc or data-room URL"><span class="hint">Kept private; used for verification only.</span></div>'+
+        '<div id="trackFields" class="sb-track-block"></div>' +
 
-     '<div class="sb-sec">Pricing</div>'+
-     '<div class="fld full"><label class="sb-check"><input type="checkbox" id="f_pricedisc"> Disclose a price / budget publicly</label></div>'+
-     '<div class="fld"><label>Asking price (USD)</label><input id="f_ask" inputmode="numeric" placeholder="Optional"></div>'+
-     '<div class="fld"><label>Budget (USD)</label><input id="f_budget" inputmode="numeric" placeholder="Optional"></div>'+
+        '<div class="sb-sec">Source &amp; Verification Proof</div>' +
+        '<div class="fld"><label for="f_src_name">Source / Owner Organization</label><input id="f_src_name" maxlength="140" placeholder="Your firm name, or public source (e.g. Utility Surplus Exchange)"></div>' +
+        '<div class="fld"><label for="f_src_url">Original Listing / Data Room URL</label><input id="f_src_url" maxlength="400" placeholder="https://…"></div>' +
 
-     '<div class="sb-sec">Private contact (never shown publicly)</div>'+
-     '<div class="fld"><label>Contact name</label><input id="f_cname" maxlength="120"></div>'+
-     '<div class="fld"><label>Contact email</label><input id="f_cemail" maxlength="160" type="email"></div>'+
-     '<div class="fld"><label>Contact phone</label><input id="f_cphone" maxlength="40"></div>'+
-   '</div>'+
-   '<div class="sb-err" id="sbErr"></div>'+
-   '<div class="sb-actions"><button class="btn btn-pri" type="submit" id="sbSubmit">Submit for review</button><a class="btn btn-ghost" href="/infrastructure">Cancel</a></div>'+
-   '</form>';
+        '<div class="sb-sec">Contact (Email Kept Private — Never Shown Publicly)</div>' +
+        '<div class="fld"><label for="f_cname">Contact Name *</label><input id="f_cname" required maxlength="100" value="' + esc(userName) + '"></div>' +
+        '<div class="fld"><label for="f_corg">Company</label><input id="f_corg" maxlength="140"></div>' +
+        '<div class="fld"><label for="f_cemail">Contact Email *</label><input id="f_cemail" type="email" required maxlength="160" value="' + esc(userEmail) + '"></div>' +
+        '<div class="fld"><label for="f_cphone">Phone</label><input id="f_cphone" maxlength="40" placeholder="Optional"></div>' +
+      '</div>' +
+      '<div class="sb-err" id="sbErr"></div>' +
+      '<div class="sb-actions"><button class="btn btn-pri" type="submit" id="sbSubmit">Submit for Verification</button><a class="btn btn-ghost" href="/infrastructure">Cancel</a></div>' +
+    '</form>';
 
-  // Edit mode (?id=) — owner editing an existing listing
-  var editId=null; try{ editId=new URLSearchParams(location.search).get('id'); }catch(_){}
-  if(editId){
-    try{
-      var mr=await c.rpc('get_my_infra_listings'); var mine=(mr&&!mr.error&&mr.data)||[];
-      var L=mine.filter(function(x){ return x.id===editId; })[0];
-      if(L){
-        document.querySelector('.sb-h1').textContent='Edit listing';
-        var setv=function(id,v){ var el=document.getElementById(id); if(el&&v!=null) el.value=v; };
-        setv('f_category',L.category); setv('f_txn',L.transaction_type); setv('f_role',L.role); setv('f_title',L.title);
-        setv('f_summary',L.summary); setv('f_location',L.location); setv('f_market',L.market);
-        setv('f_mw',L.mw_capacity); setv('f_it',L.it_load_mw); setv('f_power',L.power_status); setv('f_delivery',L.expected_delivery);
-        setv('f_acre',L.acreage); setv('f_sqft',L.building_sqft); setv('f_dev',L.dev_status); setv('f_evidence',L.evidence_url);
-        document.getElementById('f_pricedisc').checked=!!L.price_disclosed; setv('f_ask',L.asking_price); setv('f_budget',L.budget);
-        setv('f_cname',L.contact_name); setv('f_cemail',L.contact_email); setv('f_cphone',L.contact_phone);
-        document.getElementById('sbSubmit').textContent='Save changes';
-        if(L.verification_status==='published'){ var n=document.createElement('div'); n.className='sb-note'; n.innerHTML='<b>Heads up:</b> this listing is published. Saving changes returns it to review before it is public again.'; var sub=document.querySelector('.sb-sub'); sub.parentNode.insertBefore(n, sub.nextSibling); }
-      } else { editId=null; }
-    }catch(_){ editId=null; }
+  document.getElementById('f_track').value = initialTrack;
+
+  function renderTrackFields(track) {
+    var host = document.getElementById('trackFields');
+    if (track === 'equipment_for_sale') {
+      host.innerHTML =
+        '<div class="sb-sec">Equipment for Sale Details</div>' +
+        '<div class="fld"><label for="f_cond">Condition</label><select id="f_cond">' +
+          opt('new','New') + opt('new_uninstalled','New · Never Installed') + opt('refurbished','Refurbished') + opt('surplus','Surplus') + opt('used','Used') +
+        '</select></div>' +
+        '<div class="fld"><label for="f_qty">Quantity</label><input id="f_qty" maxlength="140" placeholder="e.g. 3 units / 49 inverters"></div>' +
+        '<div class="fld full"><label for="f_specs">Model &amp; Technical Specifications</label><input id="f_specs" maxlength="500" placeholder="Manufacturer, model, kVA/MVA/tons, voltage, cooling, year"></div>' +
+        '<div class="fld"><label for="f_price">Price / Auction Terms</label><input id="f_price" maxlength="200" placeholder="e.g. $480,000 FOB / Quote on request"></div>' +
+        '<div class="fld"><label for="f_warehouse">Warehouse / Yard</label><input id="f_warehouse" maxlength="160" placeholder="City, State · In stock / Crane req."></div>' +
+        '<div class="fld"><label for="f_timeline">Lead Time / Removal Window</label><input id="f_timeline" maxlength="180" placeholder="e.g. Ships in 10 days / Removal Dec 14–18"></div>' +
+        '<div class="fld"><label for="f_deadline">Auction / Offer Deadline (optional)</label><input id="f_deadline" maxlength="80" placeholder="e.g. 2026-12-18 17:00 ET"></div>';
+    } else if (track === 'equipment_wanted') {
+      host.innerHTML =
+        '<div class="sb-sec">Equipment Wanted — Buyer Specification</div>' +
+        '<div class="fld full"><label for="f_specs">Required Configuration &amp; Specs *</label><input id="f_specs" maxlength="500" placeholder="e.g. 2× 25 MVA 138kV/13.8kV substation transformers or 2000kW Tier 4 diesel gensets"></div>' +
+        '<div class="fld"><label for="f_qty">Quantity Needed</label><input id="f_qty" maxlength="140" placeholder="e.g. 2–4 units"></div>' +
+        '<div class="fld"><label for="f_cond">Acceptable Condition</label><select id="f_cond">' +
+          opt('new','New only') + opt('refurbished','Refurbished / PEARL certified') + opt('surplus','New or Surplus') + opt('used','Used (tested)') +
+        '</select></div>' +
+        '<div class="fld"><label for="f_price">Target Budget</label><input id="f_price" maxlength="200" placeholder="e.g. Up to $2.5M delivered"></div>' +
+        '<div class="fld"><label for="f_timeline">Needed-By Timeline</label><input id="f_timeline" maxlength="180" placeholder="e.g. Delivery required by Q2 2027"></div>';
+    } else if (track === 'powered_land') {
+      host.innerHTML =
+        '<div class="sb-sec">Powered Land — Power, Utilities &amp; Site Specs</div>' +
+        '<div class="fld"><label for="f_acre">Acreage</label><input id="f_acre" inputmode="decimal" placeholder="e.g. 120"></div>' +
+        '<div class="fld"><label for="f_price">Price / Lease Terms</label><input id="f_price" maxlength="200" placeholder="e.g. $22M / Ground lease / LOI under NDA"></div>' +
+        '<div class="fld"><label for="f_mw">Available Power (MW)</label><input id="f_mw" inputmode="decimal" placeholder="e.g. 75"></div>' +
+        '<div class="fld"><label for="f_pstatus">Power Status</label><select id="f_pstatus">' +
+          opt('energized','Energized') + opt('reserved','Reserved (Signed Utility Paper)') + opt('contracted','Contracted') +
+          opt('study_complete','Power Study Complete') + opt('headroom_unconfirmed','Grid Headroom (Unconfirmed)') + opt('requested','Requested') +
+        '</select></div>' +
+        '<div class="fld"><label for="f_plabel">Power Capacity Summary</label><input id="f_plabel" maxlength="200" placeholder="e.g. 75 MW confirmed 2027, path to 200 MW"></div>' +
+        '<div class="fld"><label for="f_utility">Utility Provider / Substation</label><input id="f_utility" maxlength="160" placeholder="e.g. Oncor / Ameren / FPL"></div>' +
+        '<div class="fld"><label for="f_zoning">Zoning &amp; Entitlement</label><input id="f_zoning" maxlength="200" placeholder="e.g. Heavy industrial, data-center permitted"></div>' +
+        '<div class="fld"><label for="f_timeline">Interconnection / Energization Timeline</label><input id="f_timeline" maxlength="180" placeholder="e.g. Q2 2027 / Energized"></div>' +
+        '<div class="fld"><label for="f_gas">Gas Availability</label><input id="f_gas" maxlength="180" placeholder="Pipeline proximity / capacity"></div>' +
+        '<div class="fld"><label for="f_fiber">Fiber Availability</label><input id="f_fiber" maxlength="180" placeholder="Dark fiber / carrier routes"></div>' +
+        '<div class="fld full"><label for="f_water">Water Availability</label><input id="f_water" maxlength="180" placeholder="Municipal / river / well capacity"></div>';
+    } else {
+      host.innerHTML =
+        '<div class="sb-sec">Project / Opportunity Details</div>' +
+        '<div class="fld"><label for="f_stage">Stage / Category</label><select id="f_stage">' +
+          opt('call_for_sites','Call for Sites / Buyer Mandate') + opt('development','Ground-Up Development') +
+          opt('operating','Operating Facility') + opt('lease','Lease / Powered Shell') +
+          opt('cancelled','Cancelled Project / Liquidation') + opt('distressed','Distressed / ABC') + opt('capital_jv','Capital / JV Partner Needed') +
+        '</select></div>' +
+        '<div class="fld"><label for="f_mw">Capacity (MW, if applicable)</label><input id="f_mw" inputmode="decimal" placeholder="e.g. 100"></div>' +
+        '<div class="fld full"><label for="f_need">Supplier / Capital / Site Requirement</label><input id="f_need" maxlength="240" placeholder="e.g. Ground lease 75+ MW reserved power / $40M construction debt / buyer for cancelled project gear"></div>' +
+        '<div class="fld"><label for="f_price">Terms / Structure</label><input id="f_price" maxlength="200" placeholder="e.g. Lease or purchase / JV equity"></div>' +
+        '<div class="fld"><label for="f_timeline">Target Delivery / Energization</label><input id="f_timeline" maxlength="180" placeholder="e.g. Energized by June 30, 2027"></div>' +
+        '<div class="fld"><label for="f_deadline">Submission Deadline (optional)</label><input id="f_deadline" maxlength="80" placeholder="e.g. 2026-12-18 17:00 ET"></div>';
+    }
   }
 
-  function num(id){ var v=(document.getElementById(id).value||'').replace(/[^0-9.]/g,''); return v===''?null:v; }
-  function val(id){ return (document.getElementById(id).value||'').trim()||null; }
+  renderTrackFields(initialTrack);
+  document.getElementById('f_track').onchange = function() { renderTrackFields(this.value); };
 
-  document.getElementById('sbForm').addEventListener('submit', async function(e){
+  function gval(id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; }
+
+  document.getElementById('dmSubForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    var err=document.getElementById('sbErr'); err.textContent='';
-    var cat=document.getElementById('f_category').value, title=val('f_title');
-    if(!cat){ err.textContent='Please choose a category.'; return; }
-    if(!title){ err.textContent='Please add a title.'; return; }
-    var btn=document.getElementById('sbSubmit'); btn.disabled=true; btn.textContent='Submitting…';
-    var payload={
-      category:cat, transaction_type:val('f_txn'), role:document.getElementById('f_role').value||null,
-      title:title, summary:val('f_summary'), location:val('f_location'), market:val('f_market'),
-      price_disclosed:document.getElementById('f_pricedisc').checked,
-      asking_price:num('f_ask'), budget:num('f_budget'),
-      mw_capacity:num('f_mw'), it_load_mw:num('f_it'),
-      power_status:document.getElementById('f_power').value||null, expected_delivery:val('f_delivery'),
-      acreage:num('f_acre'), building_sqft:num('f_sqft'), dev_status:val('f_dev'), evidence_url:val('f_evidence'),
-      contact_name:val('f_cname'), contact_email:val('f_cemail'), contact_phone:val('f_cphone')
-    };
-    try{
-      var r = editId ? await c.rpc('update_my_infra_listing',{p_id:editId,p:payload})
-                     : await c.rpc('submit_infra_listing',{p:payload});
-      if(r&&r.error) throw r.error;
-      var big = editId ? 'Changes saved' : 'Submitted — pending review';
-      var msg = editId
-        ? 'Your changes are saved. If the listing was published, it has returned to review and will be public again once re-verified. Nothing publishes automatically.'
-        : 'Thanks. Your submission is in the queue for verification and will publish to the marketplace once reviewed. Nothing publishes automatically.';
-      root.innerHTML='<div class="sb-ok"><div class="big">'+big+'</div>'+
-        '<div style="font-size:13.5px;color:var(--text2);line-height:1.6;max-width:46ch;margin:0 auto 18px">'+msg+'</div>'+
-        '<a class="btn btn-pri" href="/dashboard.html#infrastructure">Go to my workspace</a> <a class="btn btn-ghost" href="/infrastructure">Marketplace</a></div>';
-      window.scrollTo({top:0,behavior:'smooth'});
-    }catch(ex){ err.textContent=(ex&&ex.message)?('Could not save: '+ex.message):'Could not save. Please try again.'; btn.disabled=false; btn.textContent=editId?'Save changes':'Submit for review'; }
+    var err = document.getElementById('sbErr');
+    err.textContent = '';
+    var btn = document.getElementById('sbSubmit');
+    btn.disabled = true; btn.textContent = 'Submitting…';
+    try {
+      var payload = {
+        action: 'submit_owner_deal',
+        website_hp: gval('f_hp'),
+        deal_track: gval('f_track'),
+        origin_type: gval('f_origin'),
+        title: gval('f_title'),
+        location: gval('f_location'),
+        market: gval('f_market'),
+        summary: gval('f_summary'),
+        equipment_condition: gval('f_cond') || null,
+        model_specs: gval('f_specs') || null,
+        quantity: gval('f_qty') || null,
+        price_label: gval('f_price') || null,
+        warehouse_location: gval('f_warehouse') || null,
+        delivery_timeline: gval('f_timeline') || null,
+        acreage: gval('f_acre') || null,
+        zoning: gval('f_zoning') || null,
+        power_capacity_label: gval('f_plabel') || null,
+        mw_capacity: gval('f_mw') || null,
+        power_status: gval('f_pstatus') || null,
+        utility_provider: gval('f_utility') || null,
+        gas_availability: gval('f_gas') || null,
+        fiber_availability: gval('f_fiber') || null,
+        water_availability: gval('f_water') || null,
+        project_stage: gval('f_stage') || null,
+        capital_or_supplier_need: gval('f_need') || null,
+        deadline_at: gval('f_deadline') || null,
+        source_name: gval('f_src_name') || null,
+        source_url: gval('f_src_url') || null,
+        contact_name: gval('f_cname'),
+        contact_org: gval('f_corg') || null,
+        contact_email: gval('f_cemail'),
+        contact_phone: gval('f_cphone') || null
+      };
+      var r = await fetch('/api/infrastructure-monitor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      var data = await r.json();
+      if (!r.ok || !data.ok) throw new Error((data && data.error) || 'Could not submit');
+      root.innerHTML = '<div class="sb-ok"><div class="big">Submitted for verification</div>' +
+        '<div style="font-size:13.5px;color:var(--text2);line-height:1.6;max-width:50ch;margin:0 auto 20px">' + esc(data.message) + '</div>' +
+        '<a class="btn btn-pri" href="/infrastructure">Return to Deal Monitor</a></div>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (ex) {
+      err.textContent = (ex && ex.message) || 'Could not submit. Please try again.';
+      btn.disabled = false; btn.textContent = 'Submit for Verification';
+    }
   });
 });
 </script>
