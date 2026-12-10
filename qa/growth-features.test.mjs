@@ -747,4 +747,12 @@ test('Growth Power Pack: styled Meta consent, live Media Kit, Deal Alerts, Rever
   const apiSrc = fs.readFileSync(path.join(ROOT, 'netlify', 'functions', 'infrastructure-monitor.js'), 'utf8');
   assert.ok(apiSrc.includes("action === 'subscribe_alerts'"));
   assert.ok(apiSrc.includes("action === 'partner_inquiry'"));
+
+  // 5. Standalone visual Events & Expos Showcase (/events)
+  const evHtml = assertInlineScriptsParse('events.html');
+  assert.ok(evHtml.includes('Events &amp; Expos'));
+  assert.ok(evHtml.includes('function downloadIcs'));
+  assert.ok(evHtml.includes('/media-kit'));
+  assert.ok(!evHtml.includes('console.log('));
+  assert.ok(toml.includes('to = "/events.html"'));
 });

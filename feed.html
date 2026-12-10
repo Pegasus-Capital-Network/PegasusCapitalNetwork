@@ -247,7 +247,7 @@
 <script src="/js/pegasus-api.js"></script>
 <script src="/js/pegasus-forms.js"></script>
 <script src="/js/pegasus-auth.js?v=20261020b"></script>
-<script src="/js/pegasus-core.js?v=20261209c"></script>
+<script src="/js/pegasus-core.js?v=20261209d"></script>
 <script src="/js/pegasus-billing.js"></script>
 <script src="/js/pegasus-pages.js"></script>
 <script src="/js/pegasus-invite.js"></script>
@@ -698,7 +698,7 @@ Pegasus.boot(async function(){
         '<div><div class="t">'+esc(e.title||'Event')+'</div><div class="h">'+esc(d.when)+(e.event_location?' · '+esc(e.event_location):'')+'<br>'+esc(e.author_name)+(e.author_company?' · '+esc(e.author_company):'')+'</div></div></a>';
     }).join('');
     host.innerHTML='<div class="fd-rail-t">Upcoming events</div>'+(items||'<div class="fd-empty" style="padding:6px 0 10px;text-align:left">No events scheduled yet.</div>')+
-      '<div style="margin-top:12px">'+(MY_UID?'<button class="btn btn-ghost btn-sm" type="button" id="fdPostEv">+ Post an event</button>':'<a class="btn btn-ghost btn-sm" href="/signup.html">Post your event</a>')+'<a href="/feed?type=event" style="display:inline-block;margin-left:10px;font-size:12px;color:var(--text3);text-decoration:none">All events →</a></div>';
+      '<div style="margin-top:12px">'+(MY_UID?'<button class="btn btn-ghost btn-sm" type="button" id="fdPostEv">+ Post an event</button>':'<a class="btn btn-ghost btn-sm" href="/signup.html">Post your event</a>')+'<a href="/events" style="display:inline-block;margin-left:10px;font-size:12px;color:var(--text3);text-decoration:none">All events &amp; expos →</a></div>';
     var pe=document.getElementById('fdPostEv'); if(pe) pe.onclick=function(){ postType='event'; renderComposer(); window.scrollTo({top:0,behavior:'smooth'}); var t=document.getElementById('fdTitle'); if(t) t.focus(); };
   }
 
