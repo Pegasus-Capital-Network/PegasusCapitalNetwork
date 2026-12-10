@@ -98,6 +98,12 @@
   // --- UNIFIED PUBLIC MENU: one structure for every page (top bar + mobile) ---
   // KEEP IN SYNC with GROUPS in js/site-nav.js (header for standalone and server-rendered pages).
   var NAV_GROUPS=[
+    ['Media',[
+      ['Network Feed','/feed','Daily deals, AI startups & member updates'],
+      ['Pegasus News','/news','YouTube briefings on capital, CRE & AI'],
+      ['Events & Expos','/feed?type=event','Upcoming U.S. conferences & live expos'],
+      ['Media & Partner Kit','/media-kit','Conferences, media & partnerships']
+    ]],
     ['Capital',[
       ['Lender Directory','/lenders','Ranked by real lending'],
       ['Find a Lender','/find-a-lender','Match by state & amount'],
@@ -142,8 +148,6 @@
       ['Family Offices','/private-network.html#register','Introduce your mandate']
     ]],
     ['Learn',[
-      ['Pegasus News','/news','Market, capital & AI briefings'],
-      ['Media & Partner Kit','/media-kit','Conferences, media & partnerships'],
       ['How It Works','/how-it-works.html','The system explained'],
       ['Capital Academy','/capital-academy.html','Finance fundamentals'],
       ['FAQ','/faq.html','Common questions'],
@@ -156,11 +160,10 @@
     return '<div class="nav-group"><span tabindex="0" role="button" aria-haspopup="true">'+label+' \u25BE</span><div class="nav-drop">'+items.map(function(i){ return '<a href="'+i[1]+'"><span>'+i[0]+'</span>'+(i[2]?'<small>'+i[2]+'</small>':'')+'</a>'; }).join('')+'</div></div>';
   }
   function worldLinksHTML(){
-    var feedOn=(/^\/(?:(?:ar|zh|ru|es|fr)\/)?feed/.test(location.pathname))?' class="on"':'';
-    return '<a href="/feed"'+feedOn+'>Feed</a>'+NAV_GROUPS.map(function(g){ return navGroupHTML(g[0],g[1]); }).join('');
+    return NAV_GROUPS.map(function(g){ return navGroupHTML(g[0],g[1]); }).join('');
   }
   function worldDrawerHTML(){
-    return '<a href="/feed"><b>Network Feed</b></a>'+NAV_GROUPS.map(function(g){ return '<div class="mob-sec">'+g[0]+'</div>'+g[1].map(function(i){ return '<a href="'+i[1]+'">'+i[0]+'</a>'; }).join(''); }).join('');
+    return NAV_GROUPS.map(function(g){ return '<div class="mob-sec">'+g[0]+'</div>'+g[1].map(function(i){ return '<a href="'+i[1]+'">'+i[0]+'</a>'; }).join(''); }).join('');
   }
   // Navigate to the search results page from any search box in the nav.
   function goSearch(ev){
