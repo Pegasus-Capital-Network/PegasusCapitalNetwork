@@ -354,14 +354,35 @@ async function productUrls() {
     return [];
   }
 }
+async function franchiseDealUrls() {
+  try {
+    const rows = await restRows("business_sale_listings_public", {
+      select: "slug,last_verified_at,updated_at",
+      order: "last_verified_at.desc",
+    });
+    const seen = new Set();
+    const urls = [];
+    for (const row of rows) {
+      const slug = cleanSlug(row.slug);
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      urls.push(urlNode(ORIGIN + "/franchises-for-sale/deal/" + encodeURIComponent(slug), isoDate(row.last_verified_at || row.updated_at), "0.8"));
+    }
+    return urls;
+  } catch (err) {
+    console.warn("[entity-sitemap] franchise deal urls unavailable:", err && err.message);
+    return [];
+  }
+}
 async function contentSitemap() {
-  const [infra, posts, deals, products] = await Promise.all([
+  const [infra, franchises, posts, deals, products] = await Promise.all([
     infraDealUrls(),
+    franchiseDealUrls(),
     feedPostUrls(),
     liveDealUrls(),
     productUrls(),
   ]);
-  return urlset([...infra, ...deals, ...products, ...posts]);
+  return urlset([...infra, ...franchises, ...deals, ...products, ...posts]);
 }
 function sitemapIndex() {
   const maps = ["sitemap-people.xml", "sitemap-businesses.xml", "sitemap-events.xml", "sitemap-content.xml"];

@@ -273,6 +273,34 @@
   to = "/events.html"
   status = 200
 
+# Franchises & Businesses for Sale (zero-commission deal board + SSR deal pages + API).
+[[redirects]]
+  from = "/api/franchises-for-sale"
+  to = "/.netlify/functions/franchises-api"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/franchises-for-sale/deal/*"
+  to = "/.netlify/functions/franchise-deal-seo-page?slug=:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/franchises-for-sale"
+  to = "/franchises-for-sale.html"
+  status = 200
+
+[[redirects]]
+  from = "/franchises"
+  to = "/franchises-for-sale.html"
+  status = 200
+
+[[redirects]]
+  from = "/businesses-for-sale"
+  to = "/franchises-for-sale.html"
+  status = 200
+
 # HMDA 2025 lender rankings (SEO) + embeddable ranked-lender badge. The function
 # routes from the original path; the query params only serve direct calls.
 [[redirects]]

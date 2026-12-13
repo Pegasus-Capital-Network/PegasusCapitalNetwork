@@ -21,6 +21,7 @@ Pegasus Capital Network supports public professional profiles, claimable company
 - [Lender directory](https://pegasuscapitalnetwork.com/lenders): Browse private, bridge, DSCR, commercial, and mortgage lenders.
 - [Find a lender](https://pegasuscapitalnetwork.com/find-a-lender): Match lending programs by state, loan type, and amount.
 - [Live Deals](https://pegasuscapitalnetwork.com/deals): Anonymized open borrower financing requests where lenders can quote directly.
+- [Franchises & Businesses for Sale](https://pegasuscapitalnetwork.com/franchises-for-sale): Zero-commission franchise resales, operating businesses for sale, and buyer acquisition mandates with built-in SBA financing estimates and confidential NDA Deal Rooms.
 - [Loan Calculators](https://pegasuscapitalnetwork.com/calculators): Free no-login DSCR, Fix & Flip, Bridge, and Ground-Up Construction calculators.
 - [HMDA 2025 Lender Rankings](https://pegasuscapitalnetwork.com/rankings): National and state rankings of U.S. mortgage lenders from 2025 HMDA public data.
 - [Pegasus Top Lenders 2025 Awards](https://pegasuscapitalnetwork.com/awards/top-lenders-2025): Official 2025 honorees (Top 100 U.S., Top 25 Banks/IMBs, and State Leaders).

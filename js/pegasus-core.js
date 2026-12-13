@@ -113,8 +113,9 @@
       ['Lending Programs','/lending-programs.html','What lenders publish'],
       ['Loan Calculators','/calculators','DSCR, Fix & Flip, Bridge, Construction'],
       ['Live Deals','/deals','Open deals looking for a lender'],
+      ['Franchises & Businesses for Sale','/franchises-for-sale','Zero-commission deals & SBA financing'],
       ['Get Financing','/get-financing.html','Bridge, DSCR, construction'],
-      ['Invest in Loans','/pegasus-direct-lending.html','Real estate-backed'],
+      ['Direct Lending Overview','/pegasus-direct-lending.html','Institutional credit & PLG desk'],
       ['Financing Requests','/deal-requests','Live borrower requests']
     ]],
     ['Directory',[
@@ -125,6 +126,7 @@
       ['Construction & Development','/businesses/construction','Developers, contractors, architects, engineers'],
       ['Energy & Power','/businesses/energy','Utilities, EPC, equipment, data centers'],
       ['Business Succession & M&A','/businesses/business','Brokers, acquirers, succession advisors'],
+      ['Franchises & Businesses for Sale','/franchises-for-sale','Franchise resales, businesses & buyer mandates'],
       ['Franchise & Multi-Unit','/businesses/franchise','Brands, operators, franchise finance'],
       ['International Business','/businesses/international','Chambers, market entry, EB-5, cross-border'],
       ['Products','/products','Try, pilot, partner, invest'],
