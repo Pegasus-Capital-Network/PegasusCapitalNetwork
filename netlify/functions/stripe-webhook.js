@@ -29,6 +29,8 @@ function priceToPlan(priceId) {
     [env.STRIPE_PRICE_PRO_ANNUAL      || env.STRIPE_PROFESSIONAL_ANNUAL]:  ["pro","annual"],
     [env.STRIPE_PRICE_GOLD_MONTHLY    || env.STRIPE_GOLD_MONTHLY]: ["gold","monthly"],
     [env.STRIPE_PRICE_GOLD_ANNUAL     || env.STRIPE_GOLD_ANNUAL]:  ["gold","annual"],
+    [env.STRIPE_PRICE_INSTITUTIONAL_MONTHLY]: ["gold","monthly"],
+    [env.STRIPE_PRICE_INSTITUTIONAL_ANNUAL]:  ["gold","annual"],
   };
   return map[priceId] || [null, null];
 }
@@ -111,6 +113,8 @@ async function syncFromSubscription(sub) {
   const priceId = sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].price && sub.items.data[0].price.id;
   let [tier, cycle] = priceToPlan(priceId);
   if (sub.metadata && sub.metadata.tier)  tier  = sub.metadata.tier;
+  if (tier === "institutional") tier = "gold";
+  if (tier === "free") tier = "starter";
   if (sub.metadata && sub.metadata.cycle) cycle = sub.metadata.cycle;
   if (!tier) tier = "starter";
 

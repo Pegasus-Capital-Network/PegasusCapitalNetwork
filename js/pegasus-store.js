@@ -71,7 +71,7 @@
   async function hydrateLive(sb, session){
     state.mode='live'; state.session=session; state.user=session.user;
     const uid = session.user.id;
-    const PLAN2TIER={professional:'pro',pro:'pro',starter:'starter',gold:'gold'};
+    const PLAN2TIER={professional:'pro',pro:'pro',starter:'starter',free:'starter',gold:'gold',institutional:'gold'};
     const safe=(p)=>p.then(r=>r).catch(()=>({data:null}));
     const [{data:prof},{data:mem},{data:sub},{data:rooms},{data:notifs}] = await Promise.all([
       safe(sb.from('profiles').select('*').eq('id',uid).single()),
