@@ -419,7 +419,7 @@ export function renderDealPage(deal) {
       `</div><div style="display:flex;gap:8px;flex-wrap:wrap">` +
         `<a class="id-btn pri" href="${esc(interactiveHref)}">Inquire / Request Verification →</a>` +
         (deal.supporting_company_slug ? `<a class="id-btn" href="/business/${esc(encodeURIComponent(deal.supporting_company_slug))}">Company Profile</a>` : '') +
-        `<a class="id-btn" href="/featured">Promote a Lot or Site</a>` +
+        `<a class="id-btn" href="/featured">Founding Spotlight (Free)</a>` +
       `</div></div></section>` +
       `<div class="id-fine"><b>Provenance, attribution &amp; compliance.</b> ` +
         (isOwner
@@ -432,7 +432,7 @@ export function renderDealPage(deal) {
       '<a href="/" style="color:inherit">Pegasus Capital Network</a> · ' +
       '<a href="/infrastructure" style="color:inherit">Infrastructure Deal Monitor</a> · ' +
       '<a href="/businesses/energy" style="color:inherit">Energy &amp; Power Directory</a> · ' +
-      '<a href="/featured" style="color:inherit">Featured Placements</a>' +
+      '<a href="/featured" style="color:inherit">Founding Spotlight</a>' +
     '</footer>' +
     '</body></html>'
   );

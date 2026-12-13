@@ -149,6 +149,8 @@ test('Weekly Infrastructure Brief: dedup, opt-out, track matching, idempotency, 
   assert.ok(html.includes('Public Market Findings (1)'));
   assert.ok(html.includes('2026-12-18 17:00 ET'));
   assert.ok(html.includes('https://pegasuscapitalnetwork.com/featured'));
+  assert.ok(html.includes('Founding Spotlight'));
+  assert.ok(!/flat-fee|paid advertising|\$\d+\/mo/i.test(html), 'Weekly brief must stay 100% free during launch');
   assert.ok(html.includes('/unsubscribe?e=alice%40example.com&amp;digest=1'));
 
   assert.ok(text.includes('https://pegasuscapitalnetwork.com/infrastructure/deal/owner-texas-100mw-campus'));
@@ -415,13 +417,16 @@ test('Block C contracts: netlify.toml, sitemap.xml, llms.txt, infrastructure fix
   assert.ok(dashHtml.includes('/lender-inbox.html'));
   assert.ok(dashHtml.includes('/awards/top-lenders-2025'));
   assert.ok(dashHtml.includes('/featured'));
+  assert.ok(dashHtml.includes('Featured Spotlight (Free)'));
   assert.ok(dashHtml.includes('/lend/'));
 
   const navGroups = JSON.parse(fs.readFileSync(path.join(ROOT, 'js', 'nav-groups.json'), 'utf8'));
   assert.equal(navGroups.length, 7);
-  const mediaHrefs = navGroups[0][1].map((x) => x[1]);
+  const mediaItems = navGroups[0][1];
+  const mediaHrefs = mediaItems.map((x) => x[1]);
   const capitalHrefs = navGroups[1][1].map((x) => x[1]);
   assert.ok(mediaHrefs.includes('/featured'));
+  assert.ok(mediaItems.some((x) => x[1] === '/featured' && /Featured Spotlight \(Free\)|Founding Spotlight/i.test(x[0])));
   assert.ok(capitalHrefs.includes('/awards/top-lenders-2025'));
 
   // Claimed vs unclaimed lender /lend/:slug surfacing in presence-seo-page.js

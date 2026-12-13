@@ -340,10 +340,10 @@ export function buildBriefHtml(subscriber, deals, opts = {}) {
       ownerSection +
       publicSections +
       `<div style="margin:26px 0 0;padding:18px 20px;background:#0b1626;border-radius:10px;color:#f4f8fc;">` +
-        `<div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8cb8e8;margin:0 0 6px;">Featured &amp; Sponsored Placements</div>` +
-        `<div style="font-size:15px;font-weight:700;margin:0 0 6px;color:#ffffff;">Put your powered land, equipment lot, or capital desk in front of active buyers</div>` +
-        `<div style="font-size:13px;line-height:1.55;color:#c3d0df;margin:0 0 12px;">Pin a verified opportunity at the top of the Deal Monitor or become the presenting sponsor of the Weekly Infrastructure Deal Brief. Flat-fee placements — zero referral or success fees.</div>` +
-        `<a href="${escHtml(ORIGIN + '/featured')}" style="display:inline-block;padding:10px 18px;background:#3a8fe8;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;border-radius:8px;">Explore Featured Placements →</a>` +
+        `<div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8cb8e8;margin:0 0 6px;">Founding Spotlight · Free During Launch</div>` +
+        `<div style="font-size:15px;font-weight:700;margin:0 0 6px;color:#ffffff;">Feature your powered land, equipment lot, or capital desk — complimentary during launch</div>` +
+        `<div style="font-size:13px;line-height:1.55;color:#c3d0df;margin:0 0 12px;">Apply for a complimentary 30-day Featured Spotlight on the Deal Monitor and Weekly Infrastructure Brief for Founding Members, active lenders, and verified operators. Zero cost, zero referral fees.</div>` +
+        `<a href="${escHtml(ORIGIN + '/featured')}" style="display:inline-block;padding:10px 18px;background:#3a8fe8;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;border-radius:8px;">Apply for Free Founding Spotlight →</a>` +
       `</div>` +
       `<div style="margin:20px 0 0;font-size:13px;line-height:1.7;">` +
         `<a href="${escHtml(ORIGIN + '/infrastructure')}" style="color:#1b3a5b;font-weight:700;text-decoration:none;">Open Live Deal Monitor</a> &nbsp;·&nbsp; ` +
@@ -408,8 +408,8 @@ export function buildBriefText(subscriber, deals, opts = {}) {
   }
 
   lines.push(
-    'FEATURED & SPONSORED PLACEMENTS',
-    `Sponsor this brief or pin a verified lot/site: ${ORIGIN}/featured`,
+    'FOUNDING SPOTLIGHT (FREE DURING LAUNCH)',
+    `Apply for complimentary featured visibility for your lot, site, or capital desk: ${ORIGIN}/featured`,
     '',
     `Live Deal Monitor: ${ORIGIN}/infrastructure`,
     `Post an Asset, Site or Mandate: ${ORIGIN}/infrastructure-submit.html`,
