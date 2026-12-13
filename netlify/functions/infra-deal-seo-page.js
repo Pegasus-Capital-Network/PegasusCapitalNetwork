@@ -375,7 +375,7 @@ export function renderDealPage(deal) {
     `<meta name="twitter:title" content="${esc(pageTitle)}">` +
     `<meta name="twitter:description" content="${esc(metaDesc)}">` +
     `<meta name="twitter:image" content="${esc(ogImage)}">` +
-    '<script src="/js/site-nav.js?v=20261212a" defer></script>' +
+    '<script src="/js/site-nav.js?v=20261213a" defer></script>' +
     '<link rel="stylesheet" href="/css/pegasus.css">' +
     '<link rel="icon" href="/assets/brand/favicon.ico">' +
     `<style>${CSS}</style>` +
