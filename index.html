@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Connect with lenders, investors, founders, brokers and business partners. Create your free professional profile.">
 <meta name="twitter:image" content="https://pegasuscapitalnetwork.com/assets/brand/pegasus-mark.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Pegasus Capital Network","url":"https://pegasuscapitalnetwork.com/","description":"Professional networking and business discovery platform for lenders, investors, developers, founders and partner companies."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Pegasus Capital Network","url":"https://pegasuscapitalnetwork.com/","description":"Professional networking and business discovery platform for lenders, investors, developers, founders and partner companies.","parentOrganization":{"@type":"Organization","@id":"https://pegasuslendersgroup.com/#organization","name":"Pegasus Lenders Group LLC","url":"https://pegasuslendersgroup.com/"}}</script>
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,7 +251,13 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
   "publisher": {
     "@type": "Organization",
     "name": "Pegasus Capital Network",
-    "url": "https://pegasuscapitalnetwork.com/"
+    "url": "https://pegasuscapitalnetwork.com/",
+    "parentOrganization": {
+      "@type": "Organization",
+      "@id": "https://pegasuslendersgroup.com/#organization",
+      "name": "Pegasus Lenders Group LLC",
+      "url": "https://pegasuslendersgroup.com/"
+    }
   }
 }
 </script>
@@ -298,7 +304,7 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
       <div class="sc-stats"><div class="sc-stat"><div class="sc-v" data-stat="rate">9.56%</div><div class="sc-l">avg private lender rate</div></div><div class="sc-stat"><div class="sc-v" data-stat="programs">179</div><div class="sc-l">lending programs</div></div><div class="sc-stat"><div class="sc-v" data-stat="lenders">65</div><div class="sc-l">Pegasus lenders</div></div></div>
       <div><div class="sc-clabel">Loan types</div><div class="sc-chips"><span>Bridge</span><span>DSCR</span><span>Ground-up construction</span><span>Fix &amp; flip</span><span>Home purchase &amp; refi</span></div></div>
       <div class="sc-note"><span class="dot"></span><span>Lenders publish their programs here, and borrowers send real deals to the ones that fit.</span></div>
-      <div class="sc-cta"><a class="hero-cta" href="/find-a-lender">Find a lender for my deal</a><a class="hero-cta secondary" href="/pegasus-direct-lending.html">Invest in loans</a></div>
+      <div class="sc-cta"><a class="hero-cta" href="/find-a-lender">Find a lender for my deal</a><a class="hero-cta secondary" href="/pegasus-direct-lending.html">Direct Lending Overview</a></div>
     </article><article class="sc-panel" role="tabpanel" id="scp-ai" aria-labelledby="sct-ai" hidden>
       <div class="sc-top"><div class="sc-label">Pegasus AI</div><a class="sc-more" href="/ai-directory.html">Open section →</a></div>
       <h2>AI companies, the capital behind them, and first clients.</h2>
@@ -398,7 +404,7 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
 <nav aria-label="Browse Pegasus directories" class="wrap dir-links"><a href="/businesses">Business Directory</a><a href="/lenders">Lender Directory</a><a href="/calculators">Loan Calculators</a><a href="/inspections">Construction Inspections</a><a href="/news">Pegasus News</a><a href="/find-a-lender">Find a Lender</a><a href="/loans">Loans by Type &amp; State</a><a href="/realtors.html">Real estate agents</a><a href="/products">Products</a><a href="/chatgpt-for-business.html?source=pegasuscapitalnetwork.com">ChatGPT by OpenAI</a><a href="/jobs">Jobs &amp; Talent</a><a href="/request-capital.html?utm_source=pcn_home&amp;utm_medium=owned&amp;utm_campaign=capital_request">Submit a capital need</a></nav>
 <div class="foot">
   Discover the network, <a href="/how-it-works.html">see how Pegasus works</a>, or <a href="/signup.html">join free</a>.<br>
-  Questions? Call us <a href="tel:+15106866062">(510)&nbsp;686-6062</a>.
+  Operated by <a href="https://pegasuslendersgroup.com" target="_blank" rel="noopener noreferrer">Pegasus Lenders Group LLC</a> · Questions? Call us <a href="tel:+15106866062">(510)&nbsp;686-6062</a>.
 </div>
 
 <script>
@@ -495,7 +501,7 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
         ['Browse Live Deals \u2192','/deals',true],
         ['Borrower Financing Requests','/deal-requests',false],
         ['HMDA 2025 Rankings','/rankings',false],
-        ['Invest in Loans','/pegasus-direct-lending.html',false]
+        ['Direct Lending Overview','/pegasus-direct-lending.html',false]
       ]},
       ai:{ tab:'sct-ai', links:[
         ['Explore AI Directory \u2192','/ai-directory.html',true],

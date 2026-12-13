@@ -35,6 +35,8 @@ function priceToPlan(priceId) {
     [env.STRIPE_PRICE_PRO_ANNUAL      || env.STRIPE_PROFESSIONAL_ANNUAL]:  ["pro", "annual"],
     [env.STRIPE_PRICE_GOLD_MONTHLY    || env.STRIPE_GOLD_MONTHLY]: ["gold", "monthly"],
     [env.STRIPE_PRICE_GOLD_ANNUAL     || env.STRIPE_GOLD_ANNUAL]:  ["gold", "annual"],
+    [env.STRIPE_PRICE_INSTITUTIONAL_MONTHLY]: ["gold", "monthly"],
+    [env.STRIPE_PRICE_INSTITUTIONAL_ANNUAL]:  ["gold", "annual"],
   };
   return map[priceId] || [null, null];
 }
@@ -123,6 +125,8 @@ exports.handler = async (event) => {
     const priceId = sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].price && sub.items.data[0].price.id;
     let [tier, cycle] = priceToPlan(priceId);
     if (session.metadata && session.metadata.tier) tier = session.metadata.tier;
+    if (tier === "institutional") tier = "gold";
+    if (tier === "free") tier = "starter";
     if (session.metadata && session.metadata.cycle) cycle = session.metadata.cycle;
     if (!tier) tier = "starter";
 
