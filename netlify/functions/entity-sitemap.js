@@ -253,8 +253,118 @@ async function presenceSitemap(kind) {
   }
   return urlset(urls);
 }
+function cleanUuid(value) {
+  const s = String(value || "").trim().toLowerCase();
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(s) ? s : "";
+}
+function cleanRef(value) {
+  const s = String(value || "").trim().toLowerCase();
+  return /^[0-9a-f]{8}$/.test(s) ? s : "";
+}
+function isoDate(value) {
+  const s = String(value || "").trim();
+  return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : "";
+}
+async function infraDealUrls() {
+  try {
+    const rows = await restRows("infra_deal_monitor_public", {
+      select: "slug,last_verified_at,updated_at",
+      order: "last_verified_at.desc",
+    });
+    const seen = new Set();
+    const urls = [];
+    for (const row of rows) {
+      const slug = cleanSlug(row.slug);
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      urls.push(urlNode(ORIGIN + "/infrastructure/deal/" + encodeURIComponent(slug), isoDate(row.last_verified_at || row.updated_at), "0.8"));
+    }
+    return urls;
+  } catch (err) {
+    console.warn("[entity-sitemap] infra deal urls unavailable:", err && err.message);
+    return [];
+  }
+}
+async function feedPostUrls() {
+  try {
+    const { url, key } = supabaseConfig();
+    const res = await fetch(url + "/rest/v1/rpc/get_network_feed_v2", {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: "Bearer " + key,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ p_limit: 200 }),
+    });
+    if (!res.ok) throw new Error("get_network_feed_v2 " + res.status);
+    const rows = await res.json();
+    const seen = new Set();
+    const urls = [];
+    for (const row of (Array.isArray(rows) ? rows : [])) {
+      const id = cleanUuid(row.id);
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      urls.push(urlNode(ORIGIN + "/feed/post/" + id, isoDate(row.created_at), "0.7"));
+    }
+    return urls;
+  } catch (err) {
+    console.warn("[entity-sitemap] feed post urls unavailable:", err && err.message);
+    return [];
+  }
+}
+async function liveDealUrls() {
+  try {
+    const rows = await restRows("public_live_deals", {
+      select: "ref,published_at",
+      order: "published_at.desc",
+    });
+    const seen = new Set();
+    const urls = [];
+    for (const row of rows) {
+      const ref = cleanRef(row.ref);
+      if (!ref || seen.has(ref)) continue;
+      seen.add(ref);
+      urls.push(urlNode(ORIGIN + "/deals/" + ref, isoDate(row.published_at), "0.8"));
+    }
+    return urls;
+  } catch (err) {
+    console.warn("[entity-sitemap] live deal urls unavailable:", err && err.message);
+    return [];
+  }
+}
+async function productUrls() {
+  try {
+    const rows = await restRows("public_products", {
+      select: "slug,created_at",
+      order: "featured.desc,sort.asc,created_at.asc",
+    });
+    const seen = new Set();
+    const urls = [];
+    for (const row of rows) {
+      const slug = cleanSlug(row.slug);
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      urls.push(urlNode(ORIGIN + "/products/" + encodeURIComponent(slug), isoDate(row.created_at), "0.7"));
+    }
+    return urls;
+  } catch (err) {
+    console.warn("[entity-sitemap] product urls unavailable:", err && err.message);
+    return [];
+  }
+}
+async function contentSitemap() {
+  const [infra, posts, deals, products] = await Promise.all([
+    infraDealUrls(),
+    feedPostUrls(),
+    liveDealUrls(),
+    productUrls(),
+  ]);
+  return urlset([...infra, ...deals, ...products, ...posts]);
+}
 function sitemapIndex() {
-  const maps = ["sitemap-people.xml", "sitemap-businesses.xml", "sitemap-events.xml"];
+  const maps = ["sitemap-people.xml", "sitemap-businesses.xml", "sitemap-events.xml", "sitemap-content.xml"];
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     maps.map(m => "  <sitemap><loc>" + xmlEscape(ORIGIN + "/" + m) + "</loc></sitemap>").join("\n") +
@@ -273,12 +383,13 @@ function response(body, status=200) {
 export default async (request) => {
   try {
     const u = new URL(request.url);
-    const publicPath = u.pathname.match(/^\/sitemap-(entities|people|businesses|events)\.xml$/);
+    const publicPath = u.pathname.match(/^\/sitemap-(entities|people|businesses|events|content)\.xml$/);
     const kind = publicPath ? (publicPath[1] === "entities" ? "index" : publicPath[1])
       : (u.searchParams.get("kind") || "index");
     if (kind === "people") return response(await peopleSitemap());
     if (kind === "businesses") return response(await presenceSitemap("businesses"));
     if (kind === "events") return response(await presenceSitemap("events"));
+    if (kind === "content") return response(await contentSitemap());
     return response(sitemapIndex());
   } catch (err) {
     console.error("[entity-sitemap]", err);

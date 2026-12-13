@@ -659,6 +659,7 @@
         <span class="vis-badge" ${owner?'onclick="PegRoom.cycleVis()" title="Click to change visibility"':''}><span class="dot" style="background:var(--blue)"></span>${vmeta.name}</span>
         <span class="nda-pill ${d.require_nda?'on':''}" ${owner?'onclick="PegRoom.openNdaSettings()" title="Configure NDA &amp; confidentiality gate"':''}>\uD83D\uDD12 ${d.require_nda?'NDA Required':'NDA Off'}</span>
         <span style="flex:1"></span>
+        <a class="btn btn-sm btn-ghost" href="/inspections?deal_room=${encodeURIComponent(d.id || id || '')}" title="Book an independent construction draw inspector linked to this workspace">\uD83D\uDD0D Book Draw Inspector</a>
         ${owner && idx<WF.length-1
           ? `<button class="btn btn-sm btn-pri" onclick="PegRoom.advance()">Advance \u2192 ${lbl(WF[idx+1])}</button>`
           : idx>=WF.length-1 ? `<span class="tag tag-g">\u25CF Closed</span>` : ''}

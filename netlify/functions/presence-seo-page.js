@@ -221,11 +221,16 @@ function borrowerTermsCta(p,kind){
   else if(/commercial/i.test(cat)) qs.set("type","commercial");
   else qs.set("type","bridge");
   const href="/scenario-intake.html?"+qs.toString();
+  const isClaimed=p.is_claimable!==true&&d.unclaimed!==true;
+  const lendCta=isClaimed
+    ? '<a href="/lend/'+esc(encodeURIComponent(slug))+'" style="border:1px solid #0c8f5c;background:#edf8f2;color:#0a7a4f;text-decoration:none;font-weight:600;font-size:13px;padding:9px 14px;border-radius:10px">Direct Deal Intake &amp; Event QR →</a>'
+    : '';
   return '<aside id="peg-seo-terms" style="max-width:1000px;margin:0 auto 22px;padding:18px 26px;border:1px solid #cfe0f5;border-radius:16px;background:linear-gradient(135deg,#f1f7fe,#ffffff);color:#172033;font-family:Arial,sans-serif;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">'+
     '<div style="min-width:240px;flex:1"><div style="font-size:16px;font-weight:700;margin-bottom:4px">Looking for financing from '+esc(name)+'?</div>'+
     '<div style="font-size:13px;color:#4a5870;line-height:1.5">Submit your deal once to request terms from '+esc(name)+' plus up to 4 similar active lenders. Free, zero referral fees.</div></div>'+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">'+
       '<a href="'+esc(href)+'" style="background:#235fa6;color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;padding:10px 16px;border-radius:10px">Request terms (+4 similar) →</a>'+
+      lendCta+
       '<a href="/calculators" style="border:1px solid #c5d4e8;color:#1d5a9e;text-decoration:none;font-weight:600;font-size:13px;padding:9px 14px;border-radius:10px">Loan calculators</a>'+
     '</div></aside>';
 }

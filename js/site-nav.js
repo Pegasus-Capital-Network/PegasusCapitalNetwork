@@ -17,12 +17,14 @@
       ['Network Feed','/feed','Daily deals, AI startups & member updates'],
       ['Pegasus News','/news','YouTube briefings on capital, CRE & AI'],
       ['Events & Expos','/events','Upcoming U.S. conferences & live expos'],
-      ['Media & Partner Kit','/media-kit','Conferences, media & partnerships']
+      ['Media & Partner Kit','/media-kit','Conferences, media & partnerships'],
+      ['Promote / Featured','/featured','Sponsored directory, deals & brief']
     ]],
     ['Capital',[
       ['Lender Directory','/lenders','Ranked by real lending'],
       ['Find a Lender','/find-a-lender','Match by state & amount'],
       ['Lender Rankings','/rankings','HMDA 2025'],
+      ['Top Lenders 2025 Awards','/awards/top-lenders-2025','HMDA 2025 honorees & badges'],
       ['Lending Programs','/lending-programs.html','What lenders publish'],
       ['Loan Calculators','/calculators','DSCR, Fix & Flip, Bridge, Construction'],
       ['Live Deals','/deals','Open deals looking for a lender'],

@@ -10,7 +10,7 @@
 //      - Picks the freshest unposted active deal from infra_deal_monitor
 //        (owner_verified first, then urgent deadlines / newest verified),
 //        preserving strict attribution ("Public market finding — NOT Pegasus-
-//        owned inventory") and linking directly to /infrastructure#deal=<slug>.
+//        owned inventory") and linking directly to /infrastructure/deal/<slug>.
 //      - If every active deal has already been featured, falls back to 1 fresh
 //        Data Center / Grid Power briefing from open industry RSS feeds.
 //   2. Daily AI Startup & Funding Watch (signal_type = 'market_view')
@@ -135,7 +135,7 @@ export function pickFreshAiStartup(items, seenLinks, seenTitles) {
 export function formatInfraDealPost(deal) {
   const trackLabel = TRACK_LABELS[deal.deal_track] || 'Infrastructure Deal';
   const isOwner = deal.origin_type === 'owner_verified';
-  const link = `${ORIGIN}/infrastructure#deal=${encodeURIComponent(deal.slug)}`;
+  const link = `${ORIGIN}/infrastructure/deal/${encodeURIComponent(deal.slug)}`;
   const title = `Deal Monitor · ${trackLabel}: ${deal.title}`.slice(0, 180);
 
   const lines = [];
@@ -318,6 +318,8 @@ export async function runDailyCurator({ dryRun = false } = {}) {
   } else {
     const candidates = allDeals
       .filter((d) => d && d.slug)
+      .filter((d) => !seenLinks.has(normalizeKey(`${ORIGIN}/infrastructure/deal/${encodeURIComponent(d.slug)}`)))
+      .filter((d) => !seenLinks.has(normalizeKey(`${ORIGIN}/infrastructure/deal/${d.slug}`)))
       .filter((d) => !seenLinks.has(normalizeKey(`${ORIGIN}/infrastructure#deal=${encodeURIComponent(d.slug)}`)))
       .filter((d) => !seenLinks.has(normalizeKey(`${ORIGIN}/infrastructure#deal=${d.slug}`)))
       .sort((a, b) => {

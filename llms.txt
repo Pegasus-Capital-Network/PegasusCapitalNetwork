@@ -1,40 +1,49 @@
 # Pegasus Capital Network
 
-> An open professional networking and business discovery platform connecting lenders, investors, developers, builders, brokers, founders, AI companies, businesses and specialist partners. Create a free profile, showcase your work, discover companies and build relevant professional relationships.
+> An open professional networking, capital discovery, and real-world infrastructure deal platform connecting lenders, investors, developers, builders, draw inspectors, brokers, founders, AI companies, and energy/infrastructure operators. Create a free profile, claim your company page, compare lenders, and discover verified opportunities.
 
-Pegasus Capital Network supports public professional profiles, claimable company pages, business directories, opportunity and project presentations, networking, capital discovery, AI company research and partner introductions. Borrowers and brokers can describe financing scenarios and compare potential lenders based on published information. Participation is free to start. The platform is operated by Pegasus Lenders Group LLC; regulated financing, legal and securities matters remain with appropriately authorized providers.
+Pegasus Capital Network supports public professional profiles, claimable company pages (2,900+ indexed businesses), HMDA lender rankings and awards, anonymized live financing deals, no-login real estate loan calculators, an Infrastructure Deal Monitor (equipment lots, powered land, Calls for Sites), a Construction Inspections & Draw Management directory, Events & Expos, and Pegasus News. Participation is free to start. The platform is operated by [Pegasus Lenders Group LLC](https://pegasuslendersgroup.com); regulated financing, legal, and securities matters remain with appropriately authorized providers.
 
-- For: lenders, investors, borrowers, brokers, real estate agents, developers, builders, founders, AI businesses, attorneys, CPAs, and professional service providers
-- Not a lender; Pegasus connects parties and charges no referral or success fees
+- Parent company: [Pegasus Lenders Group LLC](https://pegasuslendersgroup.com)
+- For: lenders, investors, borrowers, brokers, real estate agents, developers, builders, draw inspectors, infrastructure operators, founders, AI businesses, attorneys, CPAs, and professional service providers
+- Not a lender, broker-dealer, or investment adviser; Pegasus connects parties and charges no referral or success fees
 - Nothing here is a commitment to lend or an offer or solicitation of securities
 
 ## Start here
 - [Join Pegasus — free professional profile](https://pegasuscapitalnetwork.com/signup.html): Create a profile and participate in the network.
-- [Business directory](https://pegasuscapitalnetwork.com/businesses): Explore public business pages and company specialties.
-- [How it works](https://pegasuscapitalnetwork.com/how-it-works): How matching and the network operate.
-- [Get financing](https://pegasuscapitalnetwork.com/get-financing): Post a scenario as a borrower.
-- [Find a lender](https://pegasuscapitalnetwork.com/find-a-lender): Search lenders by appetite.
-- [Match engine](https://pegasuscapitalnetwork.com/match-engine): How scenarios are matched to lender appetite.
-- [Membership](https://pegasuscapitalnetwork.com/membership): Joining the network.
+- [Claim your company page](https://pegasuscapitalnetwork.com/claim): Verify ownership of your business profile in the directory.
+- [Business directory](https://pegasuscapitalnetwork.com/businesses): Explore 2,900+ public business pages across capital, construction, energy, M&A, franchise, and international business.
+- [How it works](https://pegasuscapitalnetwork.com/how-it-works.html): How discovery, Deal Rooms, and the network operate.
+- [Membership](https://pegasuscapitalnetwork.com/membership): Free, Pro, and Institutional workspace tiers.
+- [Featured & Sponsored Placements](https://pegasuscapitalnetwork.com/featured): Flat-fee directory placements, deal pins, and newsletter sponsorships.
 
-## By role
-- [For borrowers](https://pegasuscapitalnetwork.com/borrowers): Get matched to fitting lenders.
-- [For mortgage brokers](https://pegasuscapitalnetwork.com/find-a-lender): Place loans and keep your client.
-- [For real estate agents](https://pegasuscapitalnetwork.com/realtors): Capital resources for your clients.
-- [Business-funding providers](https://pegasuscapitalnetwork.com/business-funding-providers): List your business-capital programs.
-- [RWA partners](https://pegasuscapitalnetwork.com/rwa-partners): Real-world-asset and tokenization partners.
+## Capital, lenders & calculators
+- [Lender directory](https://pegasuscapitalnetwork.com/lenders): Browse private, bridge, DSCR, commercial, and mortgage lenders.
+- [Find a lender](https://pegasuscapitalnetwork.com/find-a-lender): Match lending programs by state, loan type, and amount.
+- [Live Deals](https://pegasuscapitalnetwork.com/deals): Anonymized open borrower financing requests where lenders can quote directly.
+- [Loan Calculators](https://pegasuscapitalnetwork.com/calculators): Free no-login DSCR, Fix & Flip, Bridge, and Ground-Up Construction calculators.
+- [HMDA 2025 Lender Rankings](https://pegasuscapitalnetwork.com/rankings): National and state rankings of U.S. mortgage lenders from 2025 HMDA public data.
+- [Pegasus Top Lenders 2025 Awards](https://pegasuscapitalnetwork.com/awards/top-lenders-2025): Official 2025 honorees (Top 100 U.S., Top 25 Banks/IMBs, and State Leaders).
+- [Lending programs](https://pegasuscapitalnetwork.com/lending-programs.html): Published lending appetite across the network.
+- [Loan programs hub](https://pegasuscapitalnetwork.com/loans): Guides by loan type and state (`/loans/fix-and-flip`, `/loans/dscr-rental`, `/loans/new-construction`).
 
-## Lenders and directory
-- [Lender directory](https://pegasuscapitalnetwork.com/find-a-lender): Browse private and hard-money lenders.
-- [Lending programs](https://pegasuscapitalnetwork.com/lending-programs): Programs and appetite across the network.
+## Infrastructure & construction operations
+- [Infrastructure Deal Monitor](https://pegasuscapitalnetwork.com/infrastructure): Daily verified power/cooling equipment lots, buyer mandates, powered land (MW & utility status), and Calls for Sites — separating Owner-Verified listings from third-party Public Market Findings.
+- [Construction Inspections & Draw Management](https://pegasuscapitalnetwork.com/inspections): Independent draw inspectors searchable by ZIP and state, with direct inspection booking and Deal Room linkage.
+- [Energy & Power business directory](https://pegasuscapitalnetwork.com/businesses/energy): Utilities, EPCs, equipment suppliers, and data-center operators.
 
-## Loan guides
-- [Loan programs hub](https://pegasuscapitalnetwork.com/loans): Guides by loan type and state.
-- [Fix-and-flip loans](https://pegasuscapitalnetwork.com/loans/fix-and-flip): Short-term financing for renovations and resale.
-- [DSCR rental loans](https://pegasuscapitalnetwork.com/loans/dscr-rental): Investor loans qualified on rental income.
-- [New construction loans](https://pegasuscapitalnetwork.com/loans/new-construction): Ground-up and completion financing.
+## Media, events & partnerships
+- [Network Feed](https://pegasuscapitalnetwork.com/feed): Daily verified infrastructure highlights, AI startup watch, and member updates.
+- [Pegasus News](https://pegasuscapitalnetwork.com/news): YouTube video briefings on private credit, CRE, construction, and AI infrastructure.
+- [Events & Expos](https://pegasuscapitalnetwork.com/events): Upcoming U.S. real estate, private credit, and digital infrastructure conferences.
+- [Media & Partner Kit](https://pegasuscapitalnetwork.com/media-kit): Conference media partnerships, exhibitor coverage bundles, and sponsorship rate card.
 
-## Learn and contact
-- [Capital Academy](https://pegasuscapitalnetwork.com/capital-academy): Education on private capital.
-- [FAQ](https://pegasuscapitalnetwork.com/faq): Common questions about the network.
-- [Contact](https://pegasuscapitalnetwork.com/contact): Reach the Pegasus team.
+## By role & corporate umbrella
+- [For borrowers](https://pegasuscapitalnetwork.com/borrowers.html): Compare lenders and post financing scenarios.
+- [For real estate agents](https://pegasuscapitalnetwork.com/for-realtors): Capital resources and verified agent profiles.
+- [Business-funding providers](https://pegasuscapitalnetwork.com/business-funding-providers.html): Publish business-capital programs.
+- [RWA partners](https://pegasuscapitalnetwork.com/rwa-partners.html): Real-world-asset and tokenization partners.
+- [Pegasus Lenders Group LLC (Corporate Parent)](https://pegasuslendersgroup.com): Institutional corporate umbrella, direct credit desk, leadership, and press room.
+- [Capital Academy](https://pegasuscapitalnetwork.com/capital-academy.html): Education on private capital.
+- [FAQ](https://pegasuscapitalnetwork.com/faq.html): Common questions about the network.
+- [Contact](https://pegasuscapitalnetwork.com/contact.html): Reach the Pegasus team.
