@@ -12,16 +12,16 @@
 
 <script src="/js/pegasus-config.js?v=20261021a"></script>
 <script src="/js/pegasus-supabase.js?v=dealroom-entitlements-20260524-1529"></script>
-<script src="/js/pegasus-entitlements.js?v=dealroom-entitlements-20260524-1529"></script>
+<script src="/js/pegasus-entitlements.js?v=20261212a"></script>
 <script src="/js/pegasus-data.js?v=dealroom-entitlements-20260524-1529"></script>
-<script src="/js/pegasus-content.js?v=dealroom-entitlements-20260524-1529"></script>
+<script src="/js/pegasus-content.js?v=20261212a"></script>
 <script src="/js/pegasus-match.js?v=dealroom-entitlements-20260524-1529"></script>
-<script src="/js/pegasus-store.js?v=dealroom-entitlements-20260524-1529"></script>
+<script src="/js/pegasus-store.js?v=20261212a"></script>
 <script src="/js/pegasus-api.js?v=dealroom-entitlements-20260524-1529"></script>
 <script src="/js/pegasus-forms.js?v=dealroom-entitlements-20260524-1529"></script>
 <script src="/js/pegasus-auth.js?v=20261020b"></script>
-<script src="/js/pegasus-core.js?v=20261209d"></script>
-<script src="/js/pegasus-billing.js?v=dealroom-entitlements-20260524-1529"></script>
+<script src="/js/pegasus-core.js?v=20261212a"></script>
+<script src="/js/pegasus-billing.js?v=20261212a"></script>
 <script src="/js/pegasus-pages.js?v=dealroom-entitlements-20260524-1529"></script>
 <script src="/js/profile/profile-system.js?v=20261020-memberdir"></script>
 <script src="/js/dashboard-roi.js?v=20261206b"></script>
@@ -51,6 +51,47 @@ Pegasus.boot((st)=>{
 
   v.insertAdjacentHTML('beforeend','<div id="ws-roi"></div>');
   if(window.PegDashboardROI){ window.PegDashboardROI.mount(document.getElementById('ws-roi'), st); }
+
+  /* ── Built-in Growth & Capital Tools — Event QR, Lender Inbox, HMDA Awards, Featured ── */
+  v.insertAdjacentHTML('beforeend',
+    '<div class="card" id="ws-quick-tools" style="padding:14px 18px;margin-bottom:16px">'+
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap">'+
+        '<div style="font-size:11px;font-family:var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--text3)">Lender &amp; Growth Tools</div>'+
+        '<span style="font-size:11px;color:var(--text3)">Direct intake, awards &amp; visibility</span>'+
+      '</div>'+
+      '<div class="grid g4" style="gap:10px">'+
+        '<a id="ws-lend-qr-card" href="/my-presences.html" style="display:block;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);text-decoration:none">'+
+          '<div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">My Event QR &amp; Deal Link</div>'+
+          '<div id="ws-lend-qr-sub" style="font-size:11px;color:var(--text3);line-height:1.45">Shareable /lend page &amp; conference QR card →</div>'+
+        '</a>'+
+        '<a href="/lender-inbox.html" style="display:block;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);text-decoration:none">'+
+          '<div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Lender Inbox</div>'+
+          '<div style="font-size:11px;color:var(--text3);line-height:1.45">Review matched borrower deal requests →</div>'+
+        '</a>'+
+        '<a href="/awards/top-lenders-2025" style="display:block;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);text-decoration:none">'+
+          '<div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">HMDA Top Lenders 2025</div>'+
+          '<div style="font-size:11px;color:var(--text3);line-height:1.45">Check 2025 rankings, awards &amp; badges →</div>'+
+        '</a>'+
+        '<a href="/featured" style="display:block;padding:12px 13px;border:1px solid rgba(170,137,38,0.35);border-radius:10px;background:linear-gradient(135deg,rgba(170,137,38,.08),var(--bg2));text-decoration:none">'+
+          '<div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Featured Spotlight (Free)</div>'+
+          '<div style="font-size:11px;color:var(--text3);line-height:1.45">Apply for complimentary 30-day founding visibility →</div>'+
+        '</a>'+
+      '</div>'+
+    '</div>');
+  (async function wireMyLendQrCard(){
+    try{
+      var card=document.getElementById('ws-lend-qr-card'), sub=document.getElementById('ws-lend-qr-sub');
+      if(!card) return;
+      var sb=await window.PegSB.ready;
+      var r=await sb.rpc('get_my_presences');
+      var list=(r && !r.error && Array.isArray(r.data)) ? r.data : [];
+      var biz=list.find(function(x){ return x && x.slug && (x.presence_type==='company' || x.presence_type==='capital_program'); });
+      if(biz && biz.slug){
+        card.href='/lend/'+encodeURIComponent(biz.slug);
+        if(sub) sub.textContent='/lend/'+biz.slug+' · Event QR & direct intake →';
+      }
+    }catch(_){}
+  })();
 
   /* Lifecycle emails can deep-link directly to the member's personal invite
      modal. Remove the query marker after opening so refresh does not reopen it. */

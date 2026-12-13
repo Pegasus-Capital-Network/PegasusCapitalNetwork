@@ -657,6 +657,10 @@ test('Daily Feed Curator: RSS parsing, AI startup scoring, dedup key preservatio
   const cur = await import('../netlify/functions/daily-feed-curator.js');
 
   assert.notEqual(
+    cur.normalizeKey('https://pegasuscapitalnetwork.com/infrastructure/deal/deal-a'),
+    cur.normalizeKey('https://pegasuscapitalnetwork.com/infrastructure/deal/deal-b')
+  );
+  assert.notEqual(
     cur.normalizeKey('https://pegasuscapitalnetwork.com/infrastructure#deal=deal-a'),
     cur.normalizeKey('https://pegasuscapitalnetwork.com/infrastructure#deal=deal-b')
   );
@@ -700,7 +704,7 @@ test('Daily Feed Curator: RSS parsing, AI startup scoring, dedup key preservatio
     last_verified_at: '2026-12-09T19:00:00-08:00',
   });
   assert.equal(dealPost.signal_type, 'deal');
-  assert.equal(dealPost.link_url, 'https://pegasuscapitalnetwork.com/infrastructure#deal=svdisposition-auction-905-evapco-dynapower-ny');
+  assert.equal(dealPost.link_url, 'https://pegasuscapitalnetwork.com/infrastructure/deal/svdisposition-auction-905-evapco-dynapower-ny');
   assert.match(dealPost.content, /NOT Pegasus-owned inventory/i);
   assert.match(dealPost.content, /Silicon Valley Disposition/);
 

@@ -52,15 +52,16 @@ exports.handler = async (event) => {
     }
 
     // Return to the SAME domain the user started on (prevents cross-domain
-    // session loss). Canonical domain is the default.
+    // session loss). Canonical PCN domain is the default.
     const ALLOWED_ORIGINS = [
       'https://pegasuscapitalnetwork.com',
       'https://www.pegasuscapitalnetwork.com',
-      'https://pegasuslendersgroup.com',
-      'https://www.pegasuslendersgroup.com',
       'https://pegasuslendersgroup.netlify.app',
     ];
-    let site = process.env.SITE_URL || 'https://pegasuscapitalnetwork.com';
+    const envSite = String(process.env.SITE_URL || '').trim().replace(/\/+$/, '');
+    let site = (envSite && !/pegasuslendersgroup\.com$/i.test(envSite.replace(/^https?:\/\/(www\.)?/i, '')))
+      ? envSite
+      : 'https://pegasuscapitalnetwork.com';
     if (body.origin && ALLOWED_ORIGINS.includes(body.origin)) site = body.origin;
     const session = await stripe.billingPortal.sessions.create({
       customer: data.stripe_customer_id,

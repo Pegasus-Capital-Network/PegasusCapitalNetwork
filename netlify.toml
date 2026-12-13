@@ -19,7 +19,8 @@
 #     site's <link rel="canonical"> and CANONICAL_ORIGIN)
 #   • Add www.pegasuscapitalnetwork.com as a domain  → Netlify auto-redirects
 #     www -> apex (no toml rule needed).
-#   • pegasuslendersgroup.com (+ www): see legacy block below.
+#   • pegasuslendersgroup.com (+ www) is hosted independently as the corporate
+#     parent brand — never redirected here.
 # ───────────────────────────────────────────────────────────────────────────
 
 [build]
@@ -62,17 +63,8 @@
   status = 301
   force = true
 
-[[redirects]]
-  from = "https://pegasuslendersgroup.com/*"
-  to = "https://pegasuscapitalnetwork.com/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://www.pegasuslendersgroup.com/*"
-  to = "https://pegasuscapitalnetwork.com/:splat"
-  status = 301
-  force = true
+# NOTE: pegasuslendersgroup.com is the independent corporate umbrella site and
+# must NOT be redirected here. Only the .network alias redirects to .com.
 
 # NOTE: deliberately NO apex<->www redirect here. Netlify's Primary-domain
 # setting owns that. Adding one back is what caused the loop.
@@ -109,6 +101,12 @@
   from = "/sitemap-events.xml"
   to = "/.netlify/functions/entity-sitemap?kind=events"
   status = 200
+
+[[redirects]]
+  from = "/sitemap-content.xml"
+  to = "/.netlify/functions/entity-sitemap?kind=content"
+  status = 200
+  force = true
 
 # Borrower loan landing pages (SEO) + loans sitemap. Specific routes first so
 # /loans/:type/in/:state is not swallowed by /loans/:type.
@@ -455,9 +453,25 @@
   status = 200
 
 [[redirects]]
+  from = "/featured"
+  to = "/featured.html"
+  status = 200
+
+[[redirects]]
+  from = "/advertise"
+  to = "/featured.html"
+  status = 200
+
+[[redirects]]
   from = "/api/infrastructure-monitor"
   to = "/.netlify/functions/infrastructure-monitor"
   status = 200
+
+[[redirects]]
+  from = "/infrastructure/deal/*"
+  to = "/.netlify/functions/infra-deal-seo-page?slug=:splat"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/infrastructure"
@@ -938,6 +952,12 @@
 # Network Feed (/feed) with strict deduplication and provenance attribution.
 [functions."daily-feed-curator"]
   schedule = "0 17 * * *"
+
+# Weekly Infrastructure Deal Brief (Tuesday 8:00 AM PT / 16:00 UTC): emails
+# opted-in alert subscribers active verified equipment, powered land & RFP
+# opportunities with strict Owner-Verified vs Public Finding separation.
+[functions."weekly-infra-brief"]
+  schedule = "0 16 * * 2"
 
 # ════════════════════════════════════════════════════════════════════════════
 # IA CLEANUP (2026-10) — collapse duplicate pages to one canonical each.

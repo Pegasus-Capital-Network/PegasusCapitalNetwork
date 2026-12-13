@@ -36,6 +36,13 @@
 .mk-card h3{margin:0 0 6px;font-size:15.5px;color:var(--text)}
 .mk-card p{margin:0;font-size:13px;color:var(--text2);line-height:1.55}
 .mk-card .meta{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin-bottom:6px}
+.mk-rate-card{border:1px solid var(--border);border-radius:14px;padding:20px;background:var(--bg1);display:flex;flex-direction:column}
+.mk-rate-card.featured{border-color:rgba(170,137,38,.5)}
+.mk-rate-price{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--text);margin:6px 0 8px}
+.mk-rate-price small{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.mk-rate-list{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;flex:1}
+.mk-rate-list li{font-size:12.5px;color:var(--text2);line-height:1.45;padding-left:16px;position:relative}
+.mk-rate-list li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:700}
 
 .mk-exchange{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.mk-exchange{grid-template-columns:1fr}}
@@ -81,10 +88,11 @@
     <div>
       <div class="mk-eyebrow">Pegasus Capital Network · Official Media &amp; Conference Partner Kit</div>
       <h1 class="mk-h1">Media &amp; Conference Partnerships</h1>
-      <p class="mk-sub">Pegasus Capital Network connects private lenders, commercial real estate investors, developers, M&amp;A advisors, and AI / data-center infrastructure principals across the United States. We partner with flagship industry conferences on reciprocal promotion, audience distribution, and on-site coverage.</p>
+      <p class="mk-sub">Pegasus Capital Network — operated by <a href="https://pegasuslendersgroup.com" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline">Pegasus Lenders Group LLC</a> — connects private lenders, commercial real estate investors, developers, M&amp;A advisors, and AI / data-center infrastructure principals across the United States. Our conference and community partnerships are <b>100% free and barter-first</b> during launch.</p>
     </div>
     <div class="mk-acts mk-no-print">
       <a class="btn btn-pri" href="#propose">Propose a Partnership</a>
+      <a class="btn btn-ghost" href="#collaborations">Custom Collaborations</a>
       <button type="button" class="btn btn-ghost" id="mkPrintBtn">Save / Print PDF</button>
     </div>
   </section>
@@ -102,8 +110,8 @@
     </div>
     <div class="mk-kpi">
       <div class="k">Partner Network Sites</div>
-      <div class="v">12+</div>
-      <div class="s">Cross-promoted mortgage &amp; capital web properties</div>
+      <div class="v">30+</div>
+      <div class="s">30+ industry sites across real estate finance &amp; capital</div>
     </div>
     <div class="mk-kpi">
       <div class="k">Live Infrastructure Deals</div>
@@ -139,17 +147,17 @@
       </div>
       <div class="mk-card">
         <div class="meta">Channel 03 · Video &amp; Cross-Site</div>
-        <h3>Pegasus News &amp; 12+ Network Sites</h3>
-        <p>Editorial mention in Pegasus News briefings (/news) and LinkedIn distribution, plus persistent cross-site exposure across our portfolio of commercial &amp; real-estate finance web properties.</p>
+        <h3>Pegasus News &amp; 30+ Industry Sites</h3>
+        <p>Editorial mention in Pegasus News briefings (/news) and LinkedIn distribution, plus persistent cross-site exposure across our portfolio of 30+ industry sites operated by <a href="https://pegasuslendersgroup.com" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">Pegasus Lenders Group</a>.</p>
       </div>
     </div>
   </section>
 
   <section class="mk-sec">
-    <div class="mk-sec-h">Standard Media / Community Partner Exchange</div>
+    <div class="mk-sec-h">Free Conference Media / Community Partner Exchange</div>
     <div class="mk-exchange">
       <div class="mk-ex-col give">
-        <h3>What Pegasus Delivers</h3>
+        <h3>What Pegasus Delivers (Complimentary Exchange)</h3>
         <ul>
           <li>Featured listing in <b>Upcoming Events</b> on Pegasus Capital Network with registration CTA</li>
           <li>Dedicated spotlight post in our public <b>Network Feed</b> (indexed by Google)</li>
@@ -169,11 +177,56 @@
     </div>
   </section>
 
+  <section class="mk-sec" id="collaborations">
+    <div class="mk-sec-h">Custom Co-Marketing &amp; Founding Sponsor Collaborations — Let's Talk</div>
+    <div class="mk-grid-3">
+      <article class="mk-rate-card">
+        <div class="meta">Digest &amp; Feed Co-Marketing</div>
+        <h3 style="margin:0;font-size:16px;color:var(--text)">Weekly Digest + Feed Spotlight</h3>
+        <div class="mk-rate-price" style="font-size:21px;color:var(--blue)">Custom / Barter-First</div>
+        <ul class="mk-rate-list">
+          <li>Featured partner block in our Weekly Network Digest</li>
+          <li>Pinned spotlight post in the public, search-indexed Network Feed</li>
+          <li>Direct landing page or exhibitor CTA link with click attribution</li>
+          <li>Zero fixed paywalls during launch — built around reciprocal audience value</li>
+        </ul>
+        <a class="btn btn-ghost btn-sm mk-no-print" href="#propose" data-mk-pkg="Custom Co-Marketing: Weekly Digest + Feed Spotlight">Let's Talk →</a>
+      </article>
+
+      <article class="mk-rate-card featured">
+        <div class="meta" style="color:var(--gold)">Flagship Event Coverage</div>
+        <h3 style="margin:0;font-size:16px;color:var(--text)">Conference Coverage Collaboration</h3>
+        <div class="mk-rate-price" style="font-size:21px;color:var(--blue)">Barter / Partner Exchange</div>
+        <ul class="mk-rate-list">
+          <li>Weekly Member Digest feature + dedicated Network Feed spotlight</li>
+          <li>Pegasus News YouTube video briefing &amp; founder LinkedIn coverage</li>
+          <li>Event Hub callout on <code>/events</code> with your member discount code</li>
+          <li>Cross-promotion across 30+ industry sites operated by Pegasus Lenders Group</li>
+        </ul>
+        <a class="btn btn-pri btn-sm mk-no-print" href="#propose" data-mk-pkg="Conference Coverage Collaboration">Propose Exchange →</a>
+      </article>
+
+      <article class="mk-rate-card">
+        <div class="meta">Infrastructure &amp; Power Desk</div>
+        <h3 style="margin:0;font-size:16px;color:var(--text)">Founding Spotlight &amp; Infra Brief</h3>
+        <div class="mk-rate-price" style="font-size:21px;color:var(--green,#1f9d55)">Free During Launch</div>
+        <ul class="mk-rate-list">
+          <li>Complimentary 30-day Founding Spotlight in our directory &amp; search</li>
+          <li>Co-marketing opportunities inside our Weekly Infrastructure Deal Brief</li>
+          <li>Reach active power equipment, data-center &amp; powered-land buyers</li>
+          <li>Zero payment required during launch — apply directly online</li>
+        </ul>
+        <a class="btn btn-ghost btn-sm mk-no-print" href="/featured">Apply for Free Founding Spotlight →</a>
+      </article>
+    </div>
+    <div style="margin-top:12px;font-size:12.5px;color:var(--text2)">Want a complimentary 30-day Founding Spotlight for your firm, conference, or lender desk? <a href="/featured" style="color:var(--blue);font-weight:600">Apply free on /featured →</a></div>
+  </section>
+
   <section class="mk-sec mk-no-print" id="propose">
     <div class="mk-sec-h">Start a Partnership Conversation</div>
     <div class="mk-form-box" id="mkFormHost">
-      <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px">Propose a Conference or Media Exchange</div>
-      <div style="font-size:13px;color:var(--text2);margin-bottom:16px">Direct to Anatoliy Kanevsky's partnerships desk · Replies within 1 business day · Or email <a href="mailto:pegasuslendersgroup@gmail.com" style="color:var(--blue)">pegasuslendersgroup@gmail.com</a>.</div>
+      <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px">Propose a Conference Exchange or Co-Marketing Collaboration</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:16px">Direct to Anatoliy Kanevsky's partnerships desk · Replies within 1 business day · Or email <a href="mailto:partnerships@pegasuslendersgroup.com" style="color:var(--blue)">partnerships@pegasuslendersgroup.com</a> · Parent company: <a href="https://pegasuslendersgroup.com" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">pegasuslendersgroup.com</a>.</div>
       <form id="mkForm">
         <input type="text" id="mkHp" name="website_hp" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0">
         <div class="mk-fgrid">
@@ -204,7 +257,7 @@
 <script src="/js/pegasus-api.js"></script>
 <script src="/js/pegasus-forms.js"></script>
 <script src="/js/pegasus-auth.js?v=20261020b"></script>
-<script src="/js/pegasus-core.js?v=20261209d"></script>
+<script src="/js/pegasus-core.js?v=20261212a"></script>
 <script src="/js/pegasus-pages.js"></script>
 <script>
 Pegasus.boot(async function(){
@@ -214,6 +267,16 @@ Pegasus.boot(async function(){
 
   var printBtn = document.getElementById('mkPrintBtn');
   if (printBtn) printBtn.onclick = function() { window.print(); };
+
+  document.querySelectorAll('[data-mk-pkg]').forEach(function(link) {
+    link.addEventListener('click', function() {
+      var pkg = link.getAttribute('data-mk-pkg');
+      var msg = document.getElementById('mkMsg');
+      if (msg && pkg && !msg.value.trim()) {
+        msg.value = 'Interested in: ' + pkg + '\n';
+      }
+    });
+  });
 
   // Pull live active deal count from Infrastructure Deal Monitor API
   try {
