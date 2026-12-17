@@ -21,15 +21,19 @@ async function load(){
   return r.json();
 }
 
-const CSS=`.ld-wrap{max-width:1040px;margin:auto;padding:44px 40px 80px}
-.ld-k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
-.ld-head h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.06;margin:10px 0 14px;color:var(--text)}
-.ld-head p{color:var(--text2);font-size:16.5px;line-height:1.6;margin:0;max-width:720px}
+const CSS=`.ld-wrap{max-width:1080px;margin:auto;padding:24px 32px 80px}
+.ld-head{padding:34px 36px;border-radius:18px;background:radial-gradient(640px 280px at 90% -10%,rgba(230,195,96,0.20),transparent 62%),linear-gradient(135deg,#08172b 0%,#0f294a 54%,#173d6c 100%);border:1px solid rgba(230,195,96,0.26);box-shadow:0 12px 30px rgba(8,23,43,.16);color:#fff}
+.ld-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.ld-head .ld-k{color:#f2d98c}
+.ld-head h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:10px 0 12px;color:#fff}
+.ld-head p{color:#dbeafe;font-size:16px;line-height:1.6;margin:0;max-width:720px}
 .ld-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.ld-btn{display:inline-flex;align-items:center;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--border2);color:var(--blue);background:var(--bg1);cursor:pointer;font-family:inherit}
+.ld-btn{display:inline-flex;align-items:center;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--border2);color:var(--blue);background:var(--bg1);cursor:pointer;font-family:inherit}
 .ld-btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.ld-list{display:flex;flex-direction:column;gap:16px;margin-top:30px}
-.ld-card{border:1px solid var(--border);border-radius:18px;background:var(--bg1);box-shadow:var(--sh-card);padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:start}
+.ld-head .ld-btn{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:#fff}
+.ld-head .ld-btn.pri{background:linear-gradient(135deg,#e6c360 0%,#c79835 100%);border-color:#f2d98c;color:#08172b;font-weight:800}
+.ld-list{display:flex;flex-direction:column;gap:16px;margin-top:26px}
+.ld-card{border:1px solid #cfdceb;border-top:3px solid #0c2340;border-radius:16px;background:#fff;box-shadow:var(--sh-card);padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:start}
 .ld-card h2{margin:6px 0 8px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
 .ld-card h2 a{color:inherit;text-decoration:none}
 .ld-sum{margin:0;color:var(--text2);font-size:14.5px;line-height:1.55}
@@ -65,7 +69,7 @@ function page(title,desc,canonical,body){
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+esc(canonical)+'">'+
     '<meta property="og:type" content="website"><meta property="og:site_name" content="Pegasus Capital Network"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+esc(canonical)+'">'+
-    '<script src="/js/site-nav.js?v=20261213a" defer></script><link rel="stylesheet" href="/css/pegasus.css"><link rel="icon" href="/assets/brand/favicon.ico"><style>'+CSS+'</style></head><body>'+
+    '<script src="/js/site-nav.js?v=20261216a" defer></script><link rel="stylesheet" href="/css/pegasus.css?v=20261216a"><link rel="icon" href="/assets/brand/favicon.ico"><style>'+CSS+'</style></head><body>'+
     '<div id="pegSiteNav"></div>'+body+
     '<footer style="text-align:center;padding:28px;color:var(--text3);border-top:1px solid var(--border);font-size:13px"><a href="/" style="color:inherit">Pegasus Capital Network</a> · <a href="/deals" style="color:inherit">Live deals</a> · <a href="/find-a-lender" style="color:inherit">Find a lender</a> · <a href="/feed" style="color:inherit">Network feed</a></footer>'+
     dialog()+'</body></html>';

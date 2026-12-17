@@ -77,11 +77,11 @@ function snapshot(p,title,desc,canonical){
 // signup/sign-in; it does NOT promise an entity-claim flow that does not exist
 // yet. Hidden for already-signed-in visitors via a tiny inline check.
 function joinCta(){
-  return '<aside id="peg-seo-join" style="max-width:1000px;margin:0 auto 34px;padding:22px 32px;border:1px solid #e4e7eb;border-radius:18px;background:#0b1626;color:#f4f8fc;font-family:Arial,sans-serif;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">'+
-    '<div style="min-width:240px;flex:1"><div style="font-size:18px;font-weight:700;margin-bottom:4px">Be discovered by the right people.</div>'+
-    '<div style="font-size:13px;color:#adbdd0;line-height:1.5">Pegasus Capital Network is where professionals across capital, real estate, and business growth present who they are — and connect. Creating your profile is free.</div></div>'+
-    '<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/signup.html" style="background:#3a8fe8;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:10px">Create your free profile</a>'+
-    '<a href="/signin.html" style="border:1px solid rgba(255,255,255,.3);color:#f4f8fc;text-decoration:none;font-size:14px;padding:11px 18px;border-radius:10px">Sign in</a></div>'+
+  return '<aside id="peg-seo-join" style="max-width:1040px;margin:20px auto 34px;padding:24px 32px;border:1px solid rgba(230,195,96,0.28);border-radius:18px;background:linear-gradient(135deg,#08172b 0%,#0f294a 55%,#173d6c 100%);color:#f4f8fc;font-family:Inter,Arial,sans-serif;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 10px 28px rgba(8,23,43,.14)">'+
+    '<div style="min-width:240px;flex:1"><div style="font-size:18px;font-weight:800;margin-bottom:4px;color:#fff">Be discovered by the right people.</div>'+
+    '<div style="font-size:13.5px;color:#dbeafe;line-height:1.5">Pegasus Capital Network is where professionals across capital, real estate, and business growth present who they are — and connect. Creating your profile is free.</div></div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/signup.html" style="background:linear-gradient(135deg,#e6c360 0%,#c79835 100%);color:#08172b;border:1px solid #f2d98c;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:10px">Create your free profile</a>'+
+    '<a href="/signin.html" style="border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#f4f8fc;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:10px">Sign in</a></div>'+
     '<script>try{if(localStorage.getItem("pegasus.auth")){var e=document.getElementById("peg-seo-join");if(e)e.style.display="none";}}catch(_){}</script></aside>';
 }
 function render(html,p){

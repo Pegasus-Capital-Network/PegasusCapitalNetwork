@@ -9,50 +9,52 @@
 <meta name="robots" content="noindex,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/pegasus.css?v=dealroom-entitlements-20260524-1529">
+<link rel="stylesheet" href="/css/pegasus.css?v=20261216a">
 <link rel="stylesheet" href="/css/showcase.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
 /* ── Public Profile — refined layout hierarchy (premium operational identity) ── */
 *{box-sizing:border-box}
 
-/* ── Personal identity header — IDENTITY-FIRST, no cover banner. Personal public
-   profiles represent people, not brands; cover/visual branding lives on business
-   pages, showcases, and opportunities. The name is never overlaid on an image. ── */
-.pp-idhead-wrap{max-width:1000px;margin:0 auto;padding:30px 40px 0}
-.pp-idhead-back{display:inline-flex;align-items:center;gap:5px;color:var(--text3);font-size:12px;text-decoration:none;font-family:var(--mono);letter-spacing:.02em;margin-bottom:26px;transition:color var(--dur-fast)}
-.pp-idhead-back:hover{color:var(--text2)}
-.pp-idhead{display:flex;align-items:flex-start;gap:30px}
-.pp-idhead-av{width:136px;height:136px;border-radius:50%;flex-shrink:0;overflow:hidden;border:4px solid var(--bg1);background:linear-gradient(140deg,#0E1E36,#1D5A9E);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:52px;font-weight:300;color:rgba(255,255,255,0.95);box-shadow:0 10px 36px rgba(14,30,54,0.22),0 2px 6px rgba(20,24,28,0.10)}
+/* ── Personal identity header — Institutional dark-navy identity band (unified Dec 2026) ── */
+.pp-idhead-wrap{position:relative;max-width:1040px;margin:20px auto 0;padding:30px 36px 28px;border-radius:18px;
+  background:radial-gradient(640px 280px at 90% -10%,rgba(230,195,96,0.20),transparent 62%),linear-gradient(135deg,#08172b 0%,#0f294a 54%,#173d6c 100%);
+  border:1px solid rgba(230,195,96,0.28);box-shadow:0 12px 32px rgba(8,23,43,0.16);color:#fff}
+.pp-idhead-back{display:inline-flex;align-items:center;gap:5px;color:#bfdbfe;font-size:12px;font-weight:600;text-decoration:none;font-family:var(--mono);letter-spacing:.02em;margin-bottom:20px;transition:color var(--dur-fast)}
+.pp-idhead-back:hover{color:#ffffff}
+.pp-idhead{display:flex;align-items:flex-start;gap:28px}
+.pp-idhead-av{width:132px;height:132px;border-radius:50%;flex-shrink:0;overflow:hidden;border:3px solid rgba(230,195,96,0.75);background:linear-gradient(140deg,#122949,#1e4b82);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:48px;font-weight:700;color:#ffffff;box-shadow:0 10px 30px rgba(4,12,24,0.42)}
 .pp-idhead-av img{width:100%;height:100%;object-fit:cover}
-.pp-idhead-main{flex:1;min-width:0;padding-top:8px}
-.pp-idhead-name{font-family:var(--serif);font-size:clamp(34px,4.4vw,50px);font-weight:500;color:var(--text);line-height:1.02;letter-spacing:-.02em;margin:0}
-.pp-idhead-org{font-size:15px;font-weight:400;color:var(--text3)}
-.pp-idhead-role{font-size:16px;color:var(--text);margin-top:8px;font-weight:600;letter-spacing:-.01em}
-.pp-idhead-roles2{font-size:13px;color:var(--text3);margin-top:3px;font-weight:400}
-.pp-idhead-headline{font-size:13px;color:var(--text2);margin-top:7px;line-height:1.5;max-width:680px}
-.pp-idhead-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px}
+.pp-idhead-main{flex:1;min-width:0;padding-top:4px}
+.pp-idhead-name{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);font-weight:800;color:#ffffff;line-height:1.05;letter-spacing:-.025em;margin:0}
+.pp-idhead-org{font-size:15px;font-weight:500;color:#f2d98c}
+.pp-idhead-role{font-size:16px;color:#e0f2fe;margin-top:8px;font-weight:600;letter-spacing:-.01em}
+.pp-idhead-roles2{font-size:13px;color:#bfdbfe;margin-top:3px;font-weight:400}
+.pp-idhead-headline{font-size:13.5px;color:#cbd5e1;margin-top:8px;line-height:1.55;max-width:680px}
+.pp-idhead-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
 .pp-idhead-stats{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pp-idhead-actions{display:flex;gap:var(--sp-sm);flex-wrap:wrap;align-items:center;flex-shrink:0;padding-top:10px}
-.pp-idhead-actions .btn{font-size:12px;padding:9px 18px;white-space:nowrap}
-.pp-idhead .pp-tag{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:600}
-.pp-idhead .pp-tag-v{background:rgba(12,143,92,0.10);color:#0C8F5C;border:1px solid rgba(12,143,92,0.25)}
-.pp-idhead .pp-tag-a{background:rgba(142,112,32,0.10);color:#8E7020;border:1px solid rgba(142,112,32,0.25)}
-.pp-idhead .pp-tag-r{background:rgba(29,90,158,0.10);color:#1D5A9E;border:1px solid rgba(29,90,158,0.25)}
-.pp-idhead .pp-tag-m{background:var(--bg2);color:var(--text2);border:1px solid var(--border2)}
-.pp-idhead .pp-stat-v{color:var(--text2);font-size:12.5px}
-.pp-idhead .pp-stat-l{color:var(--text3)}
-.pp-idhead .pp-stat-sep{background:var(--border2);width:1px;height:11px}
-.pp-idhead-rule{max-width:1000px;margin:30px auto 0;padding:0 40px}
-.pp-idhead-rule hr{border:0;border-top:1px solid var(--border);margin:0}
+.pp-idhead-actions{display:flex;gap:var(--sp-sm);flex-wrap:wrap;align-items:center;flex-shrink:0;padding-top:6px}
+.pp-idhead-actions .btn{font-size:12.5px;padding:10px 18px;white-space:nowrap;border-radius:10px}
+.pp-idhead-actions .btn-pri{background:linear-gradient(135deg,#e6c360 0%,#c79835 100%);color:#08172b;border:1px solid #f2d98c;font-weight:800;box-shadow:0 6px 18px rgba(201,154,53,0.28)}
+.pp-idhead-actions .btn-pri:hover{filter:brightness(1.05)}
+.pp-idhead-actions .btn-ghost{background:rgba(255,255,255,0.10);color:#ffffff;border:1px solid rgba(255,255,255,0.28)}
+.pp-idhead-actions .btn-ghost:hover{background:rgba(255,255,255,0.18);color:#ffffff;border-color:rgba(255,255,255,0.45)}
+.pp-idhead .pp-tag{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:700}
+.pp-idhead .pp-tag-v{background:rgba(16,185,129,0.22);color:#a7f3d0;border:1px solid rgba(16,185,129,0.40)}
+.pp-idhead .pp-tag-a{background:rgba(230,195,96,0.22);color:#fde68a;border:1px solid rgba(230,195,96,0.42)}
+.pp-idhead .pp-tag-r{background:rgba(59,130,246,0.24);color:#bfdbfe;border:1px solid rgba(96,165,250,0.40)}
+.pp-idhead .pp-tag-m{background:rgba(255,255,255,0.10);color:#e2e8f0;border:1px solid rgba(255,255,255,0.20)}
+.pp-idhead .pp-stat-v{color:#ffffff;font-size:12.5px;font-weight:600}
+.pp-idhead .pp-stat-l{color:#bfdbfe}
+.pp-idhead .pp-stat-sep{background:rgba(255,255,255,0.22);width:1px;height:11px}
+.pp-idhead-rule{display:none}
 @media(max-width:760px){
-  .pp-idhead-wrap{padding:20px 20px 0}
+  .pp-idhead-wrap{margin:14px 14px 0;padding:22px 20px}
   .pp-idhead{flex-direction:column;gap:18px}
-  .pp-idhead-av{width:100px;height:100px;font-size:38px}
+  .pp-idhead-av{width:96px;height:96px;font-size:36px}
   .pp-idhead-main{padding-top:0}
   .pp-idhead-actions{width:100%;padding-top:4px}
   .pp-idhead-actions .btn{flex:1 1 auto;text-align:center;justify-content:center}
-  .pp-idhead-rule{padding:0 20px}
 }
 
 /* Legacy hero (kept for any non-banner reference; cover now drives the header) */
@@ -260,7 +262,7 @@
 </head>
 <body>
 <!-- PEGASUS_BUILD_VERSION = dealroom-entitlements-20260524-1529 -->
-<script>window.PEGASUS_BUILD_VERSION="dealroom-entitlements-20260524-1529";console.log("%cPEGASUS BUILD","color:#235FA6;font-weight:bold","dealroom-entitlements-20260524-1529");</script>
+<script>window.PEGASUS_BUILD_VERSION="dealroom-entitlements-20260524-1529";</script>
 
 <script src="/js/pegasus-config.js?v=20261021a"></script>
 <script src="/js/pegasus-supabase.js?v=dealroom-entitlements-20260524-1529"></script>

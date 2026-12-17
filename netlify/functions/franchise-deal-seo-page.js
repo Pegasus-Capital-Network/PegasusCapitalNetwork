@@ -113,10 +113,10 @@ export function renderFranchiseDealHtml(listing) {
 <meta name="twitter:title" content="${escHtml(d.title)}">
 <meta name="twitter:description" content="${escHtml(descText)}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/css/pegasus-theme.css">
+<link rel="stylesheet" href="/css/pegasus.css?v=20261216a">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 <style>
-  body{background:#f8fafc;color:#0f172a;font-family:Inter,system-ui,-apple-system,sans-serif;margin:0}
+  body{background:#eef2f7;color:#0b1726;font-family:Inter,system-ui,-apple-system,sans-serif;margin:0}
   .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
   .crumb{font-size:13px;color:#64748b;margin-bottom:14px}
   .crumb a{color:#1e3a5f;text-decoration:none}
@@ -179,7 +179,7 @@ export function renderFranchiseDealHtml(listing) {
     </div>
   </div>
 </div>
-<script src="/js/site-nav.js?v=20261213a" defer></script>
+<script src="/js/site-nav.js?v=20261216a" defer></script>
 </body>
 </html>`;
 }

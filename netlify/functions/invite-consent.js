@@ -25,7 +25,7 @@ async function rpc(fn,body){
 function page(title,heading,body){
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<meta name="robots" content="noindex,nofollow"><title>'+esc(title)+' — Pegasus Capital Network</title>'+
-    '<link rel="stylesheet" href="/css/pegasus.css"><link rel="icon" href="/assets/brand/favicon.ico">'+
+    '<link rel="stylesheet" href="/css/pegasus.css?v=20261216a"><link rel="icon" href="/assets/brand/favicon.ico">'+
     '<style>body{font-family:Arial,sans-serif;background:#0b1626;color:#f4f8fc;margin:0}.wrap{max-width:560px;margin:0 auto;padding:72px 24px;text-align:center}'+
     '.card{background:#101f36;border:1px solid #22344f;border-radius:18px;padding:40px 32px}h1{font-size:26px;margin:0 0 14px}p{color:#adbdd0;line-height:1.6;font-size:15px;margin:10px 0}'+
     'a.btn,button.btn{display:inline-block;margin-top:18px;background:#3a8fe8;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;border:0;cursor:pointer;font-size:15px;font-family:inherit}'+
