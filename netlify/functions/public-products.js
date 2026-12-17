@@ -50,14 +50,16 @@ const NEED_DEFAULT={
 const STAGE={concept:"Concept",pilot:"Pilot",beta:"Beta",live:"Live"};
 
 const CSS=`
-.pr-wrap{max-width:1120px;margin:auto;padding:44px 40px 80px}
-.pr-k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
-.pr-head{max-width:760px}
-.pr-head h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.06;margin:10px 0 14px;color:var(--text)}
-.pr-head p{color:var(--text2);font-size:16.5px;line-height:1.6;margin:0}
+.pr-wrap{max-width:1140px;margin:auto;padding:24px 32px 80px}
+.pr-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f2d98c}
+.pr-head{max-width:none;padding:34px 36px;border-radius:18px;background:radial-gradient(640px 280px at 90% -10%,rgba(230,195,96,0.20),transparent 62%),linear-gradient(135deg,#08172b 0%,#0f294a 54%,#173d6c 100%);border:1px solid rgba(230,195,96,0.26);box-shadow:0 12px 30px rgba(8,23,43,.16);color:#fff}
+.pr-head h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:10px 0 12px;color:#fff}
+.pr-head p{color:#dbeafe;font-size:16px;line-height:1.6;margin:0;max-width:720px}
 .pr-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.pr-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--border2);color:var(--blue);background:var(--bg1);cursor:pointer;font-family:inherit}
+.pr-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--border2);color:var(--blue);background:var(--bg1);cursor:pointer;font-family:inherit}
 .pr-btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.pr-head .pr-btn{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:#fff}
+.pr-head .pr-btn.pri{background:linear-gradient(135deg,#e6c360 0%,#c79835 100%);border-color:#f2d98c;color:#08172b;font-weight:800}
 .pr-btn:hover{border-color:var(--blue)}
 .pr-filter{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 4px}
 .pr-filter button{padding:8px 14px;border:1px solid var(--border2);border-radius:999px;background:var(--bg1);color:var(--text2);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
@@ -147,7 +149,7 @@ function head(title,desc,canonical,img,extra){
     '<link rel="canonical" href="'+esc(canonical)+'">'+
     '<meta property="og:type" content="website"><meta property="og:site_name" content="Pegasus Capital Network"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+esc(canonical)+'">'+
     (img?'<meta property="og:image" content="'+esc(abs(img))+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc(abs(img))+'">':'')+
-    '<script src="/js/site-nav.js?v=20261213a" defer></script><link rel="stylesheet" href="/css/pegasus.css"><link rel="icon" href="/assets/brand/favicon.ico"><style>'+CSS+'</style>'+(extra||"")+'</head><body>';
+    '<script src="/js/site-nav.js?v=20261216a" defer></script><link rel="stylesheet" href="/css/pegasus.css?v=20261216a"><link rel="icon" href="/assets/brand/favicon.ico"><style>'+CSS+'</style>'+(extra||"")+'</head><body>';
 }
 function trackJS(slug){
   const {url,key}=cfg();
