@@ -150,3 +150,50 @@ test('franchises-for-sale.html and routing enforce zero-commission disclosure an
   assert.ok(nav.includes('/franchises-for-sale'));
   assert.ok(!nav.includes('Invest in Loans'));
 });
+
+test('outreach-sender builds compliant franchise_broker and franchise_consultant templates', async () => {
+  const mod = await import('../netlify/functions/outreach-sender.js');
+  const buildEmail = mod.default?._buildEmail || mod._buildEmail;
+  assert.equal(typeof buildEmail, 'function');
+
+  const brokerMail = buildEmail({
+    email: 'saba.safiari@fcbb.com',
+    full_name: 'Saba Safiari',
+    company: 'First Choice Business Brokers',
+    state: 'CA',
+    source: 'franchise_broker_2026_12',
+    token: 'tok123',
+    metadata: {
+      kind: 'franchise_broker',
+      mailbox: 'direct',
+      first_name: 'Saba',
+      state_code: 'CA',
+      source_domain: 'fcbb.com',
+    },
+  });
+  assert.ok(brokerMail.subject.includes('CA'));
+  assert.ok(brokerMail.text.startsWith('Hi Saba,'));
+  assert.ok(brokerMail.text.includes('zero platform brokerage or success fees'));
+  assert.ok(brokerMail.text.includes('/franchises-for-sale?utm_source=email'));
+  assert.ok(brokerMail.text.includes('Unsubscribe: https://pegasuscapitalnetwork.com/unsubscribe?t=tok123'));
+
+  const consMail = buildEmail({
+    email: 'todd@launchpointfc.com',
+    full_name: 'Todd',
+    company: 'LaunchPoint Franchise Consulting',
+    state: 'TX',
+    source: 'franchise_broker_2026_12',
+    token: 'tok456',
+    metadata: {
+      kind: 'franchise_consultant',
+      mailbox: 'direct',
+      first_name: 'Todd',
+      state_code: 'TX',
+      source_domain: 'launchpointfc.com',
+    },
+  });
+  assert.ok(consMail.subject.includes('SBA financing'));
+  assert.ok(consMail.text.startsWith('Hi Todd,'));
+  assert.ok(consMail.text.includes('NDA Deal Rooms'));
+  assert.ok(consMail.text.includes('Unsubscribe: https://pegasuscapitalnetwork.com/unsubscribe?t=tok456'));
+});

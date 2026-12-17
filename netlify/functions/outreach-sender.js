@@ -238,9 +238,50 @@ function buildInspectorEmail(r, opts){
     ADDRESS + "\nUnsubscribe: " + unsub;
   return { subject, text, unsub };
 }
+// Business Broker & Franchise Consultant invite (Franchises & Businesses for Sale).
+function buildFranchiseBrokerEmail(r){
+  const m = r.metadata || {};
+  const isConsultant = m.kind === "franchise_consultant";
+  const f = m.mailbox === "direct" && firstName(r) ? firstName(r) : "";
+  const co = r.company || "your firm";
+  const st = String(r.state || m.state_code || "").trim();
+  const area = st && st !== "US" ? " in " + st : "";
+  const domain = m.source_domain || String(r.email.split("@")[1] || "");
+  const unsub = ORIGIN + "/unsubscribe?t=" + r.token;
+  const boardUrl = utm(ORIGIN + "/franchises-for-sale", r);
+  const submitUrl = utm(ORIGIN + "/franchises-for-sale", r) + "#submit";
+  const subject = isConsultant
+    ? (r.company ? r.company + " — SBA financing & franchise resales on Pegasus" : "Franchise resales & SBA buyer financing on Pegasus")
+    : (r.company ? r.company + " — list " + (st && st !== "US" ? st + " " : "") + "franchises & businesses free (0% fees)" : "List franchises & businesses for sale free on Pegasus");
+  const body = isConsultant
+    ? (f ? "Hi " + f + "," : "Hello,") + "\n\n" +
+      "We just launched Franchises & Businesses for Sale on Pegasus Capital Network (" + boardUrl + ") — pairing active franchise resales and operating businesses with SBA 7(a), acquisition, and commercial real estate financing tools.\n\n" +
+      "Because " + co + " works directly with franchise buyers and owners" + area + ", I wanted to share two ways this can help your clients:\n" +
+      "  - Built-in SBA 7(a) & acquisition financing estimator on every deal dossier (with direct financing support across CA, FL, TX, and nationwide).\n" +
+      "  - 100% free confidential listing board for franchise resales and buyer mandates — zero monthly listing fees and zero platform brokerage commissions.\n" +
+      "  - Built-in NDA Deal Rooms so sellers and buyers can exchange P&Ls and FDD packages privately.\n\n" +
+      "Explore the board or submit a buyer mandate / resale free here:\n" + submitUrl + "\n\n" +
+      "Or simply reply if you'd like to introduce a buyer needing SBA / acquisition financing or share 1–2 blind summaries for our team to post with full credit to " + co + ".\n\n" +
+      "Best regards,\nAnatoliy Kanevsky\nFounder, Pegasus Capital Network\n\n" +
+      "You are receiving this one-time note because this address is published on " + domain + " as a business contact. We will not follow up unless you reply.\n" +
+      ADDRESS + "\nUnsubscribe: " + unsub
+    : (f ? "Hi " + f + "," : "Hello,") + "\n\n" +
+      "We just launched Franchises & Businesses for Sale on Pegasus Capital Network (" + boardUrl + ") — built specifically to pair active franchise resales and operating businesses" + area + " with finance-ready buyers.\n\n" +
+      "Because " + co + " represents business and franchise sellers" + area + ", you can add extra exposure for your active deals with zero portal fees:\n" +
+      "  - 100% free to list — zero monthly listing fees and zero platform brokerage or success fees.\n" +
+      "  - Blind / Confidential mode by default — exact brand names and addresses stay hidden until NDA execution inside our built-in NDA Deal Rooms.\n" +
+      "  - Built-in SBA 7(a) & acquisition financing calculator right inside every listing dossier so buyers can get pre-qualified faster (active commercial/mortgage financing in CA, FL, and TX).\n\n" +
+      "Post a confidential listing in 60 seconds here:\n" + submitUrl + "\n\n" +
+      "Or simply reply with 1–2 blind summaries and our team will publish them with full credit and direct routing back to " + co + ".\n\n" +
+      "Best regards,\nAnatoliy Kanevsky\nFounder, Pegasus Capital Network\n\n" +
+      "You are receiving this one-time note because this address is published on " + domain + " as a business contact. We will not follow up unless you reply.\n" +
+      ADDRESS + "\nUnsubscribe: " + unsub;
+  return { subject, text: body, unsub };
+}
 function buildEmail(r, opts){
   const m = r.metadata||{};
   if(m.kind==="inspector") return buildInspectorEmail(r, opts);
+  if(m.kind==="franchise_broker" || m.kind==="franchise_consultant") return buildFranchiseBrokerEmail(r);
   if(m.kind==="realtor" && m.agent_slug) return buildRealtorEmail(r);
   const slug = m.presence_slug || "";
   const page = slug ? utm(ORIGIN+"/business/"+slug, r) : null;
