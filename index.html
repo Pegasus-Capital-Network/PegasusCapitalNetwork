@@ -433,7 +433,7 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
   </div>
   <div class="pl-yt-wrap" style="display:flex;flex-direction:column;gap:8px">
     <a class="pl-yt" id="ytFeaturedLink" href="/news" aria-label="Watch the latest Pegasus News episode">
-      <span class="pl-thumb"><img id="ytFeaturedImg" src="https://i.ytimg.com/vi/JOvxuvzWVqc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="pl-thumb"><img id="ytFeaturedImg" src="https://i.ytimg.com/vi/Dmam3jKOyWo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="pl-yk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#ff0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span id="ytFeaturedKicker">Pegasus News on YouTube</span></span>
       <span class="pl-yt-t" id="ytFeaturedTitle">Watch the latest Pegasus News briefing</span>
     </a>
@@ -471,17 +471,18 @@ h1{font-weight:800;font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacin
   }).catch(function(){});
   fetch('/.netlify/functions/youtube-news?limit=4').then(function(r){return r.json();}).then(function(d){
     var vids=(d&&Array.isArray(d.videos))?d.videos:[];
-    if(!vids.length)return;
-    var top=vids[0];
+    var top=(d&&d.featured)||vids[0];
+    if(!top)return;
     var lk=document.getElementById('ytFeaturedLink'),im=document.getElementById('ytFeaturedImg'),ti=document.getElementById('ytFeaturedTitle'),ki=document.getElementById('ytFeaturedKicker');
     if(lk) lk.href='/news?v='+encodeURIComponent(top.id);
     if(im&&top.thumb) im.src=top.thumb;
     if(ti) ti.textContent=top.title;
-    if(ki&&top.published){ try{ ki.textContent='Pegasus News · '+new Date(top.published).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }catch(_){} }
+    if(ki){ var kdt=''; if(top.published){ try{ kdt=new Date(top.published).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }catch(_){} } else if(top.published_text){ kdt=top.published_text; } if(kdt) ki.textContent='Pegasus News · '+kdt; }
     var ul=document.getElementById('ytRecentList');
-    if(ul&&vids.length>1){
-      ul.innerHTML=vids.slice(1,4).map(function(v){
-        var dt=''; try{ if(v.published) dt=new Date(v.published).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }catch(_){}
+    var rest=vids.filter(function(v){ return v&&v.id&&v.id!==top.id; }).slice(0,3);
+    if(ul&&rest.length){
+      ul.innerHTML=rest.map(function(v){
+        var dt=''; if(v.published){ try{ dt=new Date(v.published).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }catch(_){} } else if(v.published_text){ dt=v.published_text; }
         var safeT=String(v.title||'').replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});
         return '<li><a href="/news?v='+encodeURIComponent(v.id)+'"><span class="pl-t">'+safeT+'</span>'+(dt?'<span class="pl-m">'+dt+'</span>':'')+'</a></li>';
       }).join('');

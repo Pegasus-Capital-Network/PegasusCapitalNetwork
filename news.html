@@ -22,65 +22,107 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#08111C">
+<meta name="theme-color" content="#08172b">
 <script src="/js/i18n.js?v=20261021e"></script>
 <script src="/js/ticker.js?v=20261021b" defer></script>
 <style>
-.pn-wrap{max-width:1100px;margin:28px auto 80px;padding:0 20px}
-.pn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
-.pn-eyebrow{font-size:10px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
-.pn-h1{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,42px);line-height:1.12;color:var(--text);margin:0 0 8px}
-.pn-lead{font-size:15px;color:var(--text2);line-height:1.6;max-width:62ch;margin:0}
-.pn-sub-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#c41e3a;color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}
-.pn-sub-btn:hover{filter:brightness(1.08);text-decoration:none}
-.pn-stage{display:grid;grid-template-columns:1.55fr .95fr;gap:20px;align-items:start;margin-bottom:32px}
+.pn-wrap{max-width:1120px;margin:24px auto 80px;padding:0 20px}
+.pn-hero{background:linear-gradient(135deg,#08172b 0%,#0f294a 55%,#173d6c 100%);border-radius:18px;padding:30px 32px;color:#fff;margin-bottom:24px;box-shadow:0 16px 40px rgba(8,23,43,.18);position:relative;overflow:hidden}
+.pn-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(600px 260px at 88% 12%,rgba(230,195,96,.16),transparent 70%);pointer-events:none}
+.pn-head{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.pn-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#e6c360;margin-bottom:10px;font-weight:600}
+.pn-live-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.24)}
+.pn-h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.1;color:#fff;margin:0 0 10px}
+.pn-lead{font-size:15px;color:rgba(226,232,240,.88);line-height:1.6;max-width:64ch;margin:0}
+.pn-hero-acts{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media(max-width:740px){.pn-hero{padding:24px 20px}.pn-hero-acts{align-items:flex-start}}
+.pn-sub-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;background:#c41e3a;color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px rgba(196,30,58,.32)}
+.pn-sub-btn:hover{filter:brightness(1.08);text-decoration:none;color:#fff}
+.pn-sync-bar{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-family:var(--mono);color:rgba(226,232,240,.8)}
+.pn-refresh-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:7px;padding:4px 10px;font-size:11px;font-family:var(--mono);cursor:pointer;transition:background .15s}
+.pn-refresh-btn:hover{background:rgba(255,255,255,.18)}
+.pn-refresh-btn:disabled{opacity:.55;cursor:wait}
+.pn-stage{display:grid;grid-template-columns:1.58fr .92fr;gap:20px;align-items:start;margin-bottom:32px}
 @media(max-width:860px){.pn-stage{grid-template-columns:1fr}}
-.pn-player{background:var(--bg1);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.pn-frame{position:relative;aspect-ratio:16/9;background:#08111c}
+.pn-player{background:#fff;border:1px solid #cfdceb;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(12,35,64,.06)}
+.pn-frame{position:relative;aspect-ratio:16/9;background:#08172b}
 .pn-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pn-meta{padding:18px 20px}
-.pn-date{font-size:11px;font-family:var(--mono);color:var(--text3);letter-spacing:.04em;text-transform:uppercase}
-.pn-title{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.25;color:var(--text);margin:6px 0 8px}
-.pn-desc{font-size:13.5px;color:var(--text2);line-height:1.6;margin:0 0 12px}
+.pn-meta{padding:20px 22px}
+.pn-meta-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pn-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:10px;font-family:var(--mono);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.pn-badge.news{background:#0c2340;color:#e6c360}
+.pn-badge.short{background:#eef2f7;color:#334155;border:1px solid #cfdceb}
+.pn-badge.brief{background:#e0f2fe;color:#0369a1}
+.pn-date{font-size:11.5px;font-family:var(--mono);color:var(--text3);letter-spacing:.04em;text-transform:uppercase}
+.pn-title{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.25;color:#0b1726;margin:8px 0 8px}
+.pn-desc{font-size:13.5px;color:var(--text2);line-height:1.62;margin:0 0 14px}
+.pn-meta-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pn-copy-btn{background:#eef2f7;border:1px solid #cfdceb;color:#0c2340;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.pn-copy-btn:hover{border-color:#0c2340}
 .pn-side{display:flex;flex-direction:column;gap:14px}
-.pn-cta{background:var(--bg1);border:1px solid rgba(58,143,232,.32);border-radius:16px;padding:20px}
-.pn-cta h2{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--text);margin:0 0 6px}
-.pn-cta p{font-size:13px;color:var(--text2);line-height:1.55;margin:0 0 14px}
-.pn-cta-btns{display:flex;flex-direction:column;gap:8px}
-.pn-sect{font-family:var(--serif);font-weight:300;font-size:24px;color:var(--text);margin:0 0 14px}
+.pn-cta{background:#fff;border:1px solid #cfdceb;border-top:3px solid #0c2340;border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(12,35,64,.05)}
+.pn-cta h2{font-family:var(--serif);font-weight:400;font-size:21px;color:#0b1726;margin:0 0 8px}
+.pn-cta p{font-size:13.5px;color:var(--text2);line-height:1.58;margin:0 0 16px}
+.pn-cta-btns{display:flex;flex-direction:column;gap:9px}
+.pn-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.pn-sect{font-family:var(--serif);font-weight:400;font-size:25px;color:#0b1726;margin:0}
+.pn-tabs{display:inline-flex;gap:6px;background:#fff;border:1px solid #cfdceb;border-radius:10px;padding:4px}
+.pn-tab{border:0;background:transparent;color:#475569;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:7px;cursor:pointer;transition:background .15s,color .15s;font-family:inherit}
+.pn-tab:hover{color:#0c2340;background:#eef2f7}
+.pn-tab.on{background:#0c2340;color:#fff}
+.pn-tab .cnt{font-family:var(--mono);font-size:11px;opacity:.78;margin-left:5px}
 .pn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.pn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.pn-grid{grid-template-columns:1fr}}
-.pn-card{background:var(--bg1);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:border-color .15s,transform .15s;text-align:left;padding:0;font-family:inherit}
-.pn-card:hover,.pn-card.on{border-color:var(--blue);transform:translateY(-2px)}
-.pn-thumb{position:relative;aspect-ratio:16/9;background:#08111c;overflow:hidden}
+.pn-card{background:#fff;border:1px solid #cfdceb;border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:border-color .15s,transform .15s,box-shadow .15s;text-align:left;padding:0;font-family:inherit}
+.pn-card:hover,.pn-card.on{border-color:#0c2340;transform:translateY(-2px);box-shadow:0 10px 24px rgba(12,35,64,.1)}
+.pn-card.on{box-shadow:0 0 0 2px #c99a35,0 10px 24px rgba(12,35,64,.12)}
+.pn-thumb{position:relative;aspect-ratio:16/9;background:#08172b;overflow:hidden}
 .pn-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.pn-play{position:absolute;inset:auto 10px 10px auto;width:36px;height:36px;border-radius:50%;background:rgba(8,17,28,.82);display:flex;align-items:center;justify-content:center}
-.pn-cbody{padding:14px 15px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
-.pn-ctitle{font-size:14.5px;font-weight:600;line-height:1.38;color:var(--text)}
+.pn-card-tag{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:6px;font-size:10px;font-family:var(--mono);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pn-card-tag.news{background:rgba(8,23,43,.9);color:#e6c360;border:1px solid rgba(230,195,96,.4)}
+.pn-card-tag.short{background:rgba(8,23,43,.78);color:#e2e8f0}
+.pn-card-tag.brief{background:rgba(12,35,64,.85);color:#fff}
+.pn-play{position:absolute;inset:auto 10px 10px auto;width:36px;height:36px;border-radius:50%;background:rgba(8,23,43,.86);display:flex;align-items:center;justify-content:center}
+.pn-cbody{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.pn-ctitle{font-size:14.5px;font-weight:600;line-height:1.38;color:#0b1726}
 .pn-cdate{font-size:11px;font-family:var(--mono);color:var(--text3);margin-top:auto}
 </style>
 </head>
 <body>
 <div id="nav"></div>
 <main class="pn-wrap">
-  <header class="pn-head">
-    <div>
-      <div class="pn-eyebrow">Pegasus News · Synced Live from YouTube</div>
-      <h1 class="pn-h1">Market, Capital &amp; AI Briefings</h1>
-      <p class="pn-lead">Short, sharp coverage of real estate financing, Fed rates, AI infrastructure, and private capital — updated automatically whenever a new episode publishes on @PegasusCapitalNetwork.</p>
-    </div>
-    <a class="pn-sub-btn" href="https://www.youtube.com/@PegasusCapitalNetwork?sub_confirmation=1" target="_blank" rel="noopener noreferrer">▶ Subscribe on YouTube</a>
-  </header>
+  <section class="pn-hero">
+    <header class="pn-head">
+      <div>
+        <div class="pn-eyebrow"><span class="pn-live-dot" aria-hidden="true"></span>Pegasus News · Auto-Synced Live from YouTube</div>
+        <h1 class="pn-h1">Market, Capital &amp; AI Briefings</h1>
+        <p class="pn-lead">Short, sharp coverage of real estate financing, Fed rates, AI infrastructure, and private capital — synced automatically whenever a new episode publishes on @PegasusCapitalNetwork.</p>
+      </div>
+      <div class="pn-hero-acts">
+        <a class="pn-sub-btn" href="https://www.youtube.com/@PegasusCapitalNetwork?sub_confirmation=1" target="_blank" rel="noopener noreferrer">▶ Subscribe on YouTube</a>
+        <div class="pn-sync-bar">
+          <span id="pn-sync-label">Syncing channel…</span>
+          <button type="button" class="pn-refresh-btn" id="pn-refresh-btn" title="Check YouTube for newly published episodes">↻ Refresh</button>
+        </div>
+      </div>
+    </header>
+  </section>
 
   <section class="pn-stage" aria-label="Featured Pegasus News episode">
     <div class="pn-player" id="pn-player">
       <div class="pn-frame" id="pn-frame"></div>
       <div class="pn-meta">
-        <div class="pn-date" id="pn-date">Loading latest briefing…</div>
+        <div class="pn-meta-top">
+          <span class="pn-badge news" id="pn-badge">Pegasus News</span>
+          <div class="pn-date" id="pn-date">Loading latest briefing…</div>
+        </div>
         <h2 class="pn-title" id="pn-title">Pegasus Capital Network News</h2>
         <p class="pn-desc" id="pn-desc"></p>
-        <a id="pn-yt-link" href="https://www.youtube.com/@PegasusCapitalNetwork" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--blue);font-weight:600">Watch on YouTube ↗</a>
+        <div class="pn-meta-links">
+          <a id="pn-yt-link" href="https://www.youtube.com/@PegasusCapitalNetwork" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--blue);font-weight:600">Watch on YouTube ↗</a>
+          <button type="button" class="pn-copy-btn" id="pn-copy-btn">Copy episode link</button>
+        </div>
       </div>
     </div>
     <aside class="pn-side">
@@ -96,7 +138,14 @@
     </aside>
   </section>
 
-  <h2 class="pn-sect">Recent episodes</h2>
+  <div class="pn-bar">
+    <h2 class="pn-sect" id="pn-sect-title">Pegasus News Episodes</h2>
+    <div class="pn-tabs" role="tablist" aria-label="Filter YouTube episodes">
+      <button type="button" class="pn-tab on" role="tab" aria-selected="true" data-filter="news">Pegasus News<span class="cnt" id="cnt-news"></span></button>
+      <button type="button" class="pn-tab" role="tab" aria-selected="false" data-filter="all">All Uploads<span class="cnt" id="cnt-all"></span></button>
+      <button type="button" class="pn-tab" role="tab" aria-selected="false" data-filter="shorts">Shorts &amp; Clips<span class="cnt" id="cnt-shorts"></span></button>
+    </div>
+  </div>
   <section class="pn-grid" id="pn-grid" aria-label="Recent Pegasus News videos">
     <div style="color:var(--text3);font-size:13px">Loading episodes…</div>
   </section>
@@ -120,48 +169,179 @@
     Pegasus.boot(function(){ Pegasus.mountPublic(''); });
   }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
-  function fmtDate(iso){
-    if(!iso) return '';
-    try{ return new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }catch(_){ return ''; }
+  function fmtDate(v){
+    if(!v) return '';
+    if(v.published){
+      try{ return new Date(v.published).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }catch(_){}
+    }
+    return v.published_text || '';
   }
+  function fmtSync(iso){
+    if(!iso) return 'Synced live';
+    try{
+      var diffMin = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+      if(diffMin < 1) return 'Synced just now';
+      if(diffMin < 60) return 'Synced ' + diffMin + 'm ago';
+      return 'Synced ' + new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    }catch(_){ return 'Synced live'; }
+  }
+  function tagMeta(v){
+    if(v && v.is_news && !v.is_short) return { cls:'news', label:'Pegasus News' };
+    if(v && v.is_short) return { cls:'short', label:'Short' };
+    return { cls:'brief', label:'Briefing' };
+  }
+
   var VIDEOS = [];
-  function playVideo(idx){
-    var v = VIDEOS[idx];
+  var ACTIVE_ID = '';
+  var ACTIVE_FILTER = 'news';
+
+  function filteredVideos(){
+    if(ACTIVE_FILTER === 'news'){
+      var newsOnly = VIDEOS.filter(function(v){ return v && (v.is_news || !v.is_short); });
+      return newsOnly.length ? newsOnly : VIDEOS;
+    }
+    if(ACTIVE_FILTER === 'shorts'){
+      return VIDEOS.filter(function(v){ return v && v.is_short; });
+    }
+    return VIDEOS;
+  }
+
+  function playVideo(v, pushUrl){
     if(!v) return;
+    ACTIVE_ID = v.id;
     var fr = document.getElementById('pn-frame');
     if(fr) fr.innerHTML = '<iframe src="https://www.youtube.com/embed/'+encodeURIComponent(v.id)+'?rel=0" title="'+esc(v.title)+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';
-    var dt = document.getElementById('pn-date'); if(dt) dt.textContent = (v.is_news?'Pegasus News · ':'Pegasus Brief · ') + fmtDate(v.published);
+    var tm = tagMeta(v);
+    var bg = document.getElementById('pn-badge');
+    if(bg){ bg.className = 'pn-badge ' + tm.cls; bg.textContent = tm.label; }
+    var dt = document.getElementById('pn-date');
+    if(dt) dt.textContent = fmtDate(v) || 'Latest episode';
     var ti = document.getElementById('pn-title'); if(ti) ti.textContent = v.title;
     var ds = document.getElementById('pn-desc'); if(ds) ds.textContent = v.summary || '';
     var lk = document.getElementById('pn-yt-link'); if(lk) lk.href = v.url;
-    document.querySelectorAll('.pn-card').forEach(function(c, i){ c.classList.toggle('on', i === idx); });
-  }
-  fetch('/.netlify/functions/youtube-news?limit=12').then(function(r){ return r.json(); }).then(function(data){
-    VIDEOS = (data && Array.isArray(data.videos)) ? data.videos : [];
-    var grid = document.getElementById('pn-grid');
-    if(!VIDEOS.length){ if(grid) grid.innerHTML='<div style="color:var(--text3)">No episodes available right now. <a href="https://www.youtube.com/@PegasusCapitalNetwork" target="_blank" rel="noopener">Open YouTube channel →</a></div>'; return; }
-    var qsV = new URLSearchParams(location.search||'').get('v') || '';
-    var startIdx = 0;
-    if(qsV){ var found = VIDEOS.findIndex(function(x){ return x.id === qsV; }); if(found >= 0) startIdx = found; }
-    if(grid){
-      grid.innerHTML = VIDEOS.map(function(v, i){
-        return '<button type="button" class="pn-card'+(i===startIdx?' on':'')+'" data-idx="'+i+'">'
-          +'<div class="pn-thumb"><img src="'+esc(v.thumb)+'" alt="" loading="lazy" width="480" height="360">'
-          +'<span class="pn-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>'
-          +'<div class="pn-cbody"><div class="pn-ctitle">'+esc(v.title)+'</div><div class="pn-cdate">'+esc(fmtDate(v.published))+'</div></div>'
-        +'</button>';
-      }).join('');
-      grid.addEventListener('click', function(e){
-        var card = e.target.closest('.pn-card'); if(!card) return;
-        playVideo(Number(card.getAttribute('data-idx')||0));
-        window.scrollTo({top:0,behavior:'smooth'});
-      });
+    if(pushUrl && window.history && typeof history.replaceState === 'function'){
+      try{ history.replaceState(null, '', '/news?v=' + encodeURIComponent(v.id)); }catch(_){}
     }
-    playVideo(startIdx);
-  }).catch(function(){
+    document.querySelectorAll('.pn-card').forEach(function(c){
+      c.classList.toggle('on', c.getAttribute('data-id') === ACTIVE_ID);
+    });
+  }
+
+  function renderGrid(){
     var grid = document.getElementById('pn-grid');
-    if(grid) grid.innerHTML = '<a class="btn btn-pri" href="https://www.youtube.com/@PegasusCapitalNetwork" target="_blank" rel="noopener">Watch Pegasus News on YouTube →</a>';
+    if(!grid) return;
+    var list = filteredVideos();
+    var sectTitle = document.getElementById('pn-sect-title');
+    if(sectTitle){
+      sectTitle.textContent = ACTIVE_FILTER === 'news' ? 'Pegasus News Episodes' : (ACTIVE_FILTER === 'shorts' ? 'Shorts & Quick Takes' : 'All Channel Uploads');
+    }
+    if(!list.length){
+      grid.innerHTML = '<div style="color:var(--text3);font-size:13.5px">No videos in this view yet. <a href="https://www.youtube.com/@PegasusCapitalNetwork" target="_blank" rel="noopener">Open YouTube channel →</a></div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(v){
+      var tm = tagMeta(v);
+      return '<button type="button" class="pn-card'+(v.id===ACTIVE_ID?' on':'')+'" data-id="'+esc(v.id)+'">'
+        +'<div class="pn-thumb"><img src="'+esc(v.thumb)+'" alt="" loading="lazy" width="480" height="360">'
+        +'<span class="pn-card-tag '+tm.cls+'">'+esc(tm.label)+'</span>'
+        +'<span class="pn-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>'
+        +'<div class="pn-cbody"><div class="pn-ctitle">'+esc(v.title)+'</div><div class="pn-cdate">'+esc(fmtDate(v))+'</div></div>'
+      +'</button>';
+    }).join('');
+  }
+
+  function updateCounts(){
+    var newsCount = VIDEOS.filter(function(v){ return v && (v.is_news || !v.is_short); }).length;
+    var shortsCount = VIDEOS.filter(function(v){ return v && v.is_short; }).length;
+    var elN = document.getElementById('cnt-news'); if(elN) elN.textContent = newsCount ? '('+newsCount+')' : '';
+    var elA = document.getElementById('cnt-all'); if(elA) elA.textContent = VIDEOS.length ? '('+VIDEOS.length+')' : '';
+    var elS = document.getElementById('cnt-shorts'); if(elS) elS.textContent = shortsCount ? '('+shortsCount+')' : '';
+  }
+
+  function setFilter(next){
+    ACTIVE_FILTER = next;
+    document.querySelectorAll('.pn-tab').forEach(function(btn){
+      var on = btn.getAttribute('data-filter') === next;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderGrid();
+  }
+
+  function loadFeed(forceRefresh){
+    var btn = document.getElementById('pn-refresh-btn');
+    var lbl = document.getElementById('pn-sync-label');
+    if(btn) btn.disabled = true;
+    if(lbl && forceRefresh) lbl.textContent = 'Checking YouTube…';
+    var url = '/.netlify/functions/youtube-news?limit=24' + (forceRefresh ? '&refresh=1&t=' + Date.now() : '');
+    fetch(url).then(function(r){ return r.json(); }).then(function(data){
+      VIDEOS = (data && Array.isArray(data.videos)) ? data.videos : [];
+      if(lbl) lbl.textContent = fmtSync(data && data.synced_at) + (data && data.degraded ? ' (fallback)' : '');
+      if(!VIDEOS.length){
+        var grid = document.getElementById('pn-grid');
+        if(grid) grid.innerHTML='<div style="color:var(--text3)">No episodes available right now. <a href="https://www.youtube.com/@PegasusCapitalNetwork" target="_blank" rel="noopener">Open YouTube channel →</a></div>';
+        return;
+      }
+      updateCounts();
+      var qsV = !forceRefresh ? (new URLSearchParams(location.search||'').get('v') || '') : '';
+      var chosen = null;
+      if(qsV){
+        chosen = VIDEOS.find(function(x){ return x.id === qsV; }) || null;
+        if(chosen && chosen.is_short) ACTIVE_FILTER = 'all';
+      }
+      if(!chosen && data && data.featured_id){
+        chosen = VIDEOS.find(function(x){ return x.id === data.featured_id; }) || null;
+      }
+      if(!chosen) chosen = VIDEOS[0];
+      setFilter(ACTIVE_FILTER);
+      playVideo(chosen, false);
+    }).catch(function(){
+      if(lbl) lbl.textContent = 'Channel sync paused';
+      var grid = document.getElementById('pn-grid');
+      if(grid) grid.innerHTML = '<a class="btn btn-pri" href="https://www.youtube.com/@PegasusCapitalNetwork" target="_blank" rel="noopener">Watch Pegasus News on YouTube →</a>';
+    }).finally(function(){
+      if(btn) btn.disabled = false;
+    });
+  }
+
+  var gridEl = document.getElementById('pn-grid');
+  if(gridEl){
+    gridEl.addEventListener('click', function(e){
+      var card = e.target.closest('.pn-card'); if(!card) return;
+      var id = card.getAttribute('data-id');
+      var found = VIDEOS.find(function(x){ return x.id === id; });
+      if(found){
+        playVideo(found, true);
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+    });
+  }
+
+  document.querySelectorAll('.pn-tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setFilter(btn.getAttribute('data-filter') || 'news');
+    });
   });
+
+  var refBtn = document.getElementById('pn-refresh-btn');
+  if(refBtn){
+    refBtn.addEventListener('click', function(){ loadFeed(true); });
+  }
+
+  var copyBtn = document.getElementById('pn-copy-btn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var shareUrl = location.origin + '/news' + (ACTIVE_ID ? '?v=' + encodeURIComponent(ACTIVE_ID) : '');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(shareUrl).then(function(){
+          copyBtn.textContent = 'Link copied ✓';
+          setTimeout(function(){ copyBtn.textContent = 'Copy episode link'; }, 1800);
+        }).catch(function(){});
+      }
+    });
+  }
+
+  loadFeed(false);
 })();
 </script>
 </body>

@@ -414,33 +414,120 @@ test('Growth 3: outreach-sender templates use real 30d views, 1-click Google cla
   assert.match(realtorMail.text, /\/calculators\?/);
 });
 
-test('Growth 3b: YouTube Pegasus News Atom parser, /news page, and homepage pulse wiring', async () => {
-  const { parseYouTubeFeed } = await import('../netlify/functions/youtube-news.js');
+test('Growth 3b: YouTube Pegasus News Atom parser, channel merge, /news page, and homepage pulse wiring', async () => {
+  const {
+    parseYouTubeFeed,
+    parseChannelVideosHtml,
+    mergeVideoSources,
+    selectFeaturedVideo,
+  } = await import('../netlify/functions/youtube-news.js');
   const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
   <feed>
     <entry>
+      <yt:videoId>Q_t_FSFeIb4</yt:videoId>
+      <title>Quick Short Promo</title>
+      <link rel="alternate" href="https://www.youtube.com/shorts/Q_t_FSFeIb4"/>
+      <published>2026-12-17T00:05:35+00:00</published>
+    </entry>
+    <entry>
       <yt:videoId>Vpek_I8oKKY</yt:videoId>
       <title>Can AI Tell What Was Actually Built? &amp; More | Pegasus News</title>
+      <link rel="alternate" href="https://www.youtube.com/watch?v=Vpek_I8oKKY"/>
       <published>2026-12-08T20:14:48+00:00</published>
       <media:description>AI vs real estate verification briefing.</media:description>
     </entry>
     <entry>
       <yt:videoId>8AygdewhdvA</yt:videoId>
       <title>Why Data Centers Need Power Before They Need Servers</title>
+      <link rel="alternate" href="https://www.youtube.com/shorts/8AygdewhdvA"/>
       <published>2026-12-07T21:00:02+00:00</published>
     </entry>
   </feed>`;
   const vids = parseYouTubeFeed(sampleXml, 10);
-  assert.equal(vids.length, 2);
-  assert.equal(vids[0].id, 'Vpek_I8oKKY');
-  assert.equal(vids[0].title, 'Can AI Tell What Was Actually Built? & More | Pegasus News');
-  assert.equal(vids[0].is_news, true);
-  assert.equal(vids[0].thumb, 'https://i.ytimg.com/vi/Vpek_I8oKKY/hqdefault.jpg');
-  assert.equal(vids[1].is_news, false);
+  assert.equal(vids.length, 3);
+  assert.equal(vids[0].is_short, true);
+  assert.equal(vids[1].id, 'Vpek_I8oKKY');
+  assert.equal(vids[1].title, 'Can AI Tell What Was Actually Built? & More | Pegasus News');
+  assert.equal(vids[1].is_news, true);
+  assert.equal(vids[1].is_short, false);
+  assert.equal(vids[1].thumb, 'https://i.ytimg.com/vi/Vpek_I8oKKY/hqdefault.jpg');
+  assert.equal(vids[2].is_news, false);
+
+  const sampleChannelHtml = `<script>var ytInitialData = ${JSON.stringify({
+    contents: {
+      twoColumnBrowseResultsRenderer: {
+        tabs: [
+          {
+            tabRenderer: {
+              content: {
+                richGridRenderer: {
+                  contents: [
+                    {
+                      richItemRenderer: {
+                        content: {
+                          lockupViewModel: {
+                            contentId: 'Vpek_I8oKKY',
+                            metadata: {
+                              lockupMetadataViewModel: {
+                                title: { content: 'Can AI Tell What Was Actually Built? & More | Pegasus News' },
+                                metadata: {
+                                  contentMetadataViewModel: {
+                                    metadataRows: [{ metadataParts: [{ text: { content: '8d ago' } }] }],
+                                  },
+                                },
+                              },
+                            },
+                          },
+                        },
+                      },
+                    },
+                    {
+                      richItemRenderer: {
+                        content: {
+                          lockupViewModel: {
+                            contentId: 'CB6uA4IAHH4',
+                            metadata: {
+                              lockupMetadataViewModel: {
+                                title: { content: 'Jeff Bezos Says Build More Homes. Why Is It So Hard? | Pegasus News' },
+                                metadata: {
+                                  contentMetadataViewModel: {
+                                    metadataRows: [{ metadataParts: [{ text: { content: '13d ago' } }] }],
+                                  },
+                                },
+                              },
+                            },
+                          },
+                        },
+                      },
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        ],
+      },
+    },
+  })};</script>`;
+  const chVids = parseChannelVideosHtml(sampleChannelHtml, 10);
+  assert.equal(chVids.length, 2);
+  assert.equal(chVids[1].id, 'CB6uA4IAHH4');
+  assert.equal(chVids[1].published_text, '13d ago');
+  assert.equal(chVids[1].is_news, true);
+
+  const merged = mergeVideoSources(vids, chVids, 10);
+  assert.equal(merged.length, 4, 'older full episode from channel /videos should be merged in');
+  assert.equal(merged[1].published, '2026-12-08T20:14:48+00:00', 'RSS exact timestamp preserved on overlap');
+  assert.equal(merged[3].id, 'CB6uA4IAHH4');
+
+  const featured = selectFeaturedVideo(merged);
+  assert.equal(featured.id, 'Vpek_I8oKKY', 'featured video prefers full Pegasus News briefing over newest Short');
 
   const newsHtml = assertInlineScriptsParse('news.html');
   assert.ok(newsHtml.includes('/.netlify/functions/youtube-news'));
   assert.ok(newsHtml.includes('https://www.youtube.com/embed/'));
+  assert.ok(newsHtml.includes('pn-refresh-btn'));
+  assert.ok(newsHtml.includes('data-filter="news"'));
 
   const homeHtml = assertInlineScriptsParse('index.html');
   assert.ok(homeHtml.includes('/.netlify/functions/youtube-news?limit=4'));
