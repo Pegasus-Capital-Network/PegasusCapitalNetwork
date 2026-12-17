@@ -16,12 +16,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#08111C">
 <style>
-/* ─── Feed layout ───────────────────────────────────────────────────────── */
-.fd-shell{max-width:1120px;margin:0 auto;padding:var(--sp-lg) var(--sp-lg) var(--sp-3xl)}
-.fd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-lg);margin:var(--sp-xs) 0 var(--sp-md);flex-wrap:wrap}
-.fd-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,32px);color:var(--text);margin:0;letter-spacing:-.015em}
-.fd-head p{font-size:13px;color:var(--text3);margin:4px 0 0;max-width:640px;line-height:1.6}
-.fd-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--sp-lg);align-items:start}
+/* ─── Feed layout (High-Contrast Institutional Refresh, Dec 2026) ──────── */
+body{background:#eef2f7!important}
+.fd-shell{max-width:1120px;margin:0 auto;padding:20px var(--sp-lg) var(--sp-3xl)}
+.fd-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px;flex-wrap:wrap;
+  padding:20px 24px;border-radius:16px;
+  background:radial-gradient(540px 260px at 92% 0%,rgba(245,158,11,.20),transparent 65%),linear-gradient(135deg,#08172b 0%,#0f294a 58%,#173d6c 100%);
+  border:1px solid rgba(245,158,11,.24);box-shadow:0 10px 26px rgba(8,23,43,.14);color:#fff}
+.fd-head h1{font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.5vw,30px);color:#ffffff;margin:0;letter-spacing:-.015em}
+.fd-head p{font-size:13.5px;color:#dbeafe;margin:4px 0 0;max-width:600px;line-height:1.5}
+.fd-head-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fd-hlink{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#fde68a;background:rgba(255,255,255,.09);border:1px solid rgba(253,230,138,.28);text-decoration:none;transition:background .15s}
+.fd-hlink:hover{background:rgba(255,255,255,.18);color:#fff}
+.fd-grid{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:var(--sp-lg);align-items:start}
 @media(max-width:980px){.fd-grid{grid-template-columns:minmax(0,1fr)}.fd-rail{order:1;min-width:0}}
 .fd-rail>*{min-width:0;max-width:100%}
 .fd-namerow{display:flex;gap:8px;margin-top:10px}
@@ -32,14 +39,15 @@
 @media(max-width:980px){.fd-rail{position:static}}
 
 /* ─── Filters ───────────────────────────────────────────────────────────── */
-.fd-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--sp-sm)}
-.fd-pill{background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:11px;padding:5px 12px;border-radius:20px;cursor:pointer;transition:all var(--dur-fast);font-family:inherit}
-.fd-pill:hover{border-color:var(--border2);color:var(--text)}
-.fd-pill.on{background:var(--blue-dim);border-color:rgba(29,90,158,.30);color:var(--blue)}
+.fd-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:var(--sp-sm)}
+.fd-pill{background:#ffffff;border:1px solid #c5d4e6;color:#243850;font-size:12px;font-weight:600;padding:6px 13px;border-radius:20px;cursor:pointer;transition:all var(--dur-fast);font-family:inherit;box-shadow:0 1px 2px rgba(11,31,58,.04)}
+.fd-pill:hover{border-color:#0c2340;color:#0c2340;background:#f2f6fc}
+.fd-pill.on{background:#0c2340;border-color:#0c2340;color:#ffffff;box-shadow:0 3px 10px rgba(12,35,64,.22)}
 
 /* ─── Cards ─────────────────────────────────────────────────────────────── */
-.fd-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r3);box-shadow:var(--sh-card)}
-.fd-card-b{padding:16px 18px}
+.fd-card{background:#ffffff;border:1px solid #cfdbe9;border-radius:14px;box-shadow:0 2px 8px rgba(11,31,58,.055)}
+.fd-rail .fd-card{border-top:3px solid #0c2340}
+.fd-card-b{padding:18px 20px}
 .fd-av{width:42px;height:42px;border-radius:50%;flex:none;background:linear-gradient(135deg,#162E52,#1D5A9E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;overflow:hidden;text-decoration:none}
 .fd-av img{width:100%;height:100%;object-fit:cover}
 .fd-av.sm{width:34px;height:34px;font-size:12px}
@@ -87,11 +95,11 @@
 .fd-post-name:hover{color:var(--blue)}
 .fd-post-role{font-size:11.5px;color:var(--text3);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fd-post-meta{font-size:9.5px;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--text4);margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.fd-type{display:inline-block;font-size:9px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:12px;background:var(--bg3);color:var(--text2)}
-.fd-type.event{background:rgba(142,112,32,.14);color:var(--gold)}
-.fd-type.deal,.fd-type.offering{background:rgba(12,143,92,.10);color:var(--green)}
-.fd-type.market_view{background:var(--blue-dim);color:var(--blue)}
-.fd-post-title{font-family:var(--serif);font-size:19px;font-weight:500;color:var(--text);margin:12px 0 4px;line-height:1.3;letter-spacing:-.01em}
+.fd-type{display:inline-block;font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1}
+.fd-type.event{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.fd-type.deal,.fd-type.offering{background:#dcfce7;color:#166534;border-color:#86efac}
+.fd-type.market_view{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.fd-post-title{font-family:var(--serif);font-size:20px;font-weight:600;color:#0b1726;margin:12px 0 5px;line-height:1.3;letter-spacing:-.015em}
 .fd-post-txt{font-size:14px;color:var(--text);line-height:1.65;margin-top:10px;white-space:pre-wrap;word-break:break-word}
 .fd-post-txt a{color:var(--blue);text-decoration:none}
 .fd-post-txt a:hover{text-decoration:underline}
@@ -215,7 +223,15 @@
 
 <div class="fd-shell">
   <div class="fd-head">
-    <h1>Network Feed</h1>
+    <div>
+      <h1>Network Feed</h1>
+      <p>Daily verified infrastructure deals, AI startup watch, member updates, and live industry expos.</p>
+    </div>
+    <div class="fd-head-links">
+      <a class="fd-hlink" href="/infrastructure">Infrastructure Monitor →</a>
+      <a class="fd-hlink" href="/franchises-for-sale">Franchises for Sale →</a>
+      <a class="fd-hlink" href="/events">Events &amp; Expos →</a>
+    </div>
   </div>
 
   <div class="fd-grid">
