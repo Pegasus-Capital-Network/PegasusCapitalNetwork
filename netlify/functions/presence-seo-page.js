@@ -294,7 +294,15 @@ function render(html,p,kind){
   const desc=trunc(rawDesc||(txt(p.name)+" on Pegasus Capital Network"),160);
   // Companies with a directory row get "<Name> — <Category> in <City, ST>"; otherwise the generic title.
   const d=(kind==="business"&&p._dir)||{};
-  const catLabel=txt(d.cat_label),st=cleanState(d.state_code),city=txt(d.city);
+  // Guard the title against junk directory data so it never reads like "Other in 9951 Patriot Hwy":
+  // drop placeholder categories, and ignore a "city" value that is actually a street address.
+  const GENERIC_CAT=/^(other|others|uncategorized|uncategorised|general|misc|miscellaneous|none|n\/?a)$/i;
+  const rawCat=txt(d.cat_label);
+  const catLabel=rawCat&&!GENERIC_CAT.test(rawCat.trim())?rawCat:"";
+  const st=cleanState(d.state_code);
+  const rawCity=txt(d.city);
+  const cityLooksLikeStreet=/^\s*\d/.test(rawCity)||rawCity.indexOf("#")>=0||/\b(hwy|highway|blvd|boulevard|pkwy|parkway|ave|avenue)\b/i.test(rawCity);
+  const city=rawCity&&!cityLooksLikeStreet?rawCity:"";
   const place=[city,st].filter(Boolean).join(", ");
   const title=catLabel
     ? txt(p.name)+" — "+catLabel+(place?" in "+place:"")+" | Pegasus Capital Network"
