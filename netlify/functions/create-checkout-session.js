@@ -187,14 +187,22 @@ async function handleCheckout(event, deps = {}) {
 
     const site = resolveSiteUrl(body.origin, env);
     const displayTier = TIER_DISPLAY[tier] || tier;
+    const attrMeta = { site: 'pcn', company_id: 'pcn' };
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'cng_vid']) {
+      const v = typeof body[k] === 'string' ? body[k].trim().replace(/[^\w.:/-]/g, '').slice(0, 120) : '';
+      if (v) attrMeta[k] = v;
+    }
+    const baseMeta = { user_id: userId, tier, display_tier: displayTier, cycle, ...attrMeta };
+    const clientRef = attrMeta.utm_campaign || attrMeta.cng_vid || '';
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       customer: customerId,
       line_items: [{ price, quantity: 1 }],
+      ...(clientRef ? { client_reference_id: clientRef.slice(0, 80) } : {}),
       subscription_data: {
-        metadata: { user_id: userId, tier, display_tier: displayTier, cycle },
+        metadata: baseMeta,
       },
-      metadata: { user_id: userId, tier, display_tier: displayTier, cycle },
+      metadata: baseMeta,
       allow_promotion_codes: true,
       success_url: `${site}/dashboard.html?upgrade=success&tier=${tier}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/membership.html?upgrade=cancelled`,

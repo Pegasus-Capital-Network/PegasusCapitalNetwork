@@ -143,3 +143,22 @@ Sitemap: https://pegasuscapitalnetwork.com/sitemap-entities.xml
 
 # Borrower loan landing pages
 Sitemap: https://pegasuscapitalnetwork.com/sitemap-loans.xml
+
+# AI Search & GEO Discovery Assistants
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
