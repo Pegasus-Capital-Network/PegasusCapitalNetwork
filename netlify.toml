@@ -45,6 +45,30 @@
 # ════════════════════════════════════════════════════════════════════════════
 # ── Constellation of Pegasus — brand manifesto experience ──
 [[redirects]]
+  from = "/bio"
+  to = "https://pegasuscng.com/go/bio/pcn"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/links"
+  to = "https://pegasuscng.com/go/bio/pcn"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cng-bio.css"
+  to = "https://pegasuscng.com/cng-bio.css"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/go/*"
+  to = "https://pegasuscng.com/go/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/constellation"
   to = "/constellation.html"
   status = 200
