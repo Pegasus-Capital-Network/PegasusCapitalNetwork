@@ -384,8 +384,9 @@ async function contentSitemap() {
   ]);
   return urlset([...infra, ...franchises, ...deals, ...products, ...posts]);
 }
-function sitemapIndex() {
-  const maps = ["sitemap-people.xml", "sitemap-businesses.xml", "sitemap-events.xml", "sitemap-content.xml"];
+function sitemapIndex(includeEvents) {
+  const maps = ["sitemap-people.xml", "sitemap-businesses.xml", "sitemap-content.xml"];
+  if (includeEvents) maps.push("sitemap-events.xml");
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     maps.map(m => "  <sitemap><loc>" + xmlEscape(ORIGIN + "/" + m) + "</loc></sitemap>").join("\n") +
@@ -411,7 +412,14 @@ export default async (request) => {
     if (kind === "businesses") return response(await presenceSitemap("businesses"));
     if (kind === "events") return response(await presenceSitemap("events"));
     if (kind === "content") return response(await contentSitemap());
-    return response(sitemapIndex());
+    // Keep unrelated maps discoverable during an event feed outage.
+    let includeEvents = true;
+    try {
+      includeEvents = (await presenceSitemap("events")).includes("<url>");
+    } catch (err) {
+      console.warn("[entity-sitemap] Event availability unknown");
+    }
+    return response(sitemapIndex(includeEvents));
   } catch (err) {
     console.error("[entity-sitemap]", err);
     return response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', 503);

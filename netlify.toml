@@ -165,22 +165,22 @@
 
 [[redirects]]
   from = "/calculators/dscr"
-  to = "/calculators.html"
+  to = "/calculators/dscr.html"
   status = 200
 
 [[redirects]]
   from = "/calculators/fix-and-flip"
-  to = "/calculators.html"
+  to = "/calculators/fix-and-flip.html"
   status = 200
 
 [[redirects]]
   from = "/calculators/bridge"
-  to = "/calculators.html"
+  to = "/calculators/bridge.html"
   status = 200
 
 [[redirects]]
   from = "/calculators/construction"
-  to = "/calculators.html"
+  to = "/calculators/construction.html"
   status = 200
 
 # Public Pegasus News hub (synced live from @PegasusCapitalNetwork on YouTube).
