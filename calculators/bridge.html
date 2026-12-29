@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bridge Loan Calculator | Interest &amp; Proceeds | Pegasus</title>
+<meta name="description" content="Estimate interest-only payments, loan-to-value, cash reserves and net proceeds for a short-term real estate bridge loan.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://pegasuscapitalnetwork.com/calculators/bridge">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pegasus Capital Network">
+<meta property="og:title" content="Bridge Loan Calculator | Interest &amp; Proceeds | Pegasus">
+<meta property="og:description" content="Estimate interest-only payments, loan-to-value, cash reserves and net proceeds for a short-term real estate bridge loan.">
+<meta property="og:url" content="https://pegasuscapitalnetwork.com/calculators/bridge">
+<meta property="og:image" content="https://pegasuscapitalnetwork.com/assets/brand/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/pegasus.css?v=20261216a">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#08111C">
+<script src="/js/i18n.js?v=20261021e"></script>
+<script src="/js/ticker.js?v=20261021b" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bridge Loan Calculator","url":"https://pegasuscapitalnetwork.com/calculators/bridge","description":"Estimate interest-only payments, loan-to-value, cash reserves and net proceeds for a short-term real estate bridge loan.","applicationCategory":"FinanceApplication","operatingSystem":"All"}</script>
+
+<style>
+.lc-wrap{max-width:1080px;margin:28px auto 80px;padding:0 20px}
+.lc-eyebrow{font-size:10px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lc-h1{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,42px);line-height:1.12;color:var(--text);margin:0 0 10px}
+.lc-lead{font-size:15px;color:var(--text2);line-height:1.65;max-width:68ch;margin:0 0 22px}
+.lc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;border-bottom:1px solid var(--border);padding-bottom:14px}
+.lc-tab{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--border);background:var(--bg1);color:var(--text2);font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s,color .15s}
+.lc-tab:hover{border-color:var(--blue);color:var(--text);text-decoration:none}
+.lc-tab.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(35,95,166,.22)}
+.lc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:860px){.lc-grid{grid-template-columns:1fr}}
+.lc-card{background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:24px 22px}
+.lc-sect{font-size:10px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.lc-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media(max-width:540px){.lc-fgrid{grid-template-columns:1fr}}
+.lc-field{display:flex;flex-direction:column}
+.lc-field.full{grid-column:1/-1}
+.lc-label{font-size:11.5px;color:var(--text3);margin:0 0 5px;display:flex;justify-content:space-between;gap:8px}
+.lc-label b{color:var(--text);font-family:var(--mono);font-weight:500}
+.lc-input,.lc-select{width:100%;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:14px;font-family:var(--sans);box-sizing:border-box}
+.lc-input:focus,.lc-select:focus{outline:none;border-color:var(--blue)}
+.lc-range{width:100%;accent-color:var(--blue);margin-top:6px;cursor:pointer}
+.lc-res-card{background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:24px 22px;position:sticky;top:76px}
+.lc-hero-stat{padding:18px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);margin-bottom:16px}
+.lc-hero-k{font-size:10px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.lc-hero-v{font-family:var(--serif);font-size:38px;line-height:1.1;color:var(--text);margin:6px 0 8px}
+.lc-badge{display:inline-block;font-size:11.5px;font-weight:500;padding:5px 10px;border-radius:999px}
+.lc-badge.strong{background:rgba(12,143,92,.12);color:var(--green)}
+.lc-badge.standard{background:var(--blue-dim);color:var(--blue)}
+.lc-badge.stretch,.lc-badge.bridge{background:rgba(199,154,58,.14);color:#c79a3a}
+.lc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.lc-m{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.lc-m b{display:block;font-family:var(--mono);font-size:16px;font-weight:600;color:var(--text)}
+.lc-m span{display:block;font-size:11px;color:var(--text3);margin-top:3px}
+.lc-cta-box{padding:16px;border-radius:12px;border:1px solid rgba(58,143,232,.35);background:linear-gradient(135deg,rgba(58,143,232,.1),var(--bg2))}
+.lc-cta-t{font-size:15px;font-weight:600;color:var(--text);margin:0 0 4px}
+.lc-cta-s{font-size:12.5px;color:var(--text2);line-height:1.5;margin:0 0 12px}
+.lc-cta-btn{width:100%;justify-content:center;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.lc-cta-btn:hover{filter:brightness(1.06);text-decoration:none}
+.lc-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.lc-links a{color:var(--blue);text-decoration:none}
+.lc-links a:hover{text-decoration:underline}
+.lc-faq{margin-top:36px;padding-top:26px;border-top:1px solid var(--border)}
+.lc-faq h2{font-family:var(--serif);font-weight:300;font-size:24px;color:var(--text);margin:0 0 14px}
+.lc-faq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:780px){.lc-faq-grid{grid-template-columns:1fr}}
+.lc-faq-item{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.lc-faq-item h3{font-size:14px;color:var(--text);margin:0 0 6px;font-weight:600}
+.lc-faq-item p{font-size:12.5px;color:var(--text2);line-height:1.55;margin:0}
+.lc-foot-note{margin-top:22px;font-size:11.5px;color:var(--text4);line-height:1.6}
+</style>
+</head>
+<body data-calculator="bridge">
+<div id="nav"></div>
+<main class="lc-wrap">
+  <div class="lc-eyebrow">Free Underwriting Suite · No Login Required</div>
+  <h1 class="lc-h1" id="lc-h1">Bridge Loan Calculator</h1>
+  <p class="lc-lead" id="lc-lead">Estimate interest-only payments, loan-to-value, cash reserves and net proceeds for a short-term real estate bridge loan.</p>
+
+  <nav class="lc-tabs" aria-label="Calculator type" id="lc-tabs">
+    <a class="lc-tab" href="/calculators/dscr" data-calc="dscr">DSCR Rental</a>
+    <a class="lc-tab" href="/calculators/fix-and-flip" data-calc="fix-and-flip">Fix &amp; Flip</a>
+    <a class="lc-tab on" aria-current="page" href="/calculators/bridge" data-calc="bridge">Bridge Loan</a>
+    <a class="lc-tab" href="/calculators/construction" data-calc="construction">Ground-Up Construction</a>
+  </nav>
+
+  <div class="lc-grid">
+    <section class="lc-card" id="lc-inputs" aria-label="Deal inputs"><div class="lc-sect">Bridge Acquisition / Refinance Inputs</div><div class="lc-fgrid"><div class="lc-field"><label class="lc-label" for="f_asIsValue">As-is property value ($)</label><input class="lc-input" id="f_asIsValue" data-k="asIsValue" type="number" step="50000" value="2000000"></div><div class="lc-field"><label class="lc-label" for="f_stabilizedValue">Stabilized / exit value ($)</label><input class="lc-input" id="f_stabilizedValue" data-k="stabilizedValue" type="number" step="50000" value="2650000"></div><div class="lc-field"><label class="lc-label" for="f_ltvPct"><span>Target As-Is LTV (%)</span><b id="rv_ltvPct">75%</b></label><input class="lc-range" id="f_ltvPct" data-k="ltvPct" type="range" min="40" max="85" step="1" value="75"></div><div class="lc-field"><label class="lc-label" for="f_ratePct">Interest rate (%, I/O)</label><input class="lc-input" id="f_ratePct" data-k="ratePct" type="number" step="0.25" value="9.75"></div><div class="lc-field"><label class="lc-label" for="f_pointsPct">Origination points (%)</label><input class="lc-input" id="f_pointsPct" data-k="pointsPct" type="number" step="0.25" value="1.5"></div><div class="lc-field"><label class="lc-label" for="f_termMonths">Loan term (months)</label><input class="lc-input" id="f_termMonths" data-k="termMonths" type="number" step="3" value="12"></div><div class="lc-field"><label class="lc-label" for="f_reserveMonths">Interest reserve (months)</label><input class="lc-input" id="f_reserveMonths" data-k="reserveMonths" type="number" step="1" value="3"></div><div class="lc-field"><label class="lc-label" for="f_exit">Exit strategy</label><select class="lc-select" id="f_exit" data-k="exit"><option value="refinance" selected="">Refinance (Perm / DSCR)</option><option value="sale">Sale</option></select></div><div class="lc-field"><label class="lc-label" for="f_state">Property state</label><select class="lc-select" id="f_state" data-k="state"><option value="CA" selected="">CA</option><option value="TX">TX</option><option value="FL">FL</option><option value="NY">NY</option><option value="AZ">AZ</option><option value="CO">CO</option><option value="GA">GA</option><option value="NC">NC</option><option value="WA">WA</option><option value="NJ">NJ</option><option value="PA">PA</option><option value="TN">TN</option><option value="IL">IL</option><option value="OH">OH</option><option value="MI">MI</option><option value="VA">VA</option><option value="MD">MD</option><option value="MA">MA</option><option value="NV">NV</option><option value="UT">UT</option><option value="SC">SC</option><option value="AL">AL</option><option value="AK">AK</option><option value="AR">AR</option><option value="CT">CT</option><option value="DE">DE</option><option value="DC">DC</option><option value="HI">HI</option><option value="ID">ID</option><option value="IN">IN</option><option value="IA">IA</option><option value="KS">KS</option><option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MN">MN</option><option value="MS">MS</option><option value="MO">MO</option><option value="MT">MT</option><option value="NE">NE</option><option value="NH">NH</option><option value="NM">NM</option><option value="ND">ND</option><option value="OK">OK</option><option value="OR">OR</option><option value="RI">RI</option><option value="SD">SD</option><option value="VT">VT</option><option value="WV">WV</option><option value="WI">WI</option><option value="WY">WY</option></select></div><div class="lc-field"><label class="lc-label" for="f_asset">Property type</label><select class="lc-select" id="f_asset" data-k="asset"><option value="SFR">SFR</option><option value="2-4 Units">2-4 Units</option><option value="Multifamily" selected="">Multifamily</option><option value="Commercial">Commercial</option><option value="Mixed-Use">Mixed-Use</option><option value="Land">Land</option></select></div></div></section>
+    <aside class="lc-res-card" id="lc-results" aria-live="polite" aria-label="Calculated underwriting metrics"><div class="lc-hero-stat"><div class="lc-hero-k">Estimated Monthly Interest-Only Payment</div><div class="lc-hero-v">$12,188/mo</div><span class="lc-badge strong">Institutional Bridge Leverage (≤ 75% As-Is LTV)</span></div><div class="lc-metrics"><div class="lc-m"><b>$1,500,000</b><span>Bridge loan (75% As-Is LTV)</span></div><div class="lc-m"><b>$1,440,936</b><span>Est. net proceeds after reserve &amp; pts</span></div><div class="lc-m"><b>56.6%</b><span>Stabilized / exit LTV</span></div><div class="lc-m"><b>$168,756</b><span>Total interest + points (12 mo)</span></div></div><div class="lc-cta-box"><div class="lc-cta-t">Ready to see real lender quotes?</div><div class="lc-cta-s">Match your $1,500,000 bridge loan (75% LTV · CA) with active bridge lenders. Free · no referral fees · all numbers pre-filled.</div><a class="lc-cta-btn" id="lc-match-cta" href="/scenario-intake.html?state=CA&amp;asset=Multifamily&amp;source=calc_bridge&amp;type=bridge&amp;amount=1500000&amp;asis=2000000&amp;arv=2650000&amp;exit=refinance&amp;notes=Bridge+Calculator+summary%3A+%241%2C500%2C000+bridge+loan+%2875%25+As-Is+LTV%2C+56.6%25+Stabilized+LTV%29%2C+12+mo+I%2FO+term%2C+est.+%2412%2C188%2Fmo.">Match this deal with active lenders →</a><div class="lc-links"><a href="/loans/bridge">Browse Bridge lenders →</a><a href="/lenders">Explore lender directory →</a></div></div></aside>
+  </div>
+
+  <section class="lc-faq">
+    <h2>What does an interest reserve cover?</h2>
+    <p>A $600,000 balance at an illustrative 9% annual rate costs $4,500 a month in interest. Three months of reserves use $13,500 of the proceeds. Compare reserve periods against your expected exit date.</p>
+    <p class="lc-foot-note">Estimates use illustrative inputs. <a href="/calculators">Explore all loan calculators</a></p>
+  </section>
+</main>
+
+<script src="/js/pegasus-config.js?v=20261021a"></script>
+<script src="/js/pegasus-supabase.js"></script>
+<script src="/js/pegasus-entitlements.js"></script>
+<script src="/js/pegasus-data.js"></script>
+<script src="/js/pegasus-content.js"></script>
+<script src="/js/pegasus-match.js"></script>
+<script src="/js/pegasus-store.js"></script>
+<script src="/js/pegasus-api.js"></script>
+<script src="/js/pegasus-forms.js"></script>
+<script src="/js/pegasus-auth.js?v=20261208a"></script>
+<script src="/js/pegasus-core.js?v=20261213a"></script>
+<script src="/js/pegasus-pages.js"></script>
+<script src="/js/loan-calculators.js?v=20261208a"></script>
+<script src="/js/loan-calculator-page.js"></script>
+</body>
+</html>
